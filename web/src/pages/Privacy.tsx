@@ -13,12 +13,12 @@ export default function Privacy() {
     'Network addresses are used for rate limiting as keyed hashes. Administrator sign-ins record the address.',
     'Records other than orders are deleted after the retention period (one year by default).',
   ], [
-    'Téléchargement de rapport : votre courriel et votre rôle, chiffrés dans votre navigateur et conservés dans une feuille Google. Google n’y voit que le texte chiffré et l’heure ; nous seuls détenons la clé. Ils nous servent à vous recontacter. Les entrées de plus d’un an sont supprimées à l’arrivée d’une nouvelle ; écrivez-nous pour supprimer la vôtre plus tôt.',
+    'Téléchargement du rapport : votre courriel et votre rôle, chiffrés dans votre navigateur et conservés dans une feuille Google. Google n’y voit que le texte chiffré et l’heure ; nous seuls détenons la clé. Ils nous servent à vous recontacter. Les entrées de plus d’un an sont supprimées à l’arrivée d’une nouvelle ; écrivez-nous pour supprimer la vôtre plus tôt.',
     'Évaluation : votre historique reste dans votre navigateur. Les réponses terminées sont enregistrées sans votre nom ; si vous demandez une feuille de route, vos nom, courriel, entreprise, message et réponses sont conservés.',
     'Analyses gratuites : votre courriel (envoi du code et décompte), les domaines analysés et le groupe d’échange de clés obtenu.',
-    'Commandes : entreprise, courriel de facturation et, pour les licences auto-hébergées, nom et ID du locataire et ID matériel. Les paiements par carte sont entièrement traités par Stripe.',
+    'Commandes : entreprise, courriel de facturation et, pour les licences auto-hébergées, le nom et l’identifiant de l’organisation et l’identifiant matériel. Les paiements par carte sont entièrement traités par Stripe.',
     'Ces enregistrements sont chiffrés au repos (AES-256-GCM). Seul un administrateur peut les déchiffrer, et chaque accès est journalisé.',
-    'Les adresses réseau servent à limiter le débit sous forme de hachés à clé. Les connexions administrateur enregistrent l’adresse.',
+    'Les adresses réseau servent à limiter le débit sous forme d’empreintes chiffrées. Les connexions administrateur enregistrent l’adresse.',
     'Les enregistrements autres que les commandes sont supprimés après la période de conservation (un an par défaut).',
   ]);
   return (

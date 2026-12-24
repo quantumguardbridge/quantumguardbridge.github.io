@@ -9,7 +9,7 @@
    },
    "summary": {
     "en": "TLS and endpoint scans of hosts and servers.",
-    "fr": "Analyses TLS et des points de terminaison des hôtes et serveurs."
+    "fr": "Analyse TLS des serveurs et des points d’accès."
    }
   },
   {
@@ -20,18 +20,18 @@
    },
    "summary": {
     "en": "Source code, dependency and library scans.",
-    "fr": "Analyses du code source, des dépendances et des bibliothèques."
+    "fr": "Analyse du code source, des dépendances et des bibliothèques."
    }
   },
   {
    "id": "ot",
    "name": {
     "en": "OT & Captured Traffic",
-    "fr": "TO et trafic capturé"
+    "fr": "Systèmes industriels (TO) et trafic capturé"
    },
    "summary": {
     "en": "OT devices and analysis of captured traffic (PCAP).",
-    "fr": "Appareils TO et analyse du trafic capturé (PCAP)."
+    "fr": "Équipements industriels et analyse du trafic capturé (PCAP)."
    }
   }
  ],
@@ -62,14 +62,14 @@
    "id": "crypto_agility",
    "name": {
     "en": "Crypto-agility and HSM tools",
-    "fr": "Outils de crypto-agilité et HSM"
+    "fr": "Outils de crypto-agilité et modules HSM"
    }
   },
   {
    "id": "live_capture",
    "name": {
     "en": "Live traffic capture",
-    "fr": "Capture de trafic en direct"
+    "fr": "Capture du trafic en temps réel"
    }
   },
   {
@@ -104,7 +104,7 @@
    },
    "tagline": {
     "en": "Try the platform.",
-    "fr": "Essayez la plateforme."
+    "fr": "Pour découvrir la plateforme."
    },
    "modules": [
     "net",
@@ -116,7 +116,7 @@
    "licensable": false,
    "notes": {
     "en": "5 scans per month, masked preview reports.",
-    "fr": "5 analyses par mois, rapports en aperçu masqué."
+    "fr": "5 analyses par mois, avec des rapports en aperçu partiel."
    }
   },
   {
@@ -128,7 +128,7 @@
    },
    "tagline": {
     "en": "Consultants and researchers.",
-    "fr": "Consultants et chercheurs."
+    "fr": "Pour les consultants et les chercheurs."
    },
    "modules": [
     "app"
@@ -154,7 +154,7 @@
    },
    "tagline": {
     "en": "A first inventory and a plan.",
-    "fr": "Un premier inventaire et un plan."
+    "fr": "Un premier inventaire et un plan d’action."
    },
    "modules": [
     "net",
@@ -178,7 +178,7 @@
    },
    "tagline": {
     "en": "Run a migration programme.",
-    "fr": "Menez un programme de migration."
+    "fr": "Pour mener un programme de migration."
    },
    "modules": [
     "net",
@@ -205,7 +205,7 @@
    },
    "tagline": {
     "en": "Every module and integration.",
-    "fr": "Tous les modules et intégrations."
+    "fr": "Tous les modules et toutes les intégrations."
    },
    "modules": [
     "net",
@@ -234,7 +234,7 @@
    },
    "tagline": {
     "en": "Self-hosted with offline licensing.",
-    "fr": "Auto-hébergé avec licence hors ligne."
+    "fr": "Sur vos serveurs, avec une licence hors ligne."
    },
    "modules": [
     "net",
@@ -263,7 +263,7 @@
    },
    "tagline": {
     "en": "Universities, colleges and research labs.",
-    "fr": "Universités, collèges et laboratoires."
+    "fr": "Pour les universités, les collèges et les laboratoires."
    },
    "modules": [
     "net",
@@ -287,7 +287,7 @@
    },
    "tagline": {
     "en": "Choose modules, limits and features.",
-    "fr": "Choisissez modules, limites et fonctions."
+    "fr": "Choisissez vos modules, limites et fonctionnalités."
    },
    "modules": [],
    "capabilities": [],

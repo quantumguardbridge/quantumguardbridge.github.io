@@ -12,7 +12,7 @@ export const CONTACT = {
 export default function Layout({ children }: { children: ReactNode }) {
   const { lang, setLang, t } = useT();
   const online = useService();
-  const links = [['/assessment/', t('Readiness assessment', 'Évaluation de préparation')], ...(online === false ? [] : [['/scan/', t('Free scans', 'Analyses gratuites')]]), ['/upgrade/', t('Plans', 'Forfaits')], ['/insights/', t('News', 'Actualités')]];
+  const links = [['/assessment/', t('Readiness assessment', 'Autoévaluation')], ...(online === false ? [] : [['/scan/', t('Free scans', 'Analyses gratuites')]]), ['/upgrade/', t('Plans', 'Forfaits')], ['/insights/', t('News', 'Actualités')]];
   return (
     <div className="flex min-h-screen flex-col">
       <header className="no-print app-header border-b border-slate-200 bg-paper/95">

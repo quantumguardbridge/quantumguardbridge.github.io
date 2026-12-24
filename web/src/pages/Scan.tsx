@@ -57,7 +57,7 @@ export default function Scan() {
 
   return (
     <div className="wrap max-w-3xl space-y-4 py-10">
-      <h1 className="text-3xl font-bold">{t('Try 5 free scans', 'Essayez 5 analyses gratuites')}</h1>
+      <h1 className="text-3xl font-bold">{t('Try 5 free scans', 'Profitez de 5 analyses gratuites')}</h1>
       <p className="text-slate-600">{t('One TLS check of a public server on port 443: protocol versions, key exchange and certificate. It does not look at your code, your internal network or your stored data.', 'Une vérification TLS d’un serveur public sur le port 443 : versions du protocole, échange de clés et certificat. Elle n’examine ni votre code, ni votre réseau interne, ni vos données stockées.')}</p>
       {token && remaining !== null && <p className="card font-semibold" role="status">{t(`${remaining} of 5 free scans remaining`, `${remaining} analyses gratuites sur 5 restantes`)}</p>}
 
@@ -80,7 +80,7 @@ export default function Scan() {
       {online !== false && token && remaining !== 0 && (
         <form onSubmit={scan} className="card space-y-3">
           <label className="block">{t('Domain', 'Domaine')}<input className="field" name="target" required maxLength={260} placeholder="example.com" /></label>
-          <label className="flex gap-2 text-sm"><input type="checkbox" name="authorised" required /> {t('I own this server or am authorised to test it.', 'Ce serveur m’appartient ou je suis autorisé à le tester.')}</label>
+          <label className="flex gap-2 text-sm"><input type="checkbox" name="authorised" required /> {t('I own this server or am authorised to test it.', 'Ce serveur m’appartient ou j’ai l’autorisation de le tester.')}</label>
           <button className="btn-primary" disabled={busy}>{busy ? t('Scanning…', 'Analyse…') : t('Scan', 'Analyser')}</button>
         </form>
       )}
@@ -89,9 +89,9 @@ export default function Scan() {
       {result && (
         <section className="card">
           <h2 className="text-xl font-bold">{result.host}:{result.port}</h2>
-          <p className="mt-1 text-sm font-semibold text-teal-700">{t('Verified by a live handshake just now', 'Vérifié à l’instant par une négociation réelle')}</p>
+          <p className="mt-1 text-sm font-semibold text-teal-700">{t('Verified by a live handshake just now', 'Vérifié à l’instant par une véritable connexion TLS')}</p>
           <table className="mt-3 w-full text-sm"><tbody>
-            {row(t('Negotiated', 'Négocié'), `${result.negotiated_protocol ?? '—'} · ${result.cipher ?? '—'}`)}
+            {row(t('Negotiated', 'Protocole négocié'), `${result.negotiated_protocol ?? '—'} · ${result.cipher ?? '—'}`)}
             {row(t('Key exchange group', 'Groupe d’échange de clés'), result.negotiated_group ?? '—')}
             {row(t('Hybrid post-quantum key exchange', 'Échange de clés hybride post-quantique'), result.hybrid)}
             {row(t('Classical-only clients', 'Clients uniquement classiques'), result.classical_clients)}

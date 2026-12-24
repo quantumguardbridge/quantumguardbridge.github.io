@@ -11,7 +11,7 @@ export function NewsList({ limit = NEWS.length }: { limit?: number }) {
           <p className="text-xs font-bold uppercase tracking-widest text-teal-700"><time dateTime={item.date}>{item.date}</time> · {item.source}</p>
           <h3 className="text-lg font-semibold">{item.title[lang]}</h3>
           <p className="text-sm text-slate-600">{item.body[lang]}</p>
-          <a className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt-600 underline" href={item.url} target="_blank" rel="noopener noreferrer">{lang === 'fr' ? 'Source (en anglais ou officielle)' : 'Read the source'} <ExternalLink className="h-3 w-3" /></a>
+          <a className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt-600 underline" href={item.url} target="_blank" rel="noopener noreferrer">{lang === 'fr' ? 'Consulter la source' : 'Read the source'} <ExternalLink className="h-3 w-3" /></a>
         </li>
       ))}
     </ul>
@@ -19,14 +19,14 @@ export function NewsList({ limit = NEWS.length }: { limit?: number }) {
 }
 
 export function ArticleCards() {
-  const { t } = useT();
+  const { lang, t } = useT();
   return (
     <ul className="grid gap-4 md:grid-cols-3">
-      {ARTICLES.map((a) => (
-        <li key={a.slug} className="card flex flex-col gap-2" lang="en">
+      {ARTICLES.map((item) => ({ slug: item.slug, ...(lang === 'fr' ? item.fr : item) })).map((a) => (
+        <li key={a.slug} className="card flex flex-col gap-2">
           <h3 className="text-lg font-semibold">{a.title}</h3>
           <p className="text-sm text-slate-600">{a.summary}</p>
-          <a className="btn-secondary mt-auto" href={`/insights/${a.slug}/`}>{t('Read', 'Lire (en anglais)')}</a>
+          <a className="btn-secondary mt-auto" href={`/insights/${a.slug}/`}>{t('Read', 'Lire l’article')}</a>
         </li>
       ))}
     </ul>
@@ -34,12 +34,13 @@ export function ArticleCards() {
 }
 
 export default function Insights() {
-  const { t } = useT();
-  const article = ARTICLES.find((a) => a.slug === window.location.pathname.split('/').filter(Boolean)[1]);
+  const { lang, t } = useT();
+  const found = ARTICLES.find((a) => a.slug === window.location.pathname.split('/').filter(Boolean)[1]);
+  const article = found && (lang === 'fr' ? found.fr : found);
   if (article) {
     return (
-      <article className="wrap max-w-3xl space-y-5 py-10" lang="en">
-        <p><a className="text-sm underline" href="/insights/">All insights</a></p>
+      <article className="wrap max-w-3xl space-y-5 py-10">
+        <p><a className="text-sm underline" href="/insights/">{t('All news and articles', 'Toutes les actualités et les articles')}</a></p>
         <h1 className="text-3xl font-bold">{article.title}</h1>
         <p className="text-lg text-slate-600">{article.summary}</p>
         {article.sections.map(([heading, points]) => (
@@ -48,7 +49,7 @@ export default function Insights() {
             <ul className="list-disc space-y-1 pl-6 text-slate-700">{points.map((p) => <li key={p}>{p}</li>)}</ul>
           </section>
         ))}
-        <p><a className="btn-primary" href="/assessment/">Start the readiness assessment</a></p>
+        <p><a className="btn-primary" href="/assessment/">{t('Start the readiness assessment', 'Faire l’autoévaluation')}</a></p>
       </article>
     );
   }

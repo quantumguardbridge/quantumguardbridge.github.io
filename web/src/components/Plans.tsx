@@ -21,7 +21,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
   const hasModule = (plan: (typeof PLANS)[number], id: string) => {
     if (plan.id === 'custom') return t('Your choice', 'Au choix');
     const choice = (plan as { choose_one_module?: string[] }).choose_one_module;
-    if (choice) return choice.includes(id) ? t('Choose one', 'Un au choix') : null;
+    if (choice) return choice.includes(id) ? t('Choose one', 'L’un des deux') : null;
     return plan.modules.includes(id) ? true : null;
   };
   const cell = (value: true | string | null) => (value === true ? <Check aria-label={t('Included', 'Inclus')} className="mx-auto h-4 w-4 text-teal-700" />
@@ -30,7 +30,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
   return (
     <section aria-labelledby="plans-title" className="space-y-5">
       <h2 id="plans-title" className="text-2xl font-bold">{t('Plans', 'Forfaits')}</h2>
-      <div className="flex flex-wrap gap-2" role="group" aria-label={t('Who you are', 'Qui vous êtes')}>
+      <div className="flex flex-wrap gap-2" role="group" aria-label={t('Who you are', 'Votre profil')}>
         {AUDIENCES.map(([id, en, fr]) => <button key={id} type="button" aria-pressed={audience === id} onClick={() => setAudience(id)} className={audience === id ? 'btn-primary !px-4 !py-2' : 'btn-secondary !px-4 !py-2'}>{t(en, fr)}</button>)}
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -40,13 +40,13 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             <p className="text-sm text-slate-600">{plan.tagline[lang]}</p>
             <p className="text-xl font-bold">{plan.id === 'free' ? '$0' : t('Request a quote', 'Sur devis')}</p>
             <ul className="text-sm text-slate-600">
-              {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez modules, limites et fonctions.')}</li>
-                : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne n’est pas encore ouverte.')}` : ''}</li>
-                : <><li>{t('Hosts per month', 'Hôtes par mois')}: <b>{limit(plan.max_nodes)}</b></li><li>{t('Code targets per month', 'Cibles de code par mois')}: <b>{limit(plan.max_repositories)}</b></li></>}
+              {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
+                : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>
+                : <><li>{t('Hosts per month', 'Hôtes analysés par mois')}: <b>{limit(plan.max_nodes)}</b></li><li>{t('Code targets per month', 'Dépôts de code analysés par mois')}: <b>{limit(plan.max_repositories)}</b></li></>}
             </ul>
             {plan.licensable
               ? <button type="button" className="btn-secondary mt-auto" onClick={() => { onSelect(plan.id); document.getElementById('order')?.scrollIntoView(); }}>{t('Choose', 'Choisir')} {plan.name[lang]}</button>
-              : <a className="btn-secondary mt-auto" href="/assessment/">{t('Start with the free assessment', 'Commencer par l’évaluation gratuite')}</a>}
+              : <a className="btn-secondary mt-auto" href="/assessment/">{t('Start with the free assessment', 'Commencer par l’autoévaluation gratuite')}</a>}
           </article>
         ))}
       </div>
@@ -65,7 +65,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
           </tbody>
         </table>
       </div>
-      <p className="text-sm text-slate-600">{t('Every paid plan includes multi-factor sign-in, audit logs, tenant isolation and security updates. Education plans are for accredited schools, universities and research labs. Government plans are self-hosted with offline licensing; we do not claim any government security certification.', 'Tous les forfaits payants incluent l’authentification multifacteur, les journaux d’audit, l’isolation des locataires et les mises à jour de sécurité. Les forfaits Éducation sont réservés aux établissements et laboratoires reconnus. Les forfaits Gouvernement sont auto-hébergés avec licence hors ligne ; nous ne revendiquons aucune certification gouvernementale.')}</p>
+      <p className="text-sm text-slate-600">{t('Every paid plan includes multi-factor sign-in, audit logs, tenant isolation and security updates. Education plans are for accredited schools, universities and research labs. Government plans are self-hosted with offline licensing; we do not claim any government security certification.', 'Tous les forfaits payants comprennent l’authentification multifacteur, les journaux d’audit, le cloisonnement des données de chaque organisation et les mises à jour de sécurité. Le forfait Éducation est réservé aux établissements d’enseignement et aux laboratoires de recherche reconnus. Le forfait Gouvernement est installé sur vos serveurs, avec une licence activée hors ligne. Nous ne détenons aucune certification de sécurité gouvernementale.')}</p>
     </section>
   );
 }

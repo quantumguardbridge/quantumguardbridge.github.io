@@ -33,16 +33,16 @@ export default function Hero() {
     <section className="bg-slate-950 text-white">
       <div className="wrap grid items-center gap-8 py-16 lg:grid-cols-2">
         <div>
-          <h1 className=" text-4xl font-bold leading-tight sm:text-6xl">{t('See your cryptography. Migrate before the deadline.', 'Voyez votre cryptographie. Migrez avant l’échéance.')}</h1>
-          <p className="mt-5 text-lg text-slate-300">{t('From discovery and inventory to a supplier register, a roadmap and progress reports: one place to run your post-quantum migration, on your own servers if you need to.', 'De la découverte et l’inventaire au registre des fournisseurs, à la feuille de route et aux rapports d’avancement : un seul endroit pour mener votre migration post-quantique, sur vos propres serveurs si nécessaire.')}</p>
+          <h1 className=" text-4xl font-bold leading-tight sm:text-6xl">{t('See your cryptography. Migrate before the deadline.', 'Cartographiez votre cryptographie. Migrez avant l’échéance.')}</h1>
+          <p className="mt-5 text-lg text-slate-300">{t('From discovery and inventory to a supplier register, a roadmap and progress reports: one place to run your post-quantum migration, on your own servers if you need to.', 'Découverte, inventaire, suivi des fournisseurs, feuille de route et rapports d’avancement : pilotez toute votre migration post-quantique au même endroit, au besoin sur vos propres serveurs.')}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a className="btn-primary !bg-teal-500 !text-slate-950 hover:!bg-teal-400" href="/assessment/">{t('Start the free assessment', 'Commencer l’évaluation gratuite')}</a>
+            <a className="btn-primary !bg-teal-500 !text-slate-950 hover:!bg-teal-400" href="/assessment/">{t('Start the free assessment', 'Faire l’évaluation gratuite')}</a>
             <a className="btn-secondary !border-slate-600 !bg-transparent !text-white" href="/upgrade/">{t('See plans', 'Voir les forfaits')}</a>
-            {online !== false && <a className="btn-secondary !border-slate-600 !bg-transparent !text-white" href="/scan/">{t('Try 5 Free Scans', 'Essayer 5 analyses gratuites')}</a>}
+            {online !== false && <a className="btn-secondary !border-slate-600 !bg-transparent !text-white" href="/scan/">{t('Try 5 Free Scans', 'Profiter de 5 analyses gratuites')}</a>}
           </div>
         </div>
-        <Orbit label={t('Illustration: scan results from several sources combined into one cryptographic bill of materials', 'Illustration : les résultats de plusieurs sources réunis en une nomenclature cryptographique')}
-          nodes={[t('Servers', 'Serveurs'), t('Source code', 'Code source'), t('Libraries', 'Bibliothèques'), t('OT devices', 'Appareils TO'), t('Traffic', 'Trafic'), t('Certificates', 'Certificats')]} />
+        <Orbit label={t('Illustration: scan results from several sources combined into one cryptographic bill of materials', 'Illustration : les résultats de plusieurs sources regroupés dans un seul inventaire cryptographique')}
+          nodes={[t('Servers', 'Serveurs'), t('Source code', 'Code source'), t('Libraries', 'Bibliothèques'), t('OT devices', 'Équipements TO'), t('Traffic', 'Trafic réseau'), t('Certificates', 'Certificats')]} />
       </div>
     </section>
   );
