@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-import { ShieldCheck } from 'lucide-react';
 import { useService, useT } from '../lib';
 
 export const CONTACT = {
@@ -17,7 +16,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <header className="no-print app-header border-b border-slate-200 bg-paper/95">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 py-4">
-          <a href="/" className="flex items-center gap-2 font-serif text-lg font-bold"><ShieldCheck className="h-6 w-6 text-teal-700" />QuantumGuard Bridge</a>
+          <a href="/" className="flex items-center gap-2 font-serif text-lg font-bold"><img src="/logo.jpg" alt="" width="44" height="44" className="h-11 w-11 rounded-full" />QuantumGuard Bridge</a>
           <nav aria-label="Main" className="flex flex-wrap items-center gap-4 text-sm font-medium">
             {links.map(([href, label]) => <a key={href} href={href} className="hover:text-teal-700">{label}</a>)}
             <a href="/#contact" className="hover:text-teal-700">{t('Contact', 'Contact')}</a>
