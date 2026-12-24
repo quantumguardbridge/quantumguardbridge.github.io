@@ -3,10 +3,11 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { CONTACT } from '../components/Layout';
 import { Architecture, CbomGraph, HndlTimeline } from '../components/Visuals';
-import { useT } from '../lib';
+import { useT, useService } from '../lib';
 
 export default function Home() {
   const { t } = useT();
+  const online = useService();
   const still = useReducedMotion();
   const rise = still ? {} : { initial: { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.4 } };
 
@@ -39,8 +40,8 @@ export default function Home() {
           <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">{t('Know your cryptographic exposure before it becomes a deadline.', 'Connaissez votre exposition cryptographique avant qu’elle ne devienne une échéance.')}</h1>
           <p className="mt-4 text-lg text-slate-600">{t('QuantumGuard Bridge helps you find where quantum-vulnerable cryptography is used, decide what to fix first and keep evidence of progress.', 'QuantumGuard Bridge vous aide à repérer la cryptographie vulnérable au quantique, à décider quoi corriger en premier et à conserver la preuve des progrès.')}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a className="btn-primary" href="/scan/">{t('Try 5 Free Scans', 'Essayer 5 analyses gratuites')} <ArrowRight className="h-4 w-4" /></a>
-            <a className="btn-secondary" href="/assessment/">{t('Start the readiness assessment', 'Commencer l’évaluation')}</a>
+            {online !== false && <a className="btn-primary" href="/scan/">{t('Try 5 Free Scans', 'Essayer 5 analyses gratuites')} <ArrowRight className="h-4 w-4" /></a>}
+            <a className={online === false ? 'btn-primary' : 'btn-secondary'} href="/assessment/">{t('Start the readiness assessment', 'Commencer l’évaluation')}</a>
           </div>
         </motion.div>
         <div className="card"><Architecture label={t('From what you run to a prioritised migration plan', 'De vos systèmes à un plan de migration priorisé')} /></div>

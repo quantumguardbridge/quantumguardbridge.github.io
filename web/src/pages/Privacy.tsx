@@ -1,8 +1,9 @@
 import { CONTACT } from '../components/Layout';
-import { useT } from '../lib';
+import { useService, useT } from '../lib';
 
 export default function Privacy() {
   const { t } = useT();
+  const online = useService();
   const items = t([
     'Assessment: your history stays in your browser. Completed answers are recorded without your name; if you request a roadmap, your name, email, company, message and answers are stored.',
     'Free scans: your email (to send a code and count scans), the domains you scan and the result’s key-exchange group.',
@@ -21,6 +22,7 @@ export default function Privacy() {
   return (
     <div className="wrap max-w-3xl space-y-4 py-10">
       <h1 className="text-3xl font-bold">{t('Privacy', 'Confidentialité')}</h1>
+      {online === false && <p className="card">{t('Online scans, orders and roadmap requests are not open yet, so this website sends none of your information to a server of ours. If you email us, we receive it in our mailbox. The points below about scans and orders apply once those services open.', 'Les analyses, commandes et demandes de feuille de route en ligne ne sont pas encore ouvertes : ce site n’envoie donc aucun de vos renseignements à un serveur à nous. Si vous nous écrivez, nous les recevons dans notre boîte courriel. Les points ci-dessous sur les analyses et les commandes s’appliqueront à l’ouverture de ces services.')}</p>}
       <ul className="card list-disc space-y-2 pl-10">{items.map((item) => <li key={item}>{item}</li>)}</ul>
       <p>{t('To see, correct or delete your information, write to', 'Pour consulter, corriger ou supprimer vos renseignements, écrivez à')} <a className="underline" href={`mailto:${CONTACT.company}`}>{CONTACT.company}</a>.</p>
     </div>

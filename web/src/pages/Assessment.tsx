@@ -69,7 +69,7 @@ export default function Assessment() {
         <>
           <Results result={evaluate(bank, shown.answers, false)} completedAt={formatDateTime(shown.completed_at)}
             onRestart={() => { setShown(null); setStatus(''); }} onRequestRoadmap={() => setAsking(true)}
-            upgradeCta={<div className="flex flex-wrap gap-3"><a className="btn-primary" href="/upgrade/">Upgrade to unlock every step</a><a className="btn-secondary" href="/scan/">Try 5 Free Scans</a></div>} />
+            upgradeCta={<div className="flex flex-wrap gap-3"><a className="btn-primary" href="/upgrade/">Upgrade to unlock every step</a>{online !== false && <a className="btn-secondary" href="/scan/">Try 5 Free Scans</a>}</div>} />
           {asking && online === false && (
             <p className="card no-print" role="status">To request a personalized roadmap, email <a className="underline" href="mailto:info@quantumguardbridge.com?subject=Roadmap%20request">info@quantumguardbridge.com</a>.</p>
           )}
