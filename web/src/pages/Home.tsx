@@ -57,6 +57,7 @@ export default function Home() {
 
       <section aria-labelledby="who" className="wrap pb-14">
         <h2 id="who" className="text-3xl font-bold">{t('A plan for every size', 'Un forfait pour chaque type d’organisation')}</h2>
+        <p className="mt-2 text-slate-600">{t('Available today: self-hosted on your own servers, from $490 USD a year.', 'Offert dès maintenant : installation sur vos serveurs, à partir de 490 $ US par an.')} <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('Cloud SaaS: Coming Soon', 'SaaS : bientôt offert')}</span></p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {audiences.map(([name, body]) => <li key={name} className="card !p-4"><a className="block" href="/upgrade/"><b className="block">{name}</b><span className="text-sm text-slate-600">{body}</span></a></li>)}
         </ul>
@@ -109,7 +110,7 @@ export default function Home() {
           </div>
           <ul className="space-y-2 text-sm">
             <li><b>{t('Company', 'Entreprise')}:</b> <a className="text-cobalt-600 underline" href={`mailto:${CONTACT.company}`}>{CONTACT.company}</a></li>
-            <li><b>{t('Founder', 'Fondateur')}:</b> Mohammad-Reza Gerami · <a className="text-cobalt-600 underline" href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a></li>
+            <li><b>{t('Founder', 'Fondateur')}:</b> Mohammad-Reza Gerami</li>
             <li className="flex gap-4"><a className="text-cobalt-600 underline" href={CONTACT.founderLinkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a><a className="text-cobalt-600 underline" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('Book a meeting', 'Prendre un rendez-vous')}</a></li>
           </ul>
         </div>

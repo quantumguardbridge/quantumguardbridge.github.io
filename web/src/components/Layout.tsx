@@ -3,7 +3,7 @@ import { ShieldCheck } from 'lucide-react';
 import { useService, useT } from '../lib';
 
 export const CONTACT = {
-  company: 'info@quantumguardbridge.com', founder: 'mr.gerami@gmail.com',
+  company: 'info@quantumguardbridge.com',
   meet30: 'https://calendar.app.google/XzNyMh7ovYsVn1LFA',
   meet60: 'https://calendar.app.google/LHx4H4x7qPMQV8gF6',
   founderLinkedIn: 'https://www.linkedin.com/in/mohammad-reza-gerami/', companyLinkedIn: 'https://www.linkedin.com/company/110106196',
@@ -12,7 +12,7 @@ export const CONTACT = {
 export default function Layout({ children }: { children: ReactNode }) {
   const { lang, setLang, t } = useT();
   const online = useService();
-  const links = [['/assessment/', t('Readiness assessment', 'Autoévaluation')], ...(online === false ? [] : [['/scan/', t('Free scans', 'Analyses gratuites')]]), ['/upgrade/', t('Plans', 'Forfaits')], ['/insights/', t('News', 'Actualités')]];
+  const links = [['/assessment/', t('Readiness assessment', 'Autoévaluation')], ...(online === false ? [] : [['/scan/', t('Free scans', 'Analyses gratuites')]]), ['/upgrade/', t('Plans', 'Forfaits')], ['/insights/', t('News', 'Actualités')], ['/about/', t('About', 'À propos')]];
   return (
     <div className="flex min-h-screen flex-col">
       <header className="no-print app-header border-b border-slate-200 bg-paper/95">

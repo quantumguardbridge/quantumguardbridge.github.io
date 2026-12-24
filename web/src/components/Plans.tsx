@@ -6,6 +6,17 @@ import { useService, useT } from '../lib';
 export type PlanId = string;
 export const PLANS = catalog.plans;
 export const ORDERABLE = PLANS.filter((plan) => plan.licensable);
+export const money = (amount: number, lang: 'en' | 'fr') => (lang === 'fr' ? `${amount.toLocaleString('fr-CA')} $ US` : `$${amount.toLocaleString('en-US')} USD`);
+
+/** The published annual price of a plan, from the catalogue the platform also shows. */
+export function priceLabel(plan: (typeof PLANS)[number], lang: 'en' | 'fr'): string {
+  const fr = lang === 'fr';
+  if (plan.price_year === null) return fr ? 'Sur devis' : 'Request a quote';
+  if (plan.price_year === 0) return money(0, lang);
+  const yearly = `${money(plan.price_year, lang)} ${fr ? '/ an' : '/ year'}`;
+  if (!plan.price_from) return yearly;
+  return fr ? `À partir de ${yearly} (sur devis)` : `Starting at ${yearly} (request a quote)`;
+}
 
 const AUDIENCES: [string, string, string][] = [
   ['all', 'All plans', 'Tous les forfaits'], ['individual', 'Individuals', 'Particuliers'], ['business', 'Small and medium business', 'PME'],
@@ -22,7 +33,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
     if (plan.id === 'custom') return t('Your choice', 'Au choix');
     const choice = (plan as { choose_one_module?: string[] }).choose_one_module;
     if (choice) return choice.includes(id) ? t('Choose one', 'L’un des deux') : null;
-    return plan.modules.includes(id) ? true : null;
+    return (plan.modules as string[]).includes(id) ? true : null;
   };
   const cell = (value: true | string | null) => (value === true ? <Check aria-label={t('Included', 'Inclus')} className="mx-auto h-4 w-4 text-teal-700" />
     : value === null ? <Minus aria-label={t('Not included', 'Non inclus')} className="mx-auto h-4 w-4 text-slate-400" /> : <span className="text-xs">{value}</span>);
@@ -38,11 +49,13 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
           <article key={plan.id} className={`card flex flex-col gap-2 ${plan.highlight ? '!border-teal-700' : ''} ${selected === plan.id ? 'ring-2 ring-teal-700' : ''}`}>
             <h3 className="text-lg font-bold">{plan.name[lang]}</h3>
             <p className="text-sm text-slate-600">{plan.tagline[lang]}</p>
-            <p className="text-xl font-bold">{plan.id === 'free' ? t('$0', '0 $') : t('Request a quote', 'Sur devis')}</p>
+            <p className="text-xl font-bold">{priceLabel(plan, lang)}</p>
             <ul className="text-sm text-slate-600">
               {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
                 : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>
-                : <><li>{t('Hosts per month', 'Hôtes analysés par mois')}: <b>{limit(plan.max_nodes)}</b></li><li>{t('Code targets per month', 'Dépôts de code analysés par mois')}: <b>{limit(plan.max_repositories)}</b></li></>}
+                : <><li>{t('Hosts per month:', 'Hôtes analysés par mois :')} <b>{limit(plan.max_nodes)}</b></li><li>{t('Code targets per month:', 'Dépôts de code analysés par mois :')} <b>{limit(plan.max_repositories)}</b></li></>}
+              {(plan.capabilities as string[]).includes('cbom') && <li>{t('Full CBOM export and signed reports', 'Export CBOM complet et rapports signés')}</li>}
+              {plan.id === 'education' && <li>{t('Verified academic email domain required', 'Domaine de courriel universitaire vérifié exigé')}</li>}
             </ul>
             {plan.licensable
               ? <button type="button" className="btn-secondary mt-auto" onClick={() => { onSelect(plan.id); document.getElementById('order')?.scrollIntoView(); }}>{t('Choose', 'Choisir')} {plan.name[lang]}</button>
@@ -50,6 +63,9 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
           </article>
         ))}
       </div>
+
+      <p className="font-semibold">{catalog.pricing_note[lang]}</p>
+      <p className="text-sm text-slate-600">{t('Cloud SaaS: coming soon. Self-hosted on your own servers is available today.', 'Service infonuagique (SaaS) : bientôt offert. L’installation sur vos serveurs est offerte dès maintenant.')}</p>
 
       <div className="card overflow-x-auto !p-0">
         <table className="w-full min-w-[44rem] text-sm">

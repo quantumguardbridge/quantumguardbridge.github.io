@@ -8,6 +8,7 @@ import { LangProvider } from './lib';
 import { encryptLead } from './leads';
 import { takePrefill } from './pages/Upgrade';
 import Upgrade from './pages/Upgrade';
+import About from './pages/About';
 
 const full = bank as unknown as Bank;
 const ids = full.dimensions.flatMap((d) => d.questions.map((q) => q.id));
@@ -26,22 +27,53 @@ describe('public assessment', () => {
 });
 
 describe('upgrade page', () => {
-  it('reads the pre-fill and removes it from the address bar', () => {
+  it('reads plan and identifiers from the fragment only, then clears the address bar', () => {
     let replaced = '';
-    const prefill = takePrefill(
-      { hash: '#deployment=onprem&tenant_id=t1&tenant_name=Acme%0Arm&hardware_id=h1', search: '', pathname: '/upgrade/' } as Location,
-      { replaceState: (_a: unknown, _b: string, url: string) => { replaced = url; } } as unknown as History,
-    );
-    expect(prefill).toMatchObject({ deployment: 'onprem', tenant_id: 't1', tenant_name: 'Acmerm', hardware_id: 'h1' });
+    const history = { replaceState: (_a: unknown, _b: string, url: string) => { replaced = url; } } as unknown as History;
+    const prefill = takePrefill({ hash: '#plan=medium&tenant_id=t1&tenant_name=Acme%0Arm&hardware_id=h1', search: '', pathname: '/upgrade/' } as Location, history);
+    expect(prefill).toMatchObject({ plan: 'medium', tenant_id: 't1', tenant_name: 'Acmerm', hardware_id: 'h1' });
     expect(replaced).toBe('/upgrade/');
+    const fromQuery = takePrefill({ hash: '#plan=free', search: '?plan=medium&tenant_id=t1&status=success', pathname: '/upgrade/' } as Location, history);
+    expect(fromQuery).toMatchObject({ plan: '', tenant_id: '', status: 'success' });
   });
 
-  it('asks for hardware identifiers only for self-hosted and warns about bank fraud', () => {
+  it('pre-selects the plan and price sent by the QGB app without logging or re-exposing anything', async () => {
+    // The same address the platform test expects from "Select Small Business", with another plan to prove selection.
+    window.history.replaceState(null, '', '/upgrade/#plan=medium&tenant_name=Acme+Corp&tenant_id=11111111-2222-3333-4444-555555555555&hardware_id=hw-0123456789');
+    const logs = (['log', 'info', 'warn', 'error', 'debug'] as const).map((level) => vi.spyOn(console, level));
+    vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
+    vi.resetModules();
+    const { default: Page } = await import('./pages/Upgrade');
+    const { LangProvider: Provider } = await import('./lib');
+    render(<Provider><Page /></Provider>);
+    expect([window.location.hash, window.location.search]).toEqual(['', '']);
+    expect((screen.getByLabelText('Plan') as HTMLSelectElement).value).toBe('medium');
+    expect(screen.getByTestId('order-price')).toHaveTextContent('$9,500 USD / year');
+    expect(screen.getByLabelText('Tenant name')).toHaveValue('Acme Corp');
+    expect(screen.getByLabelText('Tenant ID')).toHaveValue('11111111-2222-3333-4444-555555555555');
+    expect(screen.getByLabelText('Hardware ID')).toHaveValue('hw-0123456789');
+    fireEvent.change(screen.getByLabelText('Term'), { target: { value: '3' } });
+    expect(screen.getByTestId('order-total')).toHaveTextContent('$24,225 USD');
+    fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
+    fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
+    fireEvent.submit((await screen.findByRole('button', { name: 'Prepare my order' })).closest('form')!);
+    const body = decodeURIComponent((await screen.findByRole('link', { name: 'Open in my email app' })).getAttribute('href')!);
+    for (const line of ['Plan ID: medium', 'Price: $24,225 USD for 3 year(s)', 'Term: 3 year(s), expiry-days 1095', 'Modules: net,app', 'Tenant name: Acme Corp',
+      'Tenant ID: 11111111-2222-3333-4444-555555555555', 'Hardware ID: hw-0123456789', 'We never change payment or bank details by email']) {
+      expect(body).toContain(line);
+    }
+    for (const spy of logs) for (const call of spy.mock.calls) expect(String(call)).not.toMatch(/hw-0123456789|11111111-2222/);
+    logs.forEach((spy) => spy.mockRestore());
+    vi.unstubAllGlobals();
+  });
+
+  it('offers self-hosted only, marks Cloud SaaS as coming soon and warns about bank fraud', () => {
     render(<LangProvider><Upgrade /></LangProvider>);
     expect(screen.getByText(/We never change bank details by email/)).toBeInTheDocument();
+    expect(screen.getByText('Coming Soon')).toBeInTheDocument();
+    expect(screen.queryByRole('radio', { name: /Cloud SaaS/ })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Notify me by email' }).getAttribute('href')).toMatch(/^mailto:info@quantumguardbridge\.com/);
     expect(screen.getByLabelText('Hardware ID')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('radio', { name: /Cloud SaaS/ }));
-    expect(screen.queryByLabelText('Hardware ID')).toBeNull();
   });
 
   it('collects the order on the page and composes the email when no service answers', async () => {
@@ -68,5 +100,14 @@ describe('report download entry', () => {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, aes, bytes(body));
     expect(version).toBe('v1');
     expect(JSON.parse(new TextDecoder().decode(plain))).toEqual({ email: 'a@example.com', role: 'CISO' });
+  });
+});
+
+describe('about page', () => {
+  it('states the founding, the mission and links the company LinkedIn page', () => {
+    render(<LangProvider><About /></LangProvider>);
+    expect(document.body.textContent).toContain('founded in November 2025');
+    expect(document.body.textContent).toContain('stay secure in the quantum era');
+    expect(screen.getByRole('link', { name: 'Follow us on LinkedIn' }).getAttribute('href')).toBe('https://www.linkedin.com/company/110106196');
   });
 });
