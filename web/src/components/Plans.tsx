@@ -38,7 +38,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
           <article key={plan.id} className={`card flex flex-col gap-2 ${plan.highlight ? '!border-teal-700' : ''} ${selected === plan.id ? 'ring-2 ring-teal-700' : ''}`}>
             <h3 className="text-lg font-bold">{plan.name[lang]}</h3>
             <p className="text-sm text-slate-600">{plan.tagline[lang]}</p>
-            <p className="text-xl font-bold">{plan.id === 'free' ? '$0' : t('Request a quote', 'Sur devis')}</p>
+            <p className="text-xl font-bold">{plan.id === 'free' ? t('$0', '0 $') : t('Request a quote', 'Sur devis')}</p>
             <ul className="text-sm text-slate-600">
               {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
                 : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>

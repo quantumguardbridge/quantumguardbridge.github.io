@@ -40,12 +40,24 @@ export default function Upgrade() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [order, setOrder] = useState('');
+  const offline = online === false;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
     setBusy(true); setError(''); setMessage('');
     if ((single || custom) && !chosenModules.length) { setError(t('Choose at least one module.', 'Choisissez au moins un module.')); setBusy(false); return; }
+    if (offline) {
+      const name = PLANS.find((p) => p.id === plan)?.name.en;
+      setOrder([
+        `Plan: ${name}`, ...(chosenModules.length ? [`Modules: ${chosenModules.join(', ')}`] : []), ...(chosenFeatures.length ? [`Features: ${chosenFeatures.join(', ')}`] : []),
+        `Deployment: ${deployment === 'saas' ? 'Cloud SaaS' : 'Self-hosted'}`, `Company: ${form.company}`, `Billing email: ${form.email}`,
+        ...(deployment === 'onprem' ? [`Tenant name: ${form.tenant_name}`, `Tenant ID: ${form.tenant_id.trim()}`, `Hardware ID: ${form.hardware_id.trim()}`] : []),
+      ].join('\n'));
+      setBusy(false);
+      return;
+    }
     try {
       const order = await api<{ order_id: string; checkout_url: string | null }>('/api/orders', {
         plan, modules: chosenModules, features: chosenFeatures, deployment, method: form.method, email: form.email, company: form.company, consent: form.consent === 'on',
@@ -65,12 +77,6 @@ export default function Upgrade() {
     [t('Receive your signed licence', 'Recevez votre licence signée'), t('After the payment is confirmed, we sign a licence for your hardware ID and email it to your billing address.', 'Une fois le paiement confirmé, nous signons une licence liée à votre identifiant matériel et l’envoyons à votre adresse de facturation.')],
     [t('Activate it, offline', 'Activez la licence hors ligne'), t('In QGB, open Settings > License, paste the licence and activate. No internet connection is needed.', 'Dans QGB, ouvrez Paramètres > Licence, collez la licence et activez. Aucune connexion Internet n’est nécessaire.')],
   ];
-
-  const orderBody = [
-    `Plan: ${PLANS.find((p) => p.id === plan)?.name.en}`, ...(chosenModules.length ? [`Modules: ${chosenModules.join(', ')}`] : []), ...(chosenFeatures.length ? [`Features: ${chosenFeatures.join(', ')}`] : []),
-    `Deployment: ${deployment === 'saas' ? 'Cloud SaaS' : 'Self-hosted'}`, 'Company: ',
-    ...(deployment === 'onprem' ? [`Tenant name: ${prefill.tenant_name}`, `Tenant ID: ${prefill.tenant_id}`, `Hardware ID: ${prefill.hardware_id}`] : []),
-  ].join('\n');
 
   return (
     <div className="wrap space-y-5 py-10">
@@ -114,30 +120,34 @@ export default function Upgrade() {
         ))}
       </div>
 
-      {online === false ? (
-        <div className="card space-y-3">
-          <p>{t('Online ordering is not open yet. Send us your order by email and we will reply with a Stripe invoice.', 'La commande en ligne n’est pas encore ouverte. Envoyez-nous votre commande par courriel : nous vous répondrons avec une facture Stripe.')}</p>
-          <a className="btn-primary" href={`mailto:${CONTACT.company}?subject=${encodeURIComponent('QGB license order')}&body=${encodeURIComponent(orderBody)}`}>{t('Email my order', 'Envoyer ma commande par courriel')}</a>
-        </div>
-      ) : (
       <form onSubmit={submit} className="card grid gap-3 sm:grid-cols-2">
         <label>{t('Company name', 'Nom de l’entreprise')}<input className="field" name="company" required maxLength={160} autoComplete="organization" /></label>
         <label>{t('Billing email', 'Courriel de facturation')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
         {deployment === 'onprem' && (
           <>
-            <label>{t('Tenant name', 'Nom de l’organisation (dans QGB)')}<input className="field" name="tenant_name" required maxLength={120} defaultValue={prefill.tenant_name} /></label>
-            <label>{t('Tenant ID', 'Identifiant de l’organisation')}<input className="field font-mono text-sm" name="tenant_id" required pattern="\s*[0-9a-fA-F\-]{32,36}\s*" maxLength={36} defaultValue={prefill.tenant_id} /></label>
-            <label className="sm:col-span-2">{t('Hardware ID', 'Identifiant matériel')}<input className="field font-mono text-sm" name="hardware_id" required minLength={8} maxLength={128} defaultValue={prefill.hardware_id} /></label>
+            {offline && <p className="text-sm text-slate-600 sm:col-span-2">{t('Leave the three identifiers blank if QGB is not installed yet.', 'Si QGB n’est pas encore installé, laissez les trois identifiants vides.')}</p>}
+            <label>{t('Tenant name', 'Nom de l’organisation (dans QGB)')}<input className="field" name="tenant_name" required={!offline} maxLength={120} defaultValue={prefill.tenant_name} /></label>
+            <label>{t('Tenant ID', 'Identifiant de l’organisation')}<input className="field font-mono text-sm" name="tenant_id" required={!offline} pattern="\s*[0-9a-fA-F\-]{32,36}\s*" maxLength={36} defaultValue={prefill.tenant_id} /></label>
+            <label className="sm:col-span-2">{t('Hardware ID', 'Identifiant matériel')}<input className="field font-mono text-sm" name="hardware_id" required={!offline} minLength={8} maxLength={128} defaultValue={prefill.hardware_id} /></label>
           </>
         )}
         <input type="hidden" name="method" value="invoice" />
         <p className="text-sm text-slate-600 sm:col-span-2">{t('We reply with a quote and a Stripe invoice. We never ask for card details by email.', 'Nous répondons avec un devis et une facture Stripe. Nous ne demandons jamais de numéro de carte par courriel.')}</p>
         <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Use these details to process my order.', 'J’accepte que ces renseignements servent à traiter ma commande.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></span></label>
-        <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : t('Continue', 'Continuer')}</button>
+        <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : offline ? t('Prepare my order', 'Préparer ma commande') : t('Continue', 'Continuer')}</button>
         {message && <p role="status" className="sm:col-span-2">{message}</p>}
+        {offline && order && (
+          <div role="status" className="space-y-3 sm:col-span-2">
+            <p>{t('Your order is ready. Send it to', 'Votre commande est prête. Envoyez-la à')} <b>{CONTACT.company}</b>.</p>
+            <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-slate-100 p-3 text-xs">{order}</pre>
+            <div className="flex flex-wrap gap-3">
+              <a className="btn-primary" href={`mailto:${CONTACT.company}?subject=${encodeURIComponent('QGB license order')}&body=${encodeURIComponent(order)}`}>{t('Open in my email app', 'Ouvrir dans mon logiciel de courriel')}</a>
+              <button type="button" className="btn-secondary" onClick={() => void navigator.clipboard.writeText(order).then(() => setMessage(t('Copied.', 'Copié.')))}>{t('Copy the order', 'Copier la commande')}</button>
+            </div>
+          </div>
+        )}
         {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
       </form>
-      )}
 
       <section className="card">
         <h2 className="text-xl font-bold">{t('How to Buy & Activate Your Offline License', 'Acheter et activer votre licence hors ligne')}</h2>

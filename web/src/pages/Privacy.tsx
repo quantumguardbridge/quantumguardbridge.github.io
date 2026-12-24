@@ -18,7 +18,7 @@ export default function Privacy() {
     'Analyses gratuites : votre courriel (envoi du code et décompte), les domaines analysés et le groupe d’échange de clés obtenu.',
     'Commandes : entreprise, courriel de facturation et, pour les licences auto-hébergées, le nom et l’identifiant de l’organisation et l’identifiant matériel. Les paiements par carte sont entièrement traités par Stripe.',
     'Ces enregistrements sont chiffrés au repos (AES-256-GCM). Seul un administrateur peut les déchiffrer, et chaque accès est journalisé.',
-    'Les adresses réseau servent à limiter le débit sous forme d’empreintes chiffrées. Les connexions administrateur enregistrent l’adresse.',
+    'Les adresses réseau servent à limiter le débit sous forme d’empreintes calculées avec une clé secrète. Les connexions administrateur enregistrent l’adresse.',
     'Les enregistrements autres que les commandes sont supprimés après la période de conservation (un an par défaut).',
   ]);
   return (

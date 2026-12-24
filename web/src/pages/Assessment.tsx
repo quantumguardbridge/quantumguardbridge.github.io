@@ -6,7 +6,7 @@ import { evaluate, formatDateTime, toHistoryItem, withDeltas } from '../assessme
 import type { Answers, Bank } from '../assessment/types';
 import Wizard from '../assessment/Wizard';
 import { saveLead } from '../leads';
-import { api, useService } from '../lib';
+import { api, useService, useT } from '../lib';
 import '../assessment/assessment.css';
 
 const bank = bankJson as unknown as Bank;
@@ -24,6 +24,7 @@ export function loadRuns(): Run[] {
 }
 
 export default function Assessment() {
+  const { lang, t } = useT();
   const [tab, setTab] = useState<'assessment' | 'history'>('assessment');
   const [runs, setRuns] = useState(loadRuns);
   const [shown, setShown] = useState<Run | null>(null);
@@ -40,7 +41,7 @@ export default function Assessment() {
     const form = new FormData(event.currentTarget);
     const email = String(form.get('email')).trim();
     const role = String(form.get('role')).trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !role) { setStatus('Enter a valid email address and your role.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !role) { setStatus(t('Enter a valid email address and your role.', 'Entrez une adresse courriel valide et votre rôle.')); return; }
     setSaving(true); setStatus('');
     // A failure on our side must not keep the visitor from their report.
     if (await saveLead(email, role)) sessionStorage.setItem('qgb-report-lead', '1');
@@ -62,21 +63,22 @@ export default function Assessment() {
     const form = Object.fromEntries(new FormData(event.currentTarget));
     try {
       await api('/api/roadmap-request', { name: form.name, email: form.email, company: form.company, message: form.message ?? '', consent: form.consent === 'on', answers: shown?.answers });
-      setStatus('Thank you. We will reply by email.');
+      setStatus(t('Thank you. We will reply by email.', 'Merci. Nous vous répondrons par courriel.'));
       setAsking(false);
     } catch (error) {
-      setStatus(`${(error as Error).message} You can also email info@quantumguardbridge.com.`);
+      setStatus(`${(error as Error).message} ${t('You can also email', 'Vous pouvez aussi écrire à')} info@quantumguardbridge.com.`);
     }
   };
 
   return (
-    <div className="wrap space-y-4 py-8" lang="en">
+    <div className="wrap space-y-4 py-8">
+      {lang === 'fr' && <p className="card no-print">Le questionnaire et le rapport sont offerts en anglais seulement pour le moment.</p>}
       <div role="tablist" className="no-print flex gap-2">
-        {([['assessment', 'Assessment'], ['history', 'Progress & History']] as const).map(([key, label]) => (
+        {([['assessment', t('Assessment', 'Évaluation')], ['history', t('Progress & History', 'Progrès et historique')]] as const).map(([key, label]) => (
           <button key={key} role="tab" type="button" aria-selected={tab === key} onClick={() => setTab(key)} className={tab === key ? 'btn-primary' : 'btn-secondary'}>{label}</button>
         ))}
       </div>
-      <p className="no-print text-sm text-slate-600">Your history is kept in this browser only. When the site’s service is available, completed answers are also recorded encrypted, without your name.</p>
+      <p className="no-print text-sm text-slate-600">{t('Your history is kept in this browser only. When the site’s service is available, completed answers are also recorded encrypted, without your name.', 'Votre historique est conservé uniquement dans ce navigateur. Lorsque le service du site est offert, les réponses terminées sont aussi enregistrées sous forme chiffrée, sans votre nom.')}</p>
 
       {tab === 'history' && (
         <History items={withDeltas(runs.map((r) => toHistoryItem(r.id, r.completed_at, evaluate(bank, r.answers, false))))}
@@ -87,29 +89,29 @@ export default function Assessment() {
         <>
           <Results result={evaluate(bank, shown.answers, false)} completedAt={formatDateTime(shown.completed_at)}
             onRestart={() => { setShown(null); setStatus(''); setGate(false); }} onDownload={download} onRequestRoadmap={() => setAsking(true)}
-            upgradeCta={<div className="flex flex-wrap gap-3"><a className="btn-primary" href="/upgrade/">Upgrade to unlock every step</a>{online !== false && <a className="btn-secondary" href="/scan/">Try 5 Free Scans</a>}</div>} />
+            upgradeCta={<div className="flex flex-wrap gap-3"><a className="btn-primary" href="/upgrade/">{t('Upgrade to unlock every step', 'Passez à un forfait payant pour voir toutes les étapes')}</a>{online !== false && <a className="btn-secondary" href="/scan/">{t('Try 5 Free Scans', 'Profitez de 5 analyses gratuites')}</a>}</div>} />
           {gate && (
-            <form onSubmit={submitLead} noValidate className="card no-print grid gap-3 sm:grid-cols-2" aria-label="Download your report">
-              <h2 className="text-xl font-bold sm:col-span-2">Download your report</h2>
-              <label>Email<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" autoFocus /></label>
-              <label>Your role<input className="field" name="role" required maxLength={100} list="roles" autoComplete="organization-title" /></label>
+            <form onSubmit={submitLead} noValidate className="card no-print grid gap-3 sm:grid-cols-2" aria-label={t('Download your report', 'Télécharger votre rapport')}>
+              <h2 className="text-xl font-bold sm:col-span-2">{t('Download your report', 'Télécharger votre rapport')}</h2>
+              <label>{t('Email', 'Courriel')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" autoFocus /></label>
+              <label>{t('Your role', 'Votre rôle')}<input className="field" name="role" required maxLength={100} list="roles" autoComplete="organization-title" /></label>
               <datalist id="roles">{['CISO', 'Security architect', 'IT manager', 'Developer', 'Compliance or risk officer', 'Consultant', 'Researcher or student', 'Executive'].map((r) => <option key={r} value={r} />)}</datalist>
-              <p className="text-sm text-slate-600 sm:col-span-2">Your email and role are encrypted in this browser, then stored in our Google Sheet so we can follow up. Only we can read them. See <a className="underline" href="/privacy/">privacy</a>.</p>
-              <button className="btn-primary sm:col-span-2" disabled={saving}>{saving ? 'Saving…' : 'Continue to download'}</button>
+              <p className="text-sm text-slate-600 sm:col-span-2">{t('Your email and role are encrypted in this browser, then stored in our Google Sheet so we can follow up. Only we can read them.', 'Votre courriel et votre rôle sont chiffrés dans ce navigateur, puis conservés dans notre feuille Google pour que nous puissions vous recontacter. Nous seuls pouvons les lire.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></p>
+              <button className="btn-primary sm:col-span-2" disabled={saving}>{saving ? t('Saving…', 'Enregistrement…') : t('Continue to download', 'Continuer vers le téléchargement')}</button>
             </form>
           )}
           {asking && online === false && (
-            <p className="card no-print" role="status">To request a personalized roadmap, email <a className="underline" href="mailto:info@quantumguardbridge.com?subject=Roadmap%20request">info@quantumguardbridge.com</a>.</p>
+            <p className="card no-print" role="status">{t('To request a personalized roadmap, email', 'Pour demander une feuille de route personnalisée, écrivez à')} <a className="underline" href="mailto:info@quantumguardbridge.com?subject=Roadmap%20request">info@quantumguardbridge.com</a>.</p>
           )}
           {asking && online !== false && (
             <form onSubmit={request} className="card no-print grid gap-3 sm:grid-cols-2">
-              <h2 className="text-xl font-bold sm:col-span-2">Request Personalized Roadmap</h2>
-              <label>Name<input className="field" name="name" required maxLength={120} autoComplete="name" /></label>
-              <label>Work email<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
-              <label className="sm:col-span-2">Company<input className="field" name="company" required maxLength={160} autoComplete="organization" /></label>
-              <label className="sm:col-span-2">Anything we should know (optional)<textarea className="field" name="message" maxLength={2000} rows={3} /></label>
-              <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>Send these details and my answers to QuantumGuard Bridge. See <a className="underline" href="/privacy/">privacy</a>.</span></label>
-              <button className="btn-primary sm:col-span-2">Send request</button>
+              <h2 className="text-xl font-bold sm:col-span-2">{t('Request Personalized Roadmap', 'Demander une feuille de route personnalisée')}</h2>
+              <label>{t('Name', 'Nom')}<input className="field" name="name" required maxLength={120} autoComplete="name" /></label>
+              <label>{t('Work email', 'Courriel professionnel')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+              <label className="sm:col-span-2">{t('Company', 'Entreprise')}<input className="field" name="company" required maxLength={160} autoComplete="organization" /></label>
+              <label className="sm:col-span-2">{t('Anything we should know (optional)', 'Autres renseignements utiles (facultatif)')}<textarea className="field" name="message" maxLength={2000} rows={3} /></label>
+              <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Send these details and my answers to QuantumGuard Bridge.', 'J’accepte de transmettre ces renseignements et mes réponses à QuantumGuard Bridge.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></span></label>
+              <button className="btn-primary sm:col-span-2">{t('Send request', 'Envoyer la demande')}</button>
             </form>
           )}
           {status && <p role="status" className="card">{status}</p>}

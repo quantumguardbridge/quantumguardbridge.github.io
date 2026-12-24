@@ -8,7 +8,7 @@ export function NewsList({ limit = NEWS.length }: { limit?: number }) {
     <ul className="grid gap-4 md:grid-cols-2">
       {NEWS.slice(0, limit).map((item) => (
         <li key={item.url} className="card space-y-2">
-          <p className="text-xs font-bold uppercase tracking-widest text-teal-700"><time dateTime={item.date}>{item.date}</time> · {item.source}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-teal-700"><time dateTime={item.date}>{item.date}</time> · {lang === 'fr' ? ({ 'Canadian Centre for Cyber Security': 'Centre canadien pour la cybersécurité', 'European Commission': 'Commission européenne' }[item.source] ?? item.source) : item.source}</p>
           <h3 className="text-lg font-semibold">{item.title[lang]}</h3>
           <p className="text-sm text-slate-600">{item.body[lang]}</p>
           <a className="inline-flex items-center gap-1 text-sm font-semibold text-cobalt-600 underline" href={item.url} target="_blank" rel="noopener noreferrer">{lang === 'fr' ? 'Consulter la source' : 'Read the source'} <ExternalLink className="h-3 w-3" /></a>

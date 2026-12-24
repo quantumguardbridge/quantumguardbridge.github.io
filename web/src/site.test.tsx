@@ -44,11 +44,16 @@ describe('upgrade page', () => {
     expect(screen.queryByLabelText('Hardware ID')).toBeNull();
   });
 
-  it('offers an email order instead of a form when no service answers', async () => {
+  it('collects the order on the page and composes the email when no service answers', async () => {
     vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
     render(<LangProvider><Upgrade /></LangProvider>);
-    expect(await screen.findByRole('link', { name: 'Email my order' })).toHaveAttribute('href', expect.stringContaining('mailto:info@'));
-    expect(screen.queryByLabelText('Billing email')).toBeNull();
+    fireEvent.click(await screen.findByRole('button', { name: 'Prepare my order' }));
+    const form = screen.getByRole('button', { name: 'Prepare my order' }).closest('form')!;
+    fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
+    fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
+    fireEvent.submit(form);
+    const link = await screen.findByRole('link', { name: 'Open in my email app' });
+    expect(decodeURIComponent(link.getAttribute('href')!)).toContain('Company: Acme\nBilling email: pay@acme.example');
     vi.unstubAllGlobals();
   });
 });
