@@ -1,6 +1,8 @@
 import { FormEvent, useState } from 'react';
 import { AlertTriangle, Cloud, Server } from 'lucide-react';
 import { CONTACT } from '../components/Layout';
+import Plans, { ORDERABLE, PLANS } from '../components/Plans';
+import catalog from '../../../shared/plans.json';
 import { api, useService, useT } from '../lib';
 
 type Deployment = 'saas' | 'onprem';
@@ -21,10 +23,20 @@ export function takePrefill(location: Location = window.location, history: Histo
 let initial: ReturnType<typeof takePrefill> | null = null;
 
 export default function Upgrade() {
-  const { t } = useT();
+  const { lang, t } = useT();
   const online = useService();
   const [prefill] = useState(() => (initial ??= takePrefill()));
   const [deployment, setDeployment] = useState<Deployment>(prefill.deployment);
+  const [plan, setPlan] = useState('small');
+  const [modules, setModules] = useState<string[]>(['app']);
+  const [features, setFeatures] = useState<string[]>([]);
+  // Individual buys one module; Custom picks modules and features; other plans have theirs fixed.
+  const single = plan === 'individual';
+  const custom = plan === 'custom';
+  const chosenModules = single ? modules.slice(0, 1) : custom ? modules : [];
+  const chosenFeatures = custom ? features : [];
+  const choosePlan = (id: string) => { setPlan(id); if (id === 'government') setDeployment('onprem'); };
+  const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -33,9 +45,10 @@ export default function Upgrade() {
     event.preventDefault();
     const form = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
     setBusy(true); setError(''); setMessage('');
+    if ((single || custom) && !chosenModules.length) { setError(t('Choose at least one module.', 'Choisissez au moins un module.')); setBusy(false); return; }
     try {
       const order = await api<{ order_id: string; checkout_url: string | null }>('/api/orders', {
-        deployment, method: form.method, email: form.email, company: form.company, consent: form.consent === 'on',
+        plan, modules: chosenModules, features: chosenFeatures, deployment, method: form.method, email: form.email, company: form.company, consent: form.consent === 'on',
         tenant_name: deployment === 'onprem' ? form.tenant_name : '', tenant_id: deployment === 'onprem' ? form.tenant_id.trim() : '',
         hardware_id: deployment === 'onprem' ? form.hardware_id.trim() : '',
       });
@@ -54,12 +67,13 @@ export default function Upgrade() {
   ];
 
   const orderBody = [
+    `Plan: ${PLANS.find((p) => p.id === plan)?.name.en}`, ...(chosenModules.length ? [`Modules: ${chosenModules.join(', ')}`] : []), ...(chosenFeatures.length ? [`Features: ${chosenFeatures.join(', ')}`] : []),
     `Deployment: ${deployment === 'saas' ? 'Cloud SaaS' : 'Self-hosted'}`, 'Company: ',
     ...(deployment === 'onprem' ? [`Tenant name: ${prefill.tenant_name}`, `Tenant ID: ${prefill.tenant_id}`, `Hardware ID: ${prefill.hardware_id}`] : []),
   ].join('\n');
 
   return (
-    <div className="wrap max-w-3xl space-y-5 py-10">
+    <div className="wrap space-y-5 py-10">
       <h1 className="text-3xl font-bold">{t('Upgrade QuantumGuard Bridge', 'Mettre à niveau QuantumGuard Bridge')}</h1>
       {prefill.status === 'success' && <p role="status" className="card border-emerald-500">{t('Thank you. Stripe will email your receipt; your order is processed once the payment is confirmed.', 'Merci. Stripe vous enverra le reçu ; la commande est traitée dès que le paiement est confirmé.')}</p>}
       {prefill.status === 'cancelled' && <p role="status" className="card">{t('Payment was cancelled. Nothing was charged.', 'Paiement annulé. Rien n’a été débité.')}</p>}
@@ -69,9 +83,32 @@ export default function Upgrade() {
         <span><b>{t('We never change bank details by email.', 'Nous ne changeons jamais de coordonnées bancaires par courriel.')}</b> {t('If a message asks you to pay a different account, do not pay it. Check with us first, using only the contacts on this website:', 'Si un message vous demande de payer un autre compte, ne payez pas. Vérifiez d’abord auprès de nous, uniquement avec les coordonnées de ce site :')} <a className="underline" href={`mailto:${CONTACT.company}`}>{CONTACT.company}</a> {t('or', 'ou')} <a className="underline" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('a booked call', 'un appel réservé')}</a>.</span>
       </p>
 
+      <Plans selected={plan} onSelect={choosePlan} />
+
+      <div className="mx-auto max-w-3xl space-y-5" id="order">
+      <h2 className="text-2xl font-bold">{t('Order', 'Commander')}</h2>
+      <label className="block font-semibold">{t('Plan', 'Forfait')}
+        <select className="field" value={plan} onChange={(e) => choosePlan(e.target.value)}>{ORDERABLE.map((p) => <option key={p.id} value={p.id}>{p.name[lang]}</option>)}</select>
+      </label>
+      {(single || custom) && (
+        <fieldset className="card space-y-2">
+          <legend className="font-semibold">{single ? t('Your module', 'Votre module') : t('Modules', 'Modules')}</legend>
+          {catalog.modules.filter((m) => !single || m.id !== 'ot').map((m) => (
+            <label key={m.id} className="flex gap-2"><input type={single ? 'radio' : 'checkbox'} name="module" checked={(single ? modules[0] === m.id : modules.includes(m.id))} onChange={() => setModules(single ? [m.id] : toggle(modules, m.id))} />{m.name[lang]}</label>
+          ))}
+        </fieldset>
+      )}
+      {custom && (
+        <fieldset className="card space-y-2">
+          <legend className="font-semibold">{t('Features', 'Fonctions')}</legend>
+          {catalog.capabilities.filter((c) => !c.always).map((c) => (
+            <label key={c.id} className="flex gap-2"><input type="checkbox" checked={features.includes(c.id)} onChange={() => setFeatures(toggle(features, c.id))} />{c.name[lang]}</label>
+          ))}
+        </fieldset>
+      )}
       <div role="radiogroup" aria-label={t('Deployment', 'Déploiement')} className="grid gap-3 sm:grid-cols-2">
         {([['saas', Cloud, t('Cloud SaaS', 'SaaS infonuagique'), t('We host the platform for you.', 'Nous hébergeons la plateforme.')], ['onprem', Server, t('Self-hosted on-premises', 'Auto-hébergé sur site'), t('Runs on your servers with an offline licence.', 'Fonctionne sur vos serveurs avec une licence hors ligne.')]] as const).map(([key, Icon, title, body]) => (
-          <button key={key} type="button" role="radio" aria-checked={deployment === key} onClick={() => setDeployment(key)} className={`card text-left ${deployment === key ? '!border-teal-700 ring-2 ring-teal-700' : ''}`}>
+          <button key={key} type="button" role="radio" aria-checked={deployment === key} disabled={plan === 'government' && key === 'saas'} onClick={() => setDeployment(key)} className={`card text-left ${deployment === key ? '!border-teal-700 ring-2 ring-teal-700' : ''}`}>
             <Icon className="h-6 w-6 text-teal-700" /><span className="mt-2 block font-semibold">{title}</span><span className="block text-sm text-slate-600">{body}</span>
           </button>
         ))}
@@ -93,12 +130,8 @@ export default function Upgrade() {
             <label className="sm:col-span-2">{t('Hardware ID', 'ID matériel')}<input className="field font-mono text-sm" name="hardware_id" required minLength={8} maxLength={128} defaultValue={prefill.hardware_id} /></label>
           </>
         )}
-        <label className="sm:col-span-2">{t('How to pay', 'Mode de paiement')}
-          <select className="field" name="method" defaultValue="checkout">
-            <option value="checkout">{t('Stripe secure checkout (card)', 'Paiement sécurisé Stripe (carte)')}</option>
-            <option value="invoice">{t('Send me a Stripe invoice', 'Envoyez-moi une facture Stripe')}</option>
-          </select>
-        </label>
+        <input type="hidden" name="method" value="invoice" />
+        <p className="text-sm text-slate-600 sm:col-span-2">{t('We reply with a quote and a Stripe invoice. We never ask for card details by email.', 'Nous répondons avec un devis et une facture Stripe. Nous ne demandons jamais de numéro de carte par courriel.')}</p>
         <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Use these details to process my order.', 'Utiliser ces renseignements pour traiter ma commande.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></span></label>
         <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : t('Continue', 'Continuer')}</button>
         {message && <p role="status" className="sm:col-span-2">{message}</p>}
@@ -114,6 +147,7 @@ export default function Upgrade() {
           ))}
         </ol>
       </section>
+      </div>
     </div>
   );
 }

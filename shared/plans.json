@@ -1,0 +1,299 @@
+{
+ "version": "2026-12-24",
+ "modules": [
+  {
+   "id": "net",
+   "name": {
+    "en": "Network & Servers",
+    "fr": "Réseau et serveurs"
+   },
+   "summary": {
+    "en": "TLS and endpoint scans of hosts and servers.",
+    "fr": "Analyses TLS et des points de terminaison des hôtes et serveurs."
+   }
+  },
+  {
+   "id": "app",
+   "name": {
+    "en": "Applications & Source Code",
+    "fr": "Applications et code source"
+   },
+   "summary": {
+    "en": "Source code, dependency and library scans.",
+    "fr": "Analyses du code source, des dépendances et des bibliothèques."
+   }
+  },
+  {
+   "id": "ot",
+   "name": {
+    "en": "OT & Captured Traffic",
+    "fr": "TO et trafic capturé"
+   },
+   "summary": {
+    "en": "OT devices and analysis of captured traffic (PCAP).",
+    "fr": "Appareils TO et analyse du trafic capturé (PCAP)."
+   }
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "reports",
+   "name": {
+    "en": "Inventory and full reports",
+    "fr": "Inventaire et rapports complets"
+   },
+   "always": true
+  },
+  {
+   "id": "cbom",
+   "name": {
+    "en": "CycloneDX CBOM export",
+    "fr": "Export CBOM CycloneDX"
+   }
+  },
+  {
+   "id": "roadmap",
+   "name": {
+    "en": "Migration programme, supplier register and planner",
+    "fr": "Programme de migration, registre des fournisseurs et planificateur"
+   }
+  },
+  {
+   "id": "crypto_agility",
+   "name": {
+    "en": "Crypto-agility and HSM tools",
+    "fr": "Outils de crypto-agilité et HSM"
+   }
+  },
+  {
+   "id": "live_capture",
+   "name": {
+    "en": "Live traffic capture",
+    "fr": "Capture de trafic en direct"
+   }
+  },
+  {
+   "id": "api_webhooks",
+   "name": {
+    "en": "Webhook integrations",
+    "fr": "Intégrations par webhooks"
+   }
+  },
+  {
+   "id": "sso_saml",
+   "name": {
+    "en": "Single sign-on (SAML / OIDC)",
+    "fr": "Authentification unique (SAML / OIDC)"
+   }
+  },
+  {
+   "id": "servicenow_cmdb",
+   "name": {
+    "en": "ServiceNow CMDB sync",
+    "fr": "Synchronisation CMDB ServiceNow"
+   }
+  }
+ ],
+ "plans": [
+  {
+   "id": "free",
+   "audience": "individual",
+   "name": {
+    "en": "Free",
+    "fr": "Gratuit"
+   },
+   "tagline": {
+    "en": "Try the platform.",
+    "fr": "Essayez la plateforme."
+   },
+   "modules": [
+    "net",
+    "app"
+   ],
+   "capabilities": [],
+   "max_nodes": null,
+   "max_repositories": null,
+   "licensable": false,
+   "notes": {
+    "en": "5 scans per month, masked preview reports.",
+    "fr": "5 analyses par mois, rapports en aperçu masqué."
+   }
+  },
+  {
+   "id": "individual",
+   "audience": "individual",
+   "name": {
+    "en": "Individual",
+    "fr": "Individuel"
+   },
+   "tagline": {
+    "en": "Consultants and researchers.",
+    "fr": "Consultants et chercheurs."
+   },
+   "modules": [
+    "app"
+   ],
+   "choose_one_module": [
+    "net",
+    "app"
+   ],
+   "capabilities": [
+    "cbom",
+    "roadmap"
+   ],
+   "max_nodes": 10,
+   "max_repositories": 5,
+   "licensable": true
+  },
+  {
+   "id": "small",
+   "audience": "business",
+   "name": {
+    "en": "Small Business",
+    "fr": "Petite entreprise"
+   },
+   "tagline": {
+    "en": "A first inventory and a plan.",
+    "fr": "Un premier inventaire et un plan."
+   },
+   "modules": [
+    "net",
+    "app"
+   ],
+   "capabilities": [
+    "cbom",
+    "roadmap",
+    "api_webhooks"
+   ],
+   "max_nodes": 100,
+   "max_repositories": 20,
+   "licensable": true
+  },
+  {
+   "id": "medium",
+   "audience": "business",
+   "name": {
+    "en": "Medium Business",
+    "fr": "Moyenne entreprise"
+   },
+   "tagline": {
+    "en": "Run a migration programme.",
+    "fr": "Menez un programme de migration."
+   },
+   "modules": [
+    "net",
+    "app"
+   ],
+   "capabilities": [
+    "cbom",
+    "roadmap",
+    "crypto_agility",
+    "api_webhooks",
+    "sso_saml"
+   ],
+   "max_nodes": 500,
+   "max_repositories": 100,
+   "licensable": true,
+   "highlight": true
+  },
+  {
+   "id": "enterprise",
+   "audience": "enterprise",
+   "name": {
+    "en": "Enterprise",
+    "fr": "Grande entreprise"
+   },
+   "tagline": {
+    "en": "Every module and integration.",
+    "fr": "Tous les modules et intégrations."
+   },
+   "modules": [
+    "net",
+    "app",
+    "ot"
+   ],
+   "capabilities": [
+    "cbom",
+    "roadmap",
+    "crypto_agility",
+    "live_capture",
+    "api_webhooks",
+    "sso_saml",
+    "servicenow_cmdb"
+   ],
+   "max_nodes": null,
+   "max_repositories": null,
+   "licensable": true
+  },
+  {
+   "id": "government",
+   "audience": "government",
+   "name": {
+    "en": "Government",
+    "fr": "Gouvernement"
+   },
+   "tagline": {
+    "en": "Self-hosted with offline licensing.",
+    "fr": "Auto-hébergé avec licence hors ligne."
+   },
+   "modules": [
+    "net",
+    "app",
+    "ot"
+   ],
+   "capabilities": [
+    "cbom",
+    "roadmap",
+    "crypto_agility",
+    "live_capture",
+    "api_webhooks",
+    "sso_saml",
+    "servicenow_cmdb"
+   ],
+   "max_nodes": null,
+   "max_repositories": null,
+   "licensable": true
+  },
+  {
+   "id": "education",
+   "audience": "education",
+   "name": {
+    "en": "Education",
+    "fr": "Éducation"
+   },
+   "tagline": {
+    "en": "Universities, colleges and research labs.",
+    "fr": "Universités, collèges et laboratoires."
+   },
+   "modules": [
+    "net",
+    "app"
+   ],
+   "capabilities": [
+    "cbom",
+    "roadmap",
+    "crypto_agility"
+   ],
+   "max_nodes": 100,
+   "max_repositories": 50,
+   "licensable": true
+  },
+  {
+   "id": "custom",
+   "audience": "custom",
+   "name": {
+    "en": "Custom",
+    "fr": "Sur mesure"
+   },
+   "tagline": {
+    "en": "Choose modules, limits and features.",
+    "fr": "Choisissez modules, limites et fonctions."
+   },
+   "modules": [],
+   "capabilities": [],
+   "max_nodes": null,
+   "max_repositories": null,
+   "licensable": true
+  }
+ ]
+}

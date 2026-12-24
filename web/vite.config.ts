@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const PAGES = ['index.html', 'assessment/index.html', 'scan/index.html', 'upgrade/index.html', 'privacy/index.html'];
+const PAGES = ['index.html', 'assessment/index.html', 'scan/index.html', 'upgrade/index.html', 'privacy/index.html', 'insights/index.html', 'insights/first-90-days/index.html', 'insights/what-is-a-cbom/index.html', 'insights/harvest-now-decrypt-later/index.html'];
 
 export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');

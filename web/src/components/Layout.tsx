@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { ShieldCheck } from 'lucide-react';
-import { useT } from '../lib';
+import { useService, useT } from '../lib';
 
 export const CONTACT = {
   company: 'info@quantumguardbridge.com', founder: 'mr.gerami@gmail.com',
@@ -11,7 +11,8 @@ export const CONTACT = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { lang, setLang, t } = useT();
-  const links = [['/assessment/', t('Readiness assessment', 'Évaluation de préparation')], ['/scan/', t('Free scans', 'Analyses gratuites')], ['/upgrade/', t('Upgrade', 'Mise à niveau')]];
+  const online = useService();
+  const links = [['/assessment/', t('Readiness assessment', 'Évaluation de préparation')], ...(online === false ? [] : [['/scan/', t('Free scans', 'Analyses gratuites')]]), ['/upgrade/', t('Plans', 'Forfaits')], ['/insights/', t('News', 'Actualités')]];
   return (
     <div className="flex min-h-screen flex-col">
       <header className="no-print app-header border-b border-slate-200 bg-paper/95">

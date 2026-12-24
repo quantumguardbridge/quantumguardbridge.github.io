@@ -1,16 +1,25 @@
 import * as Accordion from '@radix-ui/react-accordion';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronDown } from 'lucide-react';
+import Hero from '../components/Hero';
 import { CONTACT } from '../components/Layout';
-import { Architecture, CbomGraph, HndlTimeline } from '../components/Visuals';
-import { useT, useService } from '../lib';
+import { ArticleCards, NewsList } from './Insights';
+import { CbomGraph, HndlTimeline } from '../components/Visuals';
+import { useT } from '../lib';
 
 export default function Home() {
   const { t } = useT();
-  const online = useService();
   const still = useReducedMotion();
   const rise = still ? {} : { initial: { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.4 } };
 
+  const steps = [t('Governance', 'Gouvernance'), t('Discovery', 'Découverte'), t('Inventory and CBOM', 'Inventaire et CBOM'), t('Data and risk', 'Données et risque'), t('Suppliers', 'Fournisseurs'), t('Priorities and roadmap', 'Priorités et feuille de route'), t('Testing', 'Tests'), t('Deployment', 'Déploiement'), t('Verification and agility', 'Vérification et agilité'), t('Reporting', 'Rapports')];
+  const audiences: [string, string][] = [
+    [t('Individuals', 'Particuliers'), t('One module for consultants and researchers.', 'Un module pour consultants et chercheurs.')],
+    [t('Small and medium business', 'PME'), t('Network and code, sized to your team.', 'Réseau et code, à la taille de votre équipe.')],
+    [t('Enterprise', 'Grandes entreprises'), t('Every module, integrations and no monthly limits.', 'Tous les modules, les intégrations et sans limite mensuelle.')],
+    [t('Government', 'Gouvernement'), t('Self-hosted with offline licensing.', 'Auto-hébergé avec licence hors ligne.')],
+    [t('Education', 'Éducation'), t('For universities, colleges and labs.', 'Pour universités, collèges et laboratoires.')],
+  ];
   const deadlines: [string, string][] = [
     ['2030', t('NIST IR 8547: RSA, ECDSA, EdDSA and ECDH are deprecated after 2030.', 'NIST IR 8547 : RSA, ECDSA, EdDSA et ECDH sont dépréciés après 2030.')],
     ['31.12.2030', t('US federal high-value and high-impact systems: key establishment.', 'Systèmes fédéraux américains à forte valeur ou à fort impact : établissement de clés.')],
@@ -34,17 +43,23 @@ export default function Home() {
 
   return (
     <>
-      <section className="wrap grid items-center gap-10 py-16 lg:grid-cols-2">
-        <motion.div {...rise}>
-          <p className="text-sm font-bold uppercase tracking-widest text-teal-700">{t('Post-quantum cryptography readiness', 'Préparation à la cryptographie post-quantique')}</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">{t('Know your cryptographic exposure before it becomes a deadline.', 'Connaissez votre exposition cryptographique avant qu’elle ne devienne une échéance.')}</h1>
-          <p className="mt-4 text-lg text-slate-600">{t('QuantumGuard Bridge helps you find where quantum-vulnerable cryptography is used, decide what to fix first and keep evidence of progress.', 'QuantumGuard Bridge vous aide à repérer la cryptographie vulnérable au quantique, à décider quoi corriger en premier et à conserver la preuve des progrès.')}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {online !== false && <a className="btn-primary" href="/scan/">{t('Try 5 Free Scans', 'Essayer 5 analyses gratuites')} <ArrowRight className="h-4 w-4" /></a>}
-            <a className={online === false ? 'btn-primary' : 'btn-secondary'} href="/assessment/">{t('Start the readiness assessment', 'Commencer l’évaluation')}</a>
-          </div>
-        </motion.div>
-        <div className="card"><Architecture label={t('From what you run to a prioritised migration plan', 'De vos systèmes à un plan de migration priorisé')} /></div>
+      <Hero />
+
+      <section aria-labelledby="journey" className="wrap py-14">
+        <h2 id="journey" className="text-3xl font-bold">{t('The whole migration, in ten steps', 'Toute la migration, en dix étapes')}</h2>
+        <p className="mt-2 text-slate-600">{t('The platform tracks each step with an owner, a date and the evidence it holds. Testing, deployment and verification remain your team’s work: the platform records them, it does not claim them.', 'La plateforme suit chaque étape avec un responsable, une date et les preuves disponibles. Les tests, le déploiement et la vérification restent le travail de votre équipe : la plateforme les consigne, sans les revendiquer.')}</p>
+        <ol className="mt-8 grid gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
+          {steps.map((name, i) => (
+            <li key={name} className="border-t-2 border-teal-700 pr-4 pt-3"><span className="font-serif text-xl font-bold text-teal-700">{i + 1}</span><span className="block font-semibold">{name}</span></li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="who" className="wrap pb-14">
+        <h2 id="who" className="text-3xl font-bold">{t('A plan for every size', 'Un forfait pour chaque taille')}</h2>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {audiences.map(([name, body]) => <li key={name} className="card !p-4"><a className="block" href="/upgrade/"><b className="block">{name}</b><span className="text-sm text-slate-600">{body}</span></a></li>)}
+        </ul>
       </section>
 
       <section id="platform" className="wrap grid gap-5 md:grid-cols-2">
@@ -56,6 +71,15 @@ export default function Home() {
         {feature('02', t('PQC intelligence', 'Renseignement PQC'), t('Scan your TLS endpoints and source code, then get a CycloneDX cryptographic bill of materials showing what depends on what.', 'Analysez vos points de terminaison TLS et votre code source, puis obtenez une nomenclature cryptographique CycloneDX montrant les dépendances.'), <CbomGraph label={t('Illustrative cryptographic dependency graph', 'Graphe de dépendances cryptographiques (illustration)')} />)}
         {feature('03', t('Quantum threat: harvest now, decrypt later', 'Menace quantique : collecter maintenant, déchiffrer plus tard'), t('Traffic recorded today can be read once a capable quantum computer exists. If data must stay secret for years, key exchange is the first thing to change.', 'Le trafic enregistré aujourd’hui pourra être lu lorsqu’un ordinateur quantique suffisant existera. Si des données doivent rester secrètes des années, l’échange de clés est à changer en premier.'), <HndlTimeline label={t('Harvest now, decrypt later timeline', 'Chronologie « collecter maintenant, déchiffrer plus tard »')} today={t('recorded today', 'enregistré')} record={t('stored until it can be decrypted', 'conservé jusqu’au déchiffrement')} later={t('possible decryption', 'déchiffrement possible')} />)}
         {feature('04', t('8-dimension readiness assessment', 'Évaluation sur 8 dimensions'), t('24 questions, about 10 minutes: a score, a radar chart, a heatmap and a 30-60-90 day starting plan. (The questionnaire is in English.)', '24 questions, environ 10 minutes : un score, un graphique radar, une carte de chaleur et un plan de départ sur 30-60-90 jours. (Le questionnaire est en anglais.)'), <a className="btn-primary" href="/assessment/">{t('Start Assessment', 'Commencer')} <ArrowRight className="h-4 w-4" /></a>)}
+      </section>
+
+      <section id="insights" className="wrap space-y-4 pt-16">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-3xl font-bold">{t('Latest news', 'Dernières nouvelles')}</h2>
+          <a className="text-sm font-semibold underline" href="/insights/">{t('All news and articles', 'Toutes les actualités et les articles')}</a>
+        </div>
+        <NewsList limit={4} />
+        <ArticleCards />
       </section>
 
       <section id="consulting" className="wrap py-16">
