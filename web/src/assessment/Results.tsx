@@ -9,6 +9,7 @@ interface Props {
   completedAt?: string;
   onRestart: () => void;
   onRequestRoadmap?: () => void;
+  onDownload?: () => void; // defaults to the print dialog
   upgradeCta?: ReactNode;
 }
 
@@ -17,7 +18,7 @@ export const SHORT: Record<string, string> = {
   inventory: 'Inventory', algorithm: 'Algorithms', data: 'Data & HNDL', hybrid: 'Hybrid', pki: 'Keys & PKI', vendor: 'Vendors', compliance: 'Compliance', governance: 'Governance',
 };
 
-export default function Results({ result, completedAt, onRestart, onRequestRoadmap, upgradeCta }: Props) {
+export default function Results({ result, completedAt, onRestart, onRequestRoadmap, onDownload, upgradeCta }: Props) {
   const byId = Object.fromEntries(result.dimensions.map((d) => [d.id, d]));
   const strength = byId[result.top_strength];
   const focus = byId[result.primary_focus];
@@ -112,7 +113,7 @@ export default function Results({ result, completedAt, onRestart, onRequestRoadm
       </section>
 
       <div className="no-print flex flex-wrap gap-3">
-        <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white"><Download className="h-4 w-4" /> Download / Save PDF Report</button>
+        <button type="button" onClick={() => (onDownload ?? (() => window.print()))()} className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white"><Download className="h-4 w-4" /> Download / Save PDF Report</button>
         {onRequestRoadmap && <button type="button" onClick={onRequestRoadmap} className="inline-flex items-center gap-2 rounded-lg border border-teal-700 px-4 py-2 font-semibold text-teal-800 dark:text-teal-200"><Send className="h-4 w-4" /> Request Personalized Roadmap</button>}
         <button type="button" onClick={onRestart} className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 dark:border-slate-600"><RotateCcw className="h-4 w-4" /> Start Over</button>
       </div>

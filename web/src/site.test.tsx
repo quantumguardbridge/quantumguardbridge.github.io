@@ -5,6 +5,7 @@ import vectors from '../../shared/score_vectors.json';
 import { evaluate } from './assessment/scoring';
 import type { Bank } from './assessment/types';
 import { LangProvider } from './lib';
+import { encryptLead } from './leads';
 import { takePrefill } from './pages/Upgrade';
 import Upgrade from './pages/Upgrade';
 
@@ -49,5 +50,18 @@ describe('upgrade page', () => {
     expect(await screen.findByRole('link', { name: 'Email my order' })).toHaveAttribute('href', expect.stringContaining('mailto:info@'));
     expect(screen.queryByLabelText('Billing email')).toBeNull();
     vi.unstubAllGlobals();
+  });
+});
+
+describe('report download entry', () => {
+  it('is encrypted so that only the private key can read it', async () => {
+    const pair = await crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['encrypt', 'decrypt']);
+    const spki = btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('spki', pair.publicKey))));
+    const [version, wrapped, iv, body] = (await encryptLead('a@example.com', 'CISO', spki)).split('.');
+    const bytes = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+    const aes = await crypto.subtle.importKey('raw', await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, pair.privateKey, bytes(wrapped)), 'AES-GCM', false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(iv) }, aes, bytes(body));
+    expect(version).toBe('v1');
+    expect(JSON.parse(new TextDecoder().decode(plain))).toEqual({ email: 'a@example.com', role: 'CISO' });
   });
 });

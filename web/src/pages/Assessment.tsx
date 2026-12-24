@@ -5,6 +5,7 @@ import Results from '../assessment/Results';
 import { evaluate, formatDateTime, toHistoryItem, withDeltas } from '../assessment/scoring';
 import type { Answers, Bank } from '../assessment/types';
 import Wizard from '../assessment/Wizard';
+import { saveLead } from '../leads';
 import { api, useService } from '../lib';
 import '../assessment/assessment.css';
 
@@ -28,6 +29,23 @@ export default function Assessment() {
   const [shown, setShown] = useState<Run | null>(null);
   const [asking, setAsking] = useState(false);
   const [status, setStatus] = useState('');
+  const [gate, setGate] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  // One entry per browser session; printing waits for the form to close.
+  const print = () => setTimeout(() => window.print(), 50);
+  const download = () => { if (sessionStorage.getItem('qgb-report-lead')) window.print(); else setGate(true); };
+  const submitLead = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const email = String(form.get('email')).trim();
+    const role = String(form.get('role')).trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !role) { setStatus('Enter a valid email address and your role.'); return; }
+    setSaving(true); setStatus('');
+    // A failure on our side must not keep the visitor from their report.
+    if (await saveLead(email, role)) sessionStorage.setItem('qgb-report-lead', '1');
+    setSaving(false); setGate(false); print();
+  };
   const online = useService();
 
   const complete = (answers: Answers) => {
@@ -68,8 +86,18 @@ export default function Assessment() {
       {tab === 'assessment' && shown && (
         <>
           <Results result={evaluate(bank, shown.answers, false)} completedAt={formatDateTime(shown.completed_at)}
-            onRestart={() => { setShown(null); setStatus(''); }} onRequestRoadmap={() => setAsking(true)}
+            onRestart={() => { setShown(null); setStatus(''); setGate(false); }} onDownload={download} onRequestRoadmap={() => setAsking(true)}
             upgradeCta={<div className="flex flex-wrap gap-3"><a className="btn-primary" href="/upgrade/">Upgrade to unlock every step</a>{online !== false && <a className="btn-secondary" href="/scan/">Try 5 Free Scans</a>}</div>} />
+          {gate && (
+            <form onSubmit={submitLead} noValidate className="card no-print grid gap-3 sm:grid-cols-2" aria-label="Download your report">
+              <h2 className="text-xl font-bold sm:col-span-2">Download your report</h2>
+              <label>Email<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" autoFocus /></label>
+              <label>Your role<input className="field" name="role" required maxLength={100} list="roles" autoComplete="organization-title" /></label>
+              <datalist id="roles">{['CISO', 'Security architect', 'IT manager', 'Developer', 'Compliance or risk officer', 'Consultant', 'Researcher or student', 'Executive'].map((r) => <option key={r} value={r} />)}</datalist>
+              <p className="text-sm text-slate-600 sm:col-span-2">Your email and role are encrypted in this browser, then stored in our Google Sheet so we can follow up. Only we can read them. See <a className="underline" href="/privacy/">privacy</a>.</p>
+              <button className="btn-primary sm:col-span-2" disabled={saving}>{saving ? 'Saving…' : 'Continue to download'}</button>
+            </form>
+          )}
           {asking && online === false && (
             <p className="card no-print" role="status">To request a personalized roadmap, email <a className="underline" href="mailto:info@quantumguardbridge.com?subject=Roadmap%20request">info@quantumguardbridge.com</a>.</p>
           )}
