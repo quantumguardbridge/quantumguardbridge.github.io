@@ -71,7 +71,10 @@ export default function Home() {
             </Accordion.Item>
           ))}
         </Accordion.Root>
-        <a className="btn-primary mt-6" href={CONTACT.calendly} target="_blank" rel="noopener noreferrer">{t('Schedule a consultation', 'Planifier une consultation')}</a>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a className="btn-primary" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('Book a 30-minute meeting', 'Réserver une rencontre de 30 minutes')}</a>
+          <a className="btn-secondary" href={CONTACT.meet60} target="_blank" rel="noopener noreferrer">{t('Book a 1-hour meeting', 'Réserver une rencontre d’une heure')}</a>
+        </div>
       </section>
 
       <section id="contact" className="wrap">
@@ -83,8 +86,7 @@ export default function Home() {
           <ul className="space-y-2 text-sm">
             <li><b>{t('Company', 'Entreprise')}:</b> <a className="text-cobalt-600 underline" href={`mailto:${CONTACT.company}`}>{CONTACT.company}</a></li>
             <li><b>{t('Founder', 'Fondateur')}:</b> Mohammad-Reza Gerami · <a className="text-cobalt-600 underline" href={`mailto:${CONTACT.founder}`}>{CONTACT.founder}</a></li>
-            <li><b>{t('Phone', 'Téléphone')}:</b> <a className="text-cobalt-600 underline" href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></li>
-            <li className="flex gap-4"><a className="text-cobalt-600 underline" href={CONTACT.founderLinkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a><a className="text-cobalt-600 underline" href={CONTACT.calendly} target="_blank" rel="noopener noreferrer">Calendly</a></li>
+            <li className="flex gap-4"><a className="text-cobalt-600 underline" href={CONTACT.founderLinkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a><a className="text-cobalt-600 underline" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('Book a meeting', 'Prendre rendez-vous')}</a></li>
           </ul>
         </div>
       </section>

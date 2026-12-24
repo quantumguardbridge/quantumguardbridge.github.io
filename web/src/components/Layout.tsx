@@ -3,8 +3,9 @@ import { ShieldCheck } from 'lucide-react';
 import { useT } from '../lib';
 
 export const CONTACT = {
-  company: 'info@quantumguardbridge.com', founder: 'mr.gerami@gmail.com', phone: '+1 514 802 2641', tel: '+15148022641',
-  calendly: 'https://calendly.com/mr-gerami/30-minute-meeting',
+  company: 'info@quantumguardbridge.com', founder: 'mr.gerami@gmail.com',
+  meet30: 'https://calendar.app.google/gBEcWuzfEoH83SSYA',
+  meet60: 'https://calendar.app.google/gBEcWuzfEoH83SSYA',
   founderLinkedIn: 'https://www.linkedin.com/in/mohammad-reza-gerami/', companyLinkedIn: 'https://www.linkedin.com/company/110106196',
 };
 

@@ -66,7 +66,7 @@ export default function Upgrade() {
 
       <p className="flex gap-3 rounded-2xl border border-amber-400 bg-amber-50 p-4 text-sm">
         <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700" />
-        <span><b>{t('We never change bank details by email.', 'Nous ne changeons jamais de coordonnées bancaires par courriel.')}</b> {t('If a message asks you to pay a different account, do not pay it; call us on', 'Si un message vous demande de payer un autre compte, ne payez pas ; appelez-nous au')} {CONTACT.phone}.</span>
+        <span><b>{t('We never change bank details by email.', 'Nous ne changeons jamais de coordonnées bancaires par courriel.')}</b> {t('If a message asks you to pay a different account, do not pay it. Check with us first, using only the contacts on this website:', 'Si un message vous demande de payer un autre compte, ne payez pas. Vérifiez d’abord auprès de nous, uniquement avec les coordonnées de ce site :')} <a className="underline" href={`mailto:${CONTACT.company}`}>{CONTACT.company}</a> {t('or', 'ou')} <a className="underline" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('a booked call', 'un appel réservé')}</a>.</span>
       </p>
 
       <div role="radiogroup" aria-label={t('Deployment', 'Déploiement')} className="grid gap-3 sm:grid-cols-2">
