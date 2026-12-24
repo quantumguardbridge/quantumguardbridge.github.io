@@ -1,0 +1,8 @@
+[
+ {"name": "all ones", "fill": 1, "set": {}, "total": 0, "tier": "Critical", "dimensions": {"inventory": 0, "governance": 0}, "weakest": "inventory"},
+ {"name": "all nines", "fill": 9, "set": {}, "total": 100, "tier": "Mature", "dimensions": {"data": 100}, "weakest": "inventory"},
+ {"name": "all fives", "fill": 5, "set": {}, "total": 50, "tier": "Developing", "dimensions": {"hybrid": 50}, "weakest": "inventory"},
+ {"name": "half rounds up from 12.5", "fill": 2, "set": {}, "total": 13, "tier": "Critical", "dimensions": {"pki": 13}, "weakest": "inventory"},
+ {"name": "half rounds up from 62.5", "fill": 6, "set": {}, "total": 63, "tier": "Advanced", "dimensions": {"vendor": 63}, "weakest": "inventory"},
+ {"name": "one weak dimension", "fill": 7, "set": {"cmp_mapping": 1, "cmp_evidence": 1, "cmp_policy": 2}, "total": 66, "tier": "Advanced", "dimensions": {"compliance": 4, "inventory": 75}, "weakest": "compliance"}
+]

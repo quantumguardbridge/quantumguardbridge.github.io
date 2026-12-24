@@ -1,20 +1,15 @@
-# Quantum Guard Bridge website
+# QuantumGuard Bridge website
 
-This package contains a bilingual static website for GitHub Pages.
+Source of https://quantumguardbridge.com: product pages and the 8-dimension PQC readiness self-assessment.
 
-## Files
-- `index.html` — homepage in English and French.
-- `contact.html` — contact page with email, phone, and LinkedIn links.
+```bash
+cd web
+npm ci
+npm test
+npm run dev
+```
 
-## Deploy on GitHub Pages
-1. Create a public repository.
-2. Upload both HTML files to the repository root.
-3. In Settings -> Pages, choose `Deploy from a branch`.
-4. Select `main` and `/root`.
-5. Save and wait for the site URL.
+Publish with **Actions > Deploy site to GitHub Pages > Run workflow**.
 
-## Contact details included
-- Founder email: `mr.gerami@gmail.com`
-- Business email: `info@quantumguardbridge.com`
-- Founder LinkedIn: `https://www.linkedin.com/in/mohammad-reza-gerami`
-- Company LinkedIn: `https://www.linkedin.com/company/quantumguardbridge/`
+The assessment runs in the visitor's browser. Online scans and ordering need a separate service; set the repository
+variable `VITE_API_BASE` to its address. Without it, those pages offer email instead.

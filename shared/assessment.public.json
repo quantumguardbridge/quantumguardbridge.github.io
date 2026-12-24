@@ -1,0 +1,695 @@
+{
+ "version": "2026.12-1",
+ "scale": {
+  "min": 1,
+  "max": 9,
+  "low": "Low maturity",
+  "high": "Industry leading"
+ },
+ "minutes": 10,
+ "tiers": [
+  {
+   "floor": 80,
+   "label": "Mature",
+   "diagnosis": "Your answers describe a managed programme. Keep verifying it with technical evidence and watch the weakest questions."
+  },
+  {
+   "floor": 60,
+   "label": "Advanced",
+   "diagnosis": "Solid foundations. The remaining gaps are specific; close them before deadlines make them urgent."
+  },
+  {
+   "floor": 40,
+   "label": "Developing",
+   "diagnosis": "Work has started but coverage is uneven. Migration cannot be planned reliably until the weak dimensions catch up."
+  },
+  {
+   "floor": 20,
+   "label": "Early",
+   "diagnosis": "Awareness is ahead of action. Start with inventory and data lifetime, and give one person the mandate."
+  },
+  {
+   "floor": 0,
+   "label": "Critical",
+   "diagnosis": "Exposure is largely unknown and unmanaged. Data recorded today may be decrypted later; begin discovery now."
+  }
+ ],
+ "dimensions": [
+  {
+   "id": "inventory",
+   "number": "01",
+   "title": "Inventory & CBOM",
+   "description": "Know where cryptography is used before deciding what to change.",
+   "questions": [
+    {
+     "id": "inv_discovery",
+     "title": "Automated discovery",
+     "prompt": "How is cryptography discovered across your systems?",
+     "levels": [
+      "No discovery; nobody can say where cryptography is used",
+      "A few teams keep informal notes for their own systems",
+      "A manual list exists for some critical applications",
+      "A manual inventory covers most critical applications but goes stale",
+      "Automated scanning covers one layer, such as external TLS",
+      "Automated scanning covers external TLS and main code repositories",
+      "Automated scanning covers network, code and dependencies on a schedule",
+      "Discovery is continuous, covers most estates including OT, and has named owners",
+      "Coverage is measured, gaps are tracked, and new systems are discovered automatically"
+     ],
+     "steps": {
+      "low": "Scan your internet-facing endpoints and record every certificate and key-exchange group.",
+      "mid": "Extend scanning to source repositories and dependencies of critical applications.",
+      "high": "Measure discovery coverage and close the remaining blind spots."
+     }
+    },
+    {
+     "id": "inv_cbom",
+     "title": "CycloneDX CBOM",
+     "prompt": "Do you maintain a cryptographic bill of materials (CBOM)?",
+     "levels": [
+      "We have not heard of or considered a CBOM",
+      "A CBOM has been discussed but none exists",
+      "A spreadsheet lists some algorithms and certificates",
+      "A CBOM was produced once for a pilot system",
+      "CBOMs in CycloneDX format exist for a few critical applications",
+      "CBOMs exist for most critical applications and are refreshed manually",
+      "CBOMs are generated automatically for major applications and versioned",
+      "CBOMs are part of build pipelines and linked to owners and data",
+      "CBOMs are complete, current, queried for decisions and required from suppliers"
+     ],
+     "steps": {
+      "low": "Generate a first CycloneDX CBOM for one business-critical application.",
+      "mid": "Automate CBOM generation in the build pipeline for critical applications.",
+      "high": "Require CBOMs from key suppliers and reconcile them with your own."
+     }
+    },
+    {
+     "id": "inv_shadow",
+     "title": "Shadow crypto",
+     "prompt": "How well do you find undocumented or unmanaged cryptography?",
+     "levels": [
+      "No idea what undocumented cryptography exists",
+      "We assume there is some but have never looked",
+      "Incidents or audits occasionally reveal unknown keys or certificates",
+      "Ad-hoc searches are run after problems occur",
+      "Certificate and secret scanning covers part of the estate",
+      "Regular scans find unmanaged certificates, hard-coded keys and old protocols",
+      "Findings have owners and deadlines and are tracked to closure",
+      "Policy gates block new unmanaged cryptography in pipelines",
+      "Unmanaged cryptography is rare, detected quickly and measured over time"
+     ],
+     "steps": {
+      "low": "Run secret and certificate scanning on your most sensitive repositories and subnets.",
+      "mid": "Assign an owner and a deadline to every unmanaged finding.",
+      "high": "Block new hard-coded keys and unapproved algorithms in CI."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "Name an inventory owner and list critical systems"
+    ],
+    "d60": [
+     "Generate CycloneDX CBOMs for critical applications"
+    ],
+    "d90": [
+     "Schedule recurring discovery and review changes monthly"
+    ]
+   }
+  },
+  {
+   "id": "algorithm",
+   "number": "02",
+   "title": "Algorithm & Protocol",
+   "description": "Understand which algorithms and protocols are exposed to a quantum computer.",
+   "questions": [
+    {
+     "id": "alg_asymmetric",
+     "title": "Asymmetric exposure",
+     "prompt": "How well do you know where RSA, ECDSA, EdDSA and (EC)DH protect you?",
+     "levels": [
+      "Quantum-vulnerable public-key use is unknown",
+      "We know public-key cryptography is used but not where",
+      "Exposure is known for a few web services",
+      "Exposure is listed for critical systems without priorities",
+      "Most uses are identified and grouped by key establishment or signature",
+      "Uses are prioritized by data sensitivity and system lifetime",
+      "A dated replacement plan exists for the highest-priority uses",
+      "Replacement is under way and tracked against NIST IR 8547 dates",
+      "Vulnerable uses are minimal, justified, time-limited and monitored"
+     ],
+     "steps": {
+      "low": "List every place RSA or elliptic curves establish keys or sign for critical services.",
+      "mid": "Rank key-establishment uses first, by how long the data must stay secret.",
+      "high": "Track replacement progress against dated milestones."
+     }
+    },
+    {
+     "id": "alg_tls",
+     "title": "TLS 1.3 and fallback",
+     "prompt": "What is the state of TLS versions and fallback on your services?",
+     "levels": [
+      "TLS versions in use are unknown; old versions likely accepted",
+      "TLS 1.0 or 1.1 is still accepted on many services",
+      "Old versions are disabled on some public services",
+      "Most public services require TLS 1.2 or later",
+      "TLS 1.3 is enabled on most public services",
+      "TLS 1.3 is enabled broadly; weak TLS 1.2 suites are removed",
+      "Internal services also use TLS 1.3 and fallback is monitored",
+      "TLS 1.2 is kept only for documented exceptions with end dates",
+      "TLS 1.3 only, verified continuously, with downgrade attempts monitored"
+     ],
+     "steps": {
+      "low": "Disable TLS 1.0 and 1.1 and weak suites on internet-facing services.",
+      "mid": "Enable TLS 1.3 everywhere and measure how many clients still need TLS 1.2.",
+      "high": "Set an end date for each remaining TLS 1.2 exception."
+     }
+    },
+    {
+     "id": "alg_symmetric",
+     "title": "Symmetric and hash margins",
+     "prompt": "Are symmetric ciphers and hashes strong enough for long-term protection?",
+     "levels": [
+      "Unknown; DES, 3DES, MD5 or SHA-1 may be in use",
+      "Broken algorithms are known to exist and remain",
+      "Removal of broken algorithms has been requested informally",
+      "AES and SHA-2 are the usual choice but not enforced",
+      "A written standard forbids broken algorithms",
+      "The standard is applied to new systems and most existing ones",
+      "AES-256 and SHA-384 are preferred for long-lived data",
+      "Compliance is checked automatically in code and configuration",
+      "Strong margins everywhere, exceptions tracked and reviewed yearly"
+     ],
+     "steps": {
+      "low": "Find and remove MD5, SHA-1, DES and 3DES from security uses.",
+      "mid": "Publish a standard preferring AES-256 and SHA-384 for long-lived data.",
+      "high": "Enforce the standard with automated code and configuration checks."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "Disable obsolete TLS versions on public services"
+    ],
+    "d60": [
+     "Enable TLS 1.3 across public and internal services"
+    ],
+    "d90": [
+     "Replace or time-limit remaining weak configurations"
+    ]
+   }
+  },
+  {
+   "id": "data",
+   "number": "03",
+   "title": "Data & HNDL Risk",
+   "description": "Data recorded today can be decrypted later: match protection to how long data must stay secret.",
+   "questions": [
+    {
+     "id": "data_class",
+     "title": "Data classification",
+     "prompt": "Is data classified by sensitivity and tied to systems?",
+     "levels": [
+      "No classification scheme exists",
+      "A policy exists but is rarely applied",
+      "Some departments label sensitive documents",
+      "Critical data types are identified but not mapped to systems",
+      "Sensitive data is mapped to the main systems that hold it",
+      "Mappings include data flows between systems and third parties",
+      "Classification records required years of confidentiality",
+      "Classification drives encryption requirements automatically",
+      "Data maps are current, verified and used to prioritize PQC migration"
+     ],
+     "steps": {
+      "low": "Identify your most sensitive data types and the systems that hold them.",
+      "mid": "Map how that data moves between systems and third parties.",
+      "high": "Use confidentiality lifetime to order migration work."
+     }
+    },
+    {
+     "id": "data_retention",
+     "title": "Retention vs. quantum horizon",
+     "prompt": "Do you compare how long data must stay secret with when a capable quantum computer may arrive?",
+     "levels": [
+      "The question has never been raised",
+      "Some staff know of harvest-now-decrypt-later but nothing is recorded",
+      "Leadership has heard of the risk informally",
+      "Long-lived data is named but not analysed",
+      "Confidentiality lifetimes are estimated for key data sets",
+      "Lifetime plus migration time is compared with planning dates",
+      "Data exposed by that comparison is listed with owners",
+      "Protection for exposed data is being upgraded first",
+      "The analysis is reviewed yearly and drives funding and order of work"
+     ],
+     "steps": {
+      "low": "Write down how many years each sensitive data set must stay confidential.",
+      "mid": "Compare confidentiality lifetime plus migration time with 2030 and 2035.",
+      "high": "Protect the exposed flows with hybrid key exchange first."
+     }
+    },
+    {
+     "id": "data_backups",
+     "title": "Backups and archives",
+     "prompt": "Are backups and archives protected against long-term decryption?",
+     "levels": [
+      "Backup encryption status is unknown",
+      "Some backups are unencrypted",
+      "Backups are encrypted but keys and algorithms are undocumented",
+      "Critical backups are encrypted with documented algorithms",
+      "Keys are stored separately from backups and access is controlled",
+      "Archive encryption uses strong symmetric keys",
+      "Key wrapping and transfer paths for archives are identified",
+      "Quantum-vulnerable key wrapping for archives has a replacement plan",
+      "Archives are crypto-agile, re-encryption is tested and tracked"
+     ],
+     "steps": {
+      "low": "Confirm that every backup of sensitive data is encrypted.",
+      "mid": "Document how archive keys are wrapped and transported.",
+      "high": "Test re-encryption or key re-wrapping for long-term archives."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "List sensitive data sets and their required secrecy period"
+    ],
+    "d60": [
+     "Map data flows that cross public networks or third parties"
+    ],
+    "d90": [
+     "Upgrade protection of the most exposed flows"
+    ]
+   }
+  },
+  {
+   "id": "hybrid",
+   "number": "04",
+   "title": "Hybrid & Testing",
+   "description": "Deploy hybrid key exchange safely: test, measure and be able to roll back.",
+   "questions": [
+    {
+     "id": "hyb_tls",
+     "title": "Hybrid TLS",
+     "prompt": "Where is hybrid key exchange such as X25519MLKEM768 enabled?",
+     "levels": [
+      "Not enabled and not known whether software supports it",
+      "Support has been looked up for a few products",
+      "Tried on a developer machine only",
+      "Enabled on one test service",
+      "Negotiated on some public services, often through a CDN",
+      "Negotiated on most public services",
+      "Negotiated on public services and key internal paths",
+      "Edge-to-origin and service-to-service paths are covered and verified",
+      "Hybrid is the default, verified continuously, with classical-only use tracked down"
+     ],
+     "steps": {
+      "low": "Check whether your TLS terminators and CDN support X25519MLKEM768 and enable it on one service.",
+      "mid": "Extend hybrid key exchange to remaining public endpoints and edge-to-origin links.",
+      "high": "Measure classical-only sessions and reduce them."
+     }
+    },
+    {
+     "id": "hyb_lab",
+     "title": "Performance and interop lab",
+     "prompt": "Do you test performance and compatibility of post-quantum algorithms?",
+     "levels": [
+      "No testing environment or plan",
+      "Testing has been discussed",
+      "Individual engineers experiment on their own",
+      "A one-off test was run without recorded results",
+      "A lab exists and basic handshake tests are recorded",
+      "Latency, size and middlebox issues are measured for key services",
+      "Representative clients, proxies and appliances are tested",
+      "Tests run for each major release and vendor change",
+      "A maintained test matrix gates production rollout"
+     ],
+     "steps": {
+      "low": "Set up a small lab and record handshake results with your main clients and proxies.",
+      "mid": "Measure latency, message size and middlebox behaviour for key services.",
+      "high": "Make the interoperability matrix a release gate."
+     }
+    },
+    {
+     "id": "hyb_rollback",
+     "title": "Rollback",
+     "prompt": "Can you roll back a cryptographic change quickly and safely?",
+     "levels": [
+      "No rollback approach for cryptographic changes",
+      "Rollback means restoring from memory or backups",
+      "Rollback steps are written for a few systems",
+      "Changes go through change control with a manual rollback",
+      "Configuration is versioned and can be reverted",
+      "Staged rollout with health checks is used for TLS changes",
+      "Rollback is rehearsed and takes minutes",
+      "Automated rollback triggers on error rates",
+      "Algorithms can be switched by policy across estates without code changes"
+     ],
+     "steps": {
+      "low": "Version TLS configuration and write rollback steps before enabling changes.",
+      "mid": "Use staged rollouts with health checks for cryptographic changes.",
+      "high": "Rehearse rollback and aim for configuration-only algorithm switching."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "Check hybrid support in load balancers, CDN and libraries"
+    ],
+    "d60": [
+     "Test interoperability with representative clients and appliances"
+    ],
+    "d90": [
+     "Cover edge-to-origin and internal paths"
+    ]
+   }
+  },
+  {
+   "id": "pki",
+   "number": "05",
+   "title": "Key Management & PKI",
+   "description": "Certificates, keys and HSMs set the pace of any migration.",
+   "questions": [
+    {
+     "id": "pki_ca",
+     "title": "CA PQC roadmap",
+     "prompt": "Do you have a post-quantum plan for your certificate authorities?",
+     "levels": [
+      "We do not know all the CAs we depend on",
+      "CAs are known but PQC has not been discussed",
+      "We have read vendor statements",
+      "We asked our CA vendors for their plans",
+      "A written CA roadmap with target dates exists",
+      "Trust-anchor lifetimes and replacement are part of the plan",
+      "A test ML-DSA or hybrid hierarchy has been issued",
+      "Pilot post-quantum certificates run with selected clients",
+      "Migration of roots and issuing CAs is scheduled, funded and tracked"
+     ],
+     "steps": {
+      "low": "List every public and private CA you depend on and when their roots expire.",
+      "mid": "Ask each CA vendor for ML-DSA dates and build a written roadmap.",
+      "high": "Issue a test post-quantum hierarchy and pilot it with chosen clients."
+     }
+    },
+    {
+     "id": "pki_kms",
+     "title": "KMS and HSM readiness",
+     "prompt": "Are your KMS and HSMs ready for post-quantum algorithms?",
+     "levels": [
+      "Unknown which KMS or HSMs are used",
+      "Devices are listed but capabilities unknown",
+      "Vendors have been informally asked",
+      "Firmware and lifecycle dates are recorded",
+      "PQC support and required upgrades are documented per device",
+      "Replacement or upgrade is budgeted",
+      "ML-KEM or ML-DSA has been tested in a non-production HSM or KMS",
+      "Production upgrades are under way for priority uses",
+      "Key services support required PQC algorithms with tested key rotation"
+     ],
+     "steps": {
+      "low": "Inventory KMS and HSM models, firmware and support end dates.",
+      "mid": "Get written PQC support dates and budget the upgrades.",
+      "high": "Test PQC key generation and use on non-production hardware."
+     }
+    },
+    {
+     "id": "pki_lifecycle",
+     "title": "Certificate lifecycle automation",
+     "prompt": "How automated are certificate issuance, renewal and revocation?",
+     "levels": [
+      "Manual and reactive; expiries cause outages",
+      "A spreadsheet tracks some expiry dates",
+      "Expiry alerts exist for public certificates",
+      "A central list covers most certificates",
+      "Some certificates renew automatically, such as through ACME",
+      "Most public certificates renew automatically",
+      "Internal certificates are also largely automated with owners",
+      "Short lifetimes are routine and renewal failures are monitored",
+      "Fully automated and policy-driven; algorithms can be changed at renewal"
+     ],
+     "steps": {
+      "low": "Build one list of certificates with owners and expiry dates.",
+      "mid": "Automate renewal for public certificates and then internal ones.",
+      "high": "Shorten lifetimes and prove you can change algorithms at renewal."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "List CAs, KMS, HSMs and their owners"
+    ],
+    "d60": [
+     "Automate renewal for public certificates"
+    ],
+    "d90": [
+     "Test ML-DSA issuance in a lab"
+    ]
+   }
+  },
+  {
+   "id": "vendor",
+   "number": "06",
+   "title": "Vendor & Supply Chain",
+   "description": "Much of your cryptography is chosen by suppliers and libraries.",
+   "questions": [
+    {
+     "id": "ven_roadmaps",
+     "title": "Third-party PQC roadmaps",
+     "prompt": "Do you know your suppliers' post-quantum plans?",
+     "levels": [
+      "Suppliers have never been asked",
+      "We know which vendors matter but not their plans",
+      "A few vendors have been asked informally",
+      "Public statements are collected for major vendors",
+      "A questionnaire was sent to critical vendors",
+      "Answers are assessed and gaps recorded",
+      "Vendor dates are tracked against your own deadlines",
+      "Critical vendors report progress regularly and are tested",
+      "Supplier readiness informs selection, renewal and exit plans"
+     ],
+     "steps": {
+      "low": "Send a short PQC questionnaire to your ten most critical suppliers.",
+      "mid": "Assess the answers and record gaps against your deadlines.",
+      "high": "Make readiness a selection and renewal criterion."
+     }
+    },
+    {
+     "id": "ven_contracts",
+     "title": "Contracts",
+     "prompt": "Do contracts require cryptographic agility and PQC support?",
+     "levels": [
+      "No cryptographic requirements in contracts",
+      "Generic security clauses only",
+      "Encryption is required without named standards",
+      "Current standards are named for new contracts",
+      "PQC is mentioned in some new requests for proposals",
+      "A standard PQC and agility clause is used for new contracts",
+      "Clauses include dates and CBOM delivery",
+      "Renewals are used to add the clause to existing contracts",
+      "Compliance with clauses is verified and enforced"
+     ],
+     "steps": {
+      "low": "Draft a PQC and crypto-agility clause with legal.",
+      "mid": "Add dates and CBOM delivery to new contracts and renewals.",
+      "high": "Verify supplier compliance with the clauses."
+     }
+    },
+    {
+     "id": "ven_libraries",
+     "title": "Open-source crypto libraries",
+     "prompt": "How do you manage cryptographic libraries in your software?",
+     "levels": [
+      "Libraries and versions are unknown",
+      "Developers choose libraries freely",
+      "Versions are visible in some projects",
+      "Critical vulnerabilities are patched when noticed",
+      "Dependency scanning reports known CVEs for main projects",
+      "Critical and high advisories have deadlines",
+      "Approved libraries with PQC support paths are defined",
+      "Upgrades are automated and unsupported libraries removed",
+      "Library choice and agility are enforced, and upstream PQC support is tracked"
+     ],
+     "steps": {
+      "low": "Run dependency scanning and fix critical cryptographic CVEs.",
+      "mid": "Define approved libraries and their minimum versions.",
+      "high": "Track upstream PQC support and automate upgrades."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "List critical suppliers and SaaS services"
+    ],
+    "d60": [
+     "Send and assess the questionnaire"
+    ],
+    "d90": [
+     "Track vendor dates against deadlines"
+    ]
+   }
+  },
+  {
+   "id": "compliance",
+   "number": "07",
+   "title": "Compliance & Deadlines",
+   "description": "Know which dated obligations apply and be able to show evidence.",
+   "questions": [
+    {
+     "id": "cmp_mapping",
+     "title": "Deadline mapping",
+     "prompt": "Have you mapped NIST IR 8547, CNSA 2.0, DORA or NIS2 obligations to your systems?",
+     "levels": [
+      "Applicable requirements are unknown",
+      "We know some frameworks mention cryptography",
+      "A list of possibly applicable frameworks exists",
+      "Legal or compliance has confirmed which apply",
+      "Dates and obligations are written down",
+      "Obligations are mapped to systems and owners",
+      "Gaps have plans dated ahead of the deadlines",
+      "Progress is reviewed quarterly against each date",
+      "Changes in regulation are monitored and plans adjusted promptly"
+     ],
+     "steps": {
+      "low": "Confirm with legal which frameworks and dates apply to you.",
+      "mid": "Map each obligation to systems and owners.",
+      "high": "Review progress against each date every quarter."
+     }
+    },
+    {
+     "id": "cmp_evidence",
+     "title": "Audit evidence",
+     "prompt": "Can you show an auditor evidence of your cryptographic posture?",
+     "levels": [
+      "No evidence could be produced",
+      "Evidence would be assembled from memory",
+      "Some screenshots and documents exist",
+      "Policies exist with little proof of operation",
+      "Scan reports and certificate records are kept",
+      "Evidence is collected on a schedule and dated",
+      "Evidence links findings to remediation and approval",
+      "Evidence is tamper-evident and mostly automatic",
+      "Audit-ready at any time with signed, traceable records"
+     ],
+     "steps": {
+      "low": "Keep dated scan results and certificate records in one place.",
+      "mid": "Collect evidence on a schedule and link it to remediation.",
+      "high": "Make evidence tamper-evident and automatic."
+     }
+    },
+    {
+     "id": "cmp_policy",
+     "title": "Cryptographic policy",
+     "prompt": "Is there a current cryptographic policy that covers post-quantum migration?",
+     "levels": [
+      "No cryptographic policy",
+      "An old policy exists and is ignored",
+      "A policy covers encryption in general terms",
+      "A policy names approved algorithms",
+      "The policy is current and owned",
+      "The policy addresses PQC with dates",
+      "Exceptions are recorded with expiry dates",
+      "Policy is enforced by technical controls in key areas",
+      "Policy is enforced broadly, measured and updated as standards change"
+     ],
+     "steps": {
+      "low": "Assign a policy owner and list approved and forbidden algorithms.",
+      "mid": "Add PQC dates and a time-limited exception process.",
+      "high": "Enforce the policy with technical controls."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "Identify applicable frameworks and dates"
+    ],
+    "d60": [
+     "Map obligations to systems"
+    ],
+    "d90": [
+     "Close or plan each gap against its date"
+    ]
+   }
+  },
+  {
+   "id": "governance",
+   "number": "08",
+   "title": "Governance & Talent",
+   "description": "Migration takes years: it needs a sponsor, budget, skills and monitoring.",
+   "questions": [
+    {
+     "id": "gov_sponsor",
+     "title": "Sponsorship and budget",
+     "prompt": "Is there executive sponsorship and funding for PQC migration?",
+     "levels": [
+      "Leadership is unaware",
+      "Raised once without follow-up",
+      "An interested manager but no mandate",
+      "A named executive has acknowledged the risk",
+      "A sponsor and a working group exist",
+      "Initial budget is approved for discovery and pilots",
+      "A multi-year plan and budget are approved",
+      "Progress is reported to the board regularly",
+      "PQC is part of enterprise risk, funded and measured against targets"
+     ],
+     "steps": {
+      "low": "Brief an executive on harvest-now-decrypt-later risk and ask for a named sponsor.",
+      "mid": "Seek a multi-year budget with milestones.",
+      "high": "Report measured progress to the board."
+     }
+    },
+    {
+     "id": "gov_training",
+     "title": "Engineering training",
+     "prompt": "Are engineers and architects trained for post-quantum cryptography?",
+     "levels": [
+      "No awareness in engineering",
+      "A few people follow the topic",
+      "Occasional talks or articles are shared",
+      "Some architects have had formal training",
+      "Training is offered to security and platform teams",
+      "Developers receive guidance on agility and approved libraries",
+      "Role-based training is tracked and refreshed",
+      "Internal experts support teams and review designs",
+      "Skills are planned, measured and sustained across teams"
+     ],
+     "steps": {
+      "low": "Run a short PQC briefing for architects and platform engineers.",
+      "mid": "Publish developer guidance on crypto-agility and approved libraries.",
+      "high": "Track role-based training and build internal experts."
+     }
+    },
+    {
+     "id": "gov_monitoring",
+     "title": "Operational monitoring",
+     "prompt": "Do operations monitor cryptographic health and migration progress?",
+     "levels": [
+      "No monitoring of cryptography",
+      "Problems surface as outages",
+      "Certificate expiry is monitored",
+      "TLS configuration is checked occasionally",
+      "Dashboards cover certificates and protocol versions",
+      "Weak algorithm use raises tickets",
+      "Migration metrics are tracked, including hybrid coverage",
+      "Drift and downgrade raise alerts with owners and response times",
+      "Posture is monitored continuously and drives prioritised action"
+     ],
+     "steps": {
+      "low": "Monitor certificate expiry and TLS versions centrally.",
+      "mid": "Raise tickets automatically for weak algorithms and track hybrid coverage.",
+      "high": "Alert on downgrade and drift with owners and response times."
+     }
+    }
+   ],
+   "roadmap": {
+    "d30": [
+     "Name a sponsor and a programme lead"
+    ],
+    "d60": [
+     "Approve a plan and first budget"
+    ],
+    "d90": [
+     "Report progress to the board"
+    ]
+   }
+  }
+ ]
+}

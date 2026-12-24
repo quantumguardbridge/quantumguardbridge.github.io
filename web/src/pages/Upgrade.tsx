@@ -1,0 +1,119 @@
+import { FormEvent, useState } from 'react';
+import { AlertTriangle, Cloud, Server } from 'lucide-react';
+import { CONTACT } from '../components/Layout';
+import { api, useService, useT } from '../lib';
+
+type Deployment = 'saas' | 'onprem';
+
+/** Read the pre-fill sent by the QGB app (URL fragment, or query), then remove it from the address bar and history. */
+export function takePrefill(location: Location = window.location, history: History = window.history) {
+  const fields = new URLSearchParams(location.hash.slice(1) || location.search);
+  const read = (name: string, max: number) => (fields.get(name) ?? '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, max);
+  const prefill = {
+    deployment: (fields.get('deployment') === 'saas' ? 'saas' : 'onprem') as Deployment,
+    tenant_name: read('tenant_name', 120), tenant_id: read('tenant_id', 36), hardware_id: read('hardware_id', 128),
+    status: read('status', 12),
+  };
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  return prefill;
+}
+
+let initial: ReturnType<typeof takePrefill> | null = null;
+
+export default function Upgrade() {
+  const { t } = useT();
+  const online = useService();
+  const [prefill] = useState(() => (initial ??= takePrefill()));
+  const [deployment, setDeployment] = useState<Deployment>(prefill.deployment);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.currentTarget)) as Record<string, string>;
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const order = await api<{ order_id: string; checkout_url: string | null }>('/api/orders', {
+        deployment, method: form.method, email: form.email, company: form.company, consent: form.consent === 'on',
+        tenant_name: deployment === 'onprem' ? form.tenant_name : '', tenant_id: deployment === 'onprem' ? form.tenant_id.trim() : '',
+        hardware_id: deployment === 'onprem' ? form.hardware_id.trim() : '',
+      });
+      if (order.checkout_url?.startsWith('https://checkout.stripe.com/')) { window.location.assign(order.checkout_url); return; }
+      setMessage(t(`Order ${order.order_id} received. We will send a Stripe invoice to your billing email.`, `Commande ${order.order_id} reçue. Nous enverrons une facture Stripe à votre courriel de facturation.`));
+    } catch (e) {
+      setError(`${(e as Error).message} ${t('You can also write to', 'Vous pouvez aussi écrire à')} ${CONTACT.company}.`);
+    } finally { setBusy(false); }
+  };
+
+  const steps = [
+    [t('Copy your identifiers', 'Copiez vos identifiants'), t('In QGB, open Billing and copy the tenant name, tenant ID and hardware ID. The Upgrade button fills them in for you.', 'Dans QGB, ouvrez la facturation et copiez le nom et l’ID du locataire ainsi que l’ID matériel. Le bouton de mise à niveau les remplit pour vous.')],
+    [t('Order and pay through Stripe', 'Commandez et payez via Stripe'), t('Pay on Stripe’s hosted page or by Stripe invoice. We never see or store your card number.', 'Payez sur la page hébergée de Stripe ou par facture Stripe. Nous ne voyons ni ne conservons votre numéro de carte.')],
+    [t('Receive your signed licence', 'Recevez votre licence signée'), t('After the payment is confirmed, we sign a licence for your hardware ID and email it to your billing address.', 'Après confirmation du paiement, nous signons une licence pour votre ID matériel et l’envoyons à votre adresse de facturation.')],
+    [t('Activate it, offline', 'Activez-la, hors ligne'), t('In QGB, open Settings > License, paste the licence and activate. No internet connection is needed.', 'Dans QGB, ouvrez Paramètres > Licence, collez la licence et activez. Aucune connexion Internet n’est nécessaire.')],
+  ];
+
+  const orderBody = [
+    `Deployment: ${deployment === 'saas' ? 'Cloud SaaS' : 'Self-hosted'}`, 'Company: ',
+    ...(deployment === 'onprem' ? [`Tenant name: ${prefill.tenant_name}`, `Tenant ID: ${prefill.tenant_id}`, `Hardware ID: ${prefill.hardware_id}`] : []),
+  ].join('\n');
+
+  return (
+    <div className="wrap max-w-3xl space-y-5 py-10">
+      <h1 className="text-3xl font-bold">{t('Upgrade QuantumGuard Bridge', 'Mettre à niveau QuantumGuard Bridge')}</h1>
+      {prefill.status === 'success' && <p role="status" className="card border-emerald-500">{t('Thank you. Stripe will email your receipt; your order is processed once the payment is confirmed.', 'Merci. Stripe vous enverra le reçu ; la commande est traitée dès que le paiement est confirmé.')}</p>}
+      {prefill.status === 'cancelled' && <p role="status" className="card">{t('Payment was cancelled. Nothing was charged.', 'Paiement annulé. Rien n’a été débité.')}</p>}
+
+      <p className="flex gap-3 rounded-2xl border border-amber-400 bg-amber-50 p-4 text-sm">
+        <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700" />
+        <span><b>{t('We never change bank details by email.', 'Nous ne changeons jamais de coordonnées bancaires par courriel.')}</b> {t('If a message asks you to pay a different account, do not pay it; call us on', 'Si un message vous demande de payer un autre compte, ne payez pas ; appelez-nous au')} {CONTACT.phone}.</span>
+      </p>
+
+      <div role="radiogroup" aria-label={t('Deployment', 'Déploiement')} className="grid gap-3 sm:grid-cols-2">
+        {([['saas', Cloud, t('Cloud SaaS', 'SaaS infonuagique'), t('We host the platform for you.', 'Nous hébergeons la plateforme.')], ['onprem', Server, t('Self-hosted on-premises', 'Auto-hébergé sur site'), t('Runs on your servers with an offline licence.', 'Fonctionne sur vos serveurs avec une licence hors ligne.')]] as const).map(([key, Icon, title, body]) => (
+          <button key={key} type="button" role="radio" aria-checked={deployment === key} onClick={() => setDeployment(key)} className={`card text-left ${deployment === key ? '!border-teal-700 ring-2 ring-teal-700' : ''}`}>
+            <Icon className="h-6 w-6 text-teal-700" /><span className="mt-2 block font-semibold">{title}</span><span className="block text-sm text-slate-600">{body}</span>
+          </button>
+        ))}
+      </div>
+
+      {online === false ? (
+        <div className="card space-y-3">
+          <p>{t('Online ordering is not open yet. Send us your order by email and we will reply with a Stripe invoice.', 'La commande en ligne n’est pas encore ouverte. Envoyez-nous votre commande par courriel et nous répondrons avec une facture Stripe.')}</p>
+          <a className="btn-primary" href={`mailto:${CONTACT.company}?subject=${encodeURIComponent('QGB license order')}&body=${encodeURIComponent(orderBody)}`}>{t('Email my order', 'Envoyer ma commande par courriel')}</a>
+        </div>
+      ) : (
+      <form onSubmit={submit} className="card grid gap-3 sm:grid-cols-2">
+        <label>{t('Company name', 'Nom de l’entreprise')}<input className="field" name="company" required maxLength={160} autoComplete="organization" /></label>
+        <label>{t('Billing email', 'Courriel de facturation')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+        {deployment === 'onprem' && (
+          <>
+            <label>{t('Tenant name', 'Nom du locataire')}<input className="field" name="tenant_name" required maxLength={120} defaultValue={prefill.tenant_name} /></label>
+            <label>{t('Tenant ID', 'ID du locataire')}<input className="field font-mono text-sm" name="tenant_id" required pattern="\s*[0-9a-fA-F\-]{32,36}\s*" maxLength={36} defaultValue={prefill.tenant_id} /></label>
+            <label className="sm:col-span-2">{t('Hardware ID', 'ID matériel')}<input className="field font-mono text-sm" name="hardware_id" required minLength={8} maxLength={128} defaultValue={prefill.hardware_id} /></label>
+          </>
+        )}
+        <label className="sm:col-span-2">{t('How to pay', 'Mode de paiement')}
+          <select className="field" name="method" defaultValue="checkout">
+            <option value="checkout">{t('Stripe secure checkout (card)', 'Paiement sécurisé Stripe (carte)')}</option>
+            <option value="invoice">{t('Send me a Stripe invoice', 'Envoyez-moi une facture Stripe')}</option>
+          </select>
+        </label>
+        <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Use these details to process my order.', 'Utiliser ces renseignements pour traiter ma commande.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></span></label>
+        <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : t('Continue', 'Continuer')}</button>
+        {message && <p role="status" className="sm:col-span-2">{message}</p>}
+        {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
+      </form>
+      )}
+
+      <section className="card">
+        <h2 className="text-xl font-bold">{t('How to Buy & Activate Your Offline License', 'Acheter et activer votre licence hors ligne')}</h2>
+        <ol className="mt-3 space-y-3">
+          {steps.map(([title, body], index) => (
+            <li key={title} className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-white">{index + 1}</span><span><b className="block">{title}</b><span className="text-slate-600">{body}</span></span></li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}

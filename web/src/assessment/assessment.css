@@ -1,0 +1,6 @@
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .no-print, aside, nav, header.app-header { display: none !important; }
+  .assessment-report section { break-inside: avoid; }
+  .assessment-report * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
