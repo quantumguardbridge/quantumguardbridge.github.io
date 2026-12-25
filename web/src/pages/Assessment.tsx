@@ -24,7 +24,7 @@ export function loadRuns(): Run[] {
 }
 
 export default function Assessment() {
-  const { lang, t } = useT();
+  const { lang, t, to } = useT();
   const [tab, setTab] = useState<'assessment' | 'history'>('assessment');
   const [runs, setRuns] = useState(loadRuns);
   const [shown, setShown] = useState<Run | null>(null);
@@ -89,14 +89,14 @@ export default function Assessment() {
         <>
           <Results result={evaluate(bank, shown.answers, false)} completedAt={formatDateTime(shown.completed_at)}
             onRestart={() => { setShown(null); setStatus(''); setGate(false); }} onDownload={download} onRequestRoadmap={() => setAsking(true)}
-            upgradeCta={<div className="flex flex-wrap gap-3"><a className="btn-primary" href="/upgrade/">{t('Upgrade to unlock every step', 'Passez à un forfait payant pour voir toutes les étapes')}</a>{online !== false && <a className="btn-secondary" href="/scan/">{t('Try 5 Free Scans', 'Profitez de 5 analyses gratuites')}</a>}</div>} />
+            upgradeCta={<div className="flex flex-wrap gap-3"><a className="btn-primary" href={to('/upgrade/')}>{t('Upgrade to unlock every step', 'Passez à un forfait payant pour voir toutes les étapes')}</a>{online !== false && <a className="btn-secondary" href={to('/scan/')}>{t('Try 5 Free Scans', 'Profitez de 5 analyses gratuites')}</a>}</div>} />
           {gate && (
-            <form onSubmit={submitLead} noValidate className="card no-print grid gap-3 sm:grid-cols-2" aria-label={t('Download your report', 'Télécharger votre rapport')}>
+            <form method="post" onSubmit={submitLead} noValidate className="card no-print grid gap-3 sm:grid-cols-2" aria-label={t('Download your report', 'Télécharger votre rapport')}>
               <h2 className="text-xl font-bold sm:col-span-2">{t('Download your report', 'Télécharger votre rapport')}</h2>
               <label>{t('Email', 'Courriel')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" autoFocus /></label>
               <label>{t('Your role', 'Votre rôle')}<input className="field" name="role" required maxLength={100} list="roles" autoComplete="organization-title" /></label>
               <datalist id="roles">{['CISO', 'Security architect', 'IT manager', 'Developer', 'Compliance or risk officer', 'Consultant', 'Researcher or student', 'Executive'].map((r) => <option key={r} value={r} />)}</datalist>
-              <p className="text-sm text-slate-600 sm:col-span-2">{t('Your email and role are encrypted in this browser, then stored in our Google Sheet so we can follow up. Only we can read them.', 'Votre courriel et votre rôle sont chiffrés dans ce navigateur, puis conservés dans notre feuille Google pour que nous puissions vous recontacter. Nous seuls pouvons les lire.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></p>
+              <p className="text-sm text-slate-600 sm:col-span-2">{t('Your email and role are encrypted in this browser, then stored in our Google Sheet so we can follow up. Only we can read them.', 'Votre courriel et votre rôle sont chiffrés dans ce navigateur, puis conservés dans notre feuille Google pour que nous puissions vous recontacter. Nous seuls pouvons les lire.')} <a className="underline" href={to('/privacy/')}>{t('Privacy', 'Confidentialité')}</a></p>
               <button className="btn-primary sm:col-span-2" disabled={saving}>{saving ? t('Saving…', 'Enregistrement…') : t('Continue to download', 'Continuer vers le téléchargement')}</button>
             </form>
           )}
@@ -104,13 +104,13 @@ export default function Assessment() {
             <p className="card no-print" role="status">{t('To request a personalized roadmap, email', 'Pour demander une feuille de route personnalisée, écrivez à')} <a className="underline" href="mailto:info@quantumguardbridge.com?subject=Roadmap%20request">info@quantumguardbridge.com</a>.</p>
           )}
           {asking && online !== false && (
-            <form onSubmit={request} className="card no-print grid gap-3 sm:grid-cols-2">
+            <form method="post" onSubmit={request} className="card no-print grid gap-3 sm:grid-cols-2">
               <h2 className="text-xl font-bold sm:col-span-2">{t('Request Personalized Roadmap', 'Demander une feuille de route personnalisée')}</h2>
               <label>{t('Name', 'Nom')}<input className="field" name="name" required maxLength={120} autoComplete="name" /></label>
               <label>{t('Work email', 'Courriel professionnel')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
               <label className="sm:col-span-2">{t('Company', 'Entreprise')}<input className="field" name="company" required maxLength={160} autoComplete="organization" /></label>
               <label className="sm:col-span-2">{t('Anything we should know (optional)', 'Autres renseignements utiles (facultatif)')}<textarea className="field" name="message" maxLength={2000} rows={3} /></label>
-              <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Send these details and my answers to QuantumGuard Bridge.', 'J’accepte de transmettre ces renseignements et mes réponses à QuantumGuard Bridge.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></span></label>
+              <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Send these details and my answers to QuantumGuard Bridge.', 'J’accepte de transmettre ces renseignements et mes réponses à QuantumGuard Bridge.')} <a className="underline" href={to('/privacy/')}>{t('Privacy', 'Confidentialité')}</a></span></label>
               <button className="btn-primary sm:col-span-2">{t('Send request', 'Envoyer la demande')}</button>
             </form>
           )}

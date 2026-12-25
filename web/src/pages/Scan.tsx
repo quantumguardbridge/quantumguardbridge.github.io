@@ -10,9 +10,9 @@ interface Result {
 const TOKEN = 'qgb-trial-token';
 
 export default function Scan() {
-  const { t } = useT();
+  const { t, to } = useT();
   const online = useService();
-  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN) ?? '');
+  const [token, setToken] = useState(() => (typeof window === 'undefined' ? '' : sessionStorage.getItem(TOKEN) ?? ''));
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -65,20 +65,20 @@ export default function Scan() {
         <p className="card" role="status">{t('Online scans are not open yet. To have a public server checked, write to', 'Les analyses en ligne ne sont pas encore ouvertes. Pour faire vérifier un serveur public, écrivez à')} <a className="underline" href={`mailto:${CONTACT.company}?subject=TLS%20scan%20request`}>{CONTACT.company}</a>.</p>
       )}
       {online !== false && !token && !sent && (
-        <form onSubmit={requestCode} className="card space-y-3">
+        <form method="post" onSubmit={requestCode} className="card space-y-3">
           <label className="block">{t('Your work email', 'Votre courriel professionnel')}<input className="field" type="email" required maxLength={254} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-          <p className="text-xs text-slate-500">{t('We email a one-time code and count your free scans against this address.', 'Nous envoyons un code à usage unique et comptons vos analyses gratuites pour cette adresse.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></p>
+          <p className="text-xs text-slate-500">{t('We email a one-time code and count your free scans against this address.', 'Nous envoyons un code à usage unique et comptons vos analyses gratuites pour cette adresse.')} <a className="underline" href={to('/privacy/')}>{t('Privacy', 'Confidentialité')}</a></p>
           <button className="btn-primary" disabled={busy}>{t('Send my code', 'Envoyer mon code')}</button>
         </form>
       )}
       {online !== false && !token && sent && (
-        <form onSubmit={verify} className="card space-y-3">
+        <form method="post" onSubmit={verify} className="card space-y-3">
           <label className="block">{t('6-digit code', 'Code à 6 chiffres')}<input className="field" name="code" inputMode="numeric" pattern="\d{6}" required autoComplete="one-time-code" /></label>
           <button className="btn-primary" disabled={busy}>{t('Verify', 'Vérifier')}</button>
         </form>
       )}
       {online !== false && token && remaining !== 0 && (
-        <form onSubmit={scan} className="card space-y-3">
+        <form method="post" onSubmit={scan} className="card space-y-3">
           <label className="block">{t('Domain', 'Domaine')}<input className="field" name="target" required maxLength={260} placeholder="example.com" /></label>
           <label className="flex gap-2 text-sm"><input type="checkbox" name="authorised" required /> {t('I own this server or am authorised to test it.', 'Ce serveur m’appartient ou j’ai l’autorisation de le tester.')}</label>
           <button className="btn-primary" disabled={busy}>{busy ? t('Scanning…', 'Analyse…') : t('Scan', 'Analyser')}</button>
@@ -103,7 +103,7 @@ export default function Scan() {
           <p className="mt-3 text-sm text-slate-600">{t('Not assessed: internal and origin connections, application code, stored data, key management, vendors.', 'Non évalué : connexions internes et d’origine, code applicatif, données stockées, gestion des clés, fournisseurs.')}</p>
         </section>
       )}
-      {token && remaining !== null && remaining < 5 && <a className={remaining === 0 ? 'btn-primary' : 'btn-secondary'} href="/upgrade/">{remaining === 0 ? t('All free scans used: see upgrade options', 'Analyses gratuites épuisées : voir les options') : t('See upgrade options', 'Voir les options')}</a>}
+      {token && remaining !== null && remaining < 5 && <a className={remaining === 0 ? 'btn-primary' : 'btn-secondary'} href={to('/upgrade/')}>{remaining === 0 ? t('All free scans used: see upgrade options', 'Analyses gratuites épuisées : voir les options') : t('See upgrade options', 'Voir les options')}</a>}
     </div>
   );
 }

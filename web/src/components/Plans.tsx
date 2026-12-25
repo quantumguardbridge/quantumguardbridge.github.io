@@ -24,7 +24,7 @@ const AUDIENCES: [string, string, string][] = [
 ];
 
 export default function Plans({ selected, onSelect }: { selected: PlanId; onSelect: (id: PlanId) => void }) {
-  const { lang, t } = useT();
+  const { lang, t, to } = useT();
   const online = useService();
   const [audience, setAudience] = useState('all');
   const shown = PLANS.filter((plan) => audience === 'all' || plan.audience === audience);
@@ -60,7 +60,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             </ul>
             {plan.licensable
               ? <button type="button" className="btn-secondary mt-auto" onClick={() => { onSelect(plan.id); document.getElementById('order')?.scrollIntoView(); }}>{t('Choose', 'Choisir')} {plan.name[lang]}</button>
-              : <a className="btn-secondary mt-auto" href="/assessment/">{t('Start with the free assessment', 'Commencer par l’autoévaluation gratuite')}</a>}
+              : <a className="btn-secondary mt-auto" href={to('/assessment/')}>{t('Start with the free assessment', 'Commencer par l’autoévaluation gratuite')}</a>}
           </article>
         ))}
       </div>
@@ -68,7 +68,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
       <p className="font-semibold">{catalog.pricing_note[lang]}</p>
       <p className="text-sm text-slate-600">{t('Cloud SaaS: coming soon. Self-hosted on your own servers is available today.', 'Service infonuagique (SaaS) : bientôt offert. L’installation sur vos serveurs est offerte dès maintenant.')}</p>
 
-      <div className="card overflow-x-auto !p-0">
+      <div tabIndex={0} role="region" aria-label={t('Plan comparison', 'Comparaison des forfaits')} className="card overflow-x-auto !p-0">
         <table className="w-full min-w-[44rem] text-sm">
           <caption className="sr-only">{t('Plan comparison', 'Comparaison des forfaits')}</caption>
           <thead><tr className="border-b border-slate-200"><th scope="col" className="p-3 text-left">{t('Included', 'Inclus')}</th>{shown.map((p) => <th key={p.id} scope="col" className="p-3">{p.name[lang]}</th>)}</tr></thead>

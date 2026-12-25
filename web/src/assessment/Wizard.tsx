@@ -54,7 +54,7 @@ export default function Wizard({ bank, storageKey, onComplete, busy = false, can
         <dl className="mt-6 grid max-w-xl grid-cols-3 gap-3">
           {[['8', 'Dimensions'], [String(total), 'Questions'], [`~${bank.minutes}`, 'Minutes']].map(([value, label]) => (
             <div key={label} className="rounded-xl bg-slate-100 p-4 dark:bg-slate-800">
-              <dt className="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</dt>
+              <dt className="text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">{label}</dt>
               <dd className="text-3xl font-bold text-teal-700 dark:text-teal-300">{value}</dd>
             </div>
           ))}

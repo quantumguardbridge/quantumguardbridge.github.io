@@ -8,9 +8,9 @@ import { CbomGraph, HndlTimeline } from '../components/Visuals';
 import { useT } from '../lib';
 
 export default function Home() {
-  const { t } = useT();
+  const { t, to } = useT();
   const still = useReducedMotion();
-  const rise = still ? {} : { initial: { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.4 } };
+  const rise = still ? {} : { initial: { y: 14 }, whileInView: { y: 0 }, viewport: { once: true }, transition: { duration: 0.4 } };
 
   const steps = [t('Governance', 'Gouvernance'), t('Discovery', 'Repérage'), t('Inventory and CBOM', 'Inventaire et CBOM'), t('Data and risk', 'Données et risques'), t('Suppliers', 'Fournisseurs'), t('Priorities and roadmap', 'Priorités et feuille de route'), t('Testing', 'Tests'), t('Deployment', 'Déploiement'), t('Verification and agility', 'Vérification et crypto-agilité'), t('Reporting', 'Reddition de comptes')];
   const audiences: [string, string][] = [
@@ -59,7 +59,7 @@ export default function Home() {
         <h2 id="who" className="text-3xl font-bold">{t('A plan for every size', 'Un forfait pour chaque type d’organisation')}</h2>
         <p className="mt-2 text-slate-600">{t('Available today: self-hosted on your own servers, from $490 USD a year.', 'Offert dès maintenant : installation sur vos serveurs, à partir de 490 $ US par an.')} <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('Cloud SaaS: Coming Soon', 'SaaS : bientôt offert')}</span></p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {audiences.map(([name, body]) => <li key={name} className="card !p-4"><a className="block" href="/upgrade/"><b className="block">{name}</b><span className="text-sm text-slate-600">{body}</span></a></li>)}
+          {audiences.map(([name, body]) => <li key={name} className="card !p-4"><a className="block" href={to('/upgrade/')}><b className="block">{name}</b><span className="text-sm text-slate-600">{body}</span></a></li>)}
         </ul>
       </section>
 
@@ -71,7 +71,7 @@ export default function Home() {
         ))}
         {feature('02', t('PQC intelligence', 'Analyse et inventaire'), t('Scan your TLS endpoints and source code, then get a CycloneDX cryptographic bill of materials showing what depends on what.', 'Analysez vos serveurs TLS et votre code source, puis obtenez un inventaire cryptographique au format CycloneDX (CBOM) qui montre les dépendances.'), <CbomGraph label={t('Illustrative cryptographic dependency graph', 'Graphe de dépendances cryptographiques (illustration)')} />)}
         {feature('03', t('Quantum threat: harvest now, decrypt later', 'La menace : récolter aujourd’hui, déchiffrer demain'), t('Traffic recorded today can be read once a capable quantum computer exists. If data must stay secret for years, key exchange is the first thing to change.', 'Les communications interceptées aujourd’hui pourront être déchiffrées dès qu’un ordinateur quantique assez puissant existera. Si vos données doivent rester secrètes pendant des années, commencez par remplacer l’échange de clés.'), <HndlTimeline label={t('Harvest now, decrypt later timeline', 'Chronologie : récolter aujourd’hui, déchiffrer demain')} today={t('recorded today', 'enregistré')} record={t('stored until it can be decrypted', 'conservé jusqu’au déchiffrement')} later={t('possible decryption', 'déchiffrement possible')} />)}
-        {feature('04', t('8-dimension readiness assessment', 'Autoévaluation en 8 dimensions'), t('24 questions, about 10 minutes: a score, a radar chart, a heatmap and a 30-60-90 day starting plan. (The questionnaire is in English.)', '24 questions, environ 10 minutes : vous obtenez une note, un graphique radar, une carte thermique et un premier plan d’action sur 30, 60 et 90 jours. (Le questionnaire est offert en anglais seulement.)'), <a className="btn-primary" href="/assessment/">{t('Start Assessment', 'Commencer')} <ArrowRight className="h-4 w-4" /></a>)}
+        {feature('04', t('8-dimension readiness assessment', 'Autoévaluation en 8 dimensions'), t('24 questions, about 10 minutes: a score, a radar chart, a heatmap and a 30-60-90 day starting plan. (The questionnaire is in English.)', '24 questions, environ 10 minutes : vous obtenez une note, un graphique radar, une carte thermique et un premier plan d’action sur 30, 60 et 90 jours. (Le questionnaire est offert en anglais seulement.)'), <a className="btn-primary" href={to('/assessment/')}>{t('Start Assessment', 'Commencer')} <ArrowRight className="h-4 w-4" /></a>)}
       </section>
 
       <section aria-labelledby="new" className="wrap pt-16">
@@ -92,7 +92,7 @@ export default function Home() {
             <h3 className="text-xl font-semibold">{t('One organisation, many users', 'Une organisation, plusieurs utilisateurs')}</h3>
             <p className="text-slate-600">{t('Invite your colleagues, give each person a role, and keep an audit log of activity.', 'Invitez vos collègues, attribuez un rôle à chaque personne et conservez un journal d’audit des activités.')}</p>
             <p className="text-sm text-slate-600">{t('Each plan includes a number of users, and you can add more. The Individual plan is for one user.', 'Chaque forfait comprend un certain nombre d’utilisateurs, et vous pouvez en ajouter. Le forfait Individuel est réservé à une seule personne.')}</p>
-            <a className="text-sm font-semibold underline" href="/upgrade/">{t('Compare the plans', 'Comparer les forfaits')}</a>
+            <a className="text-sm font-semibold underline" href={to('/upgrade/')}>{t('Compare the plans', 'Comparer les forfaits')}</a>
           </article>
         </div>
       </section>
@@ -100,7 +100,7 @@ export default function Home() {
       <section id="insights" className="wrap space-y-4 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-3xl font-bold">{t('Latest news', 'Dernières nouvelles')}</h2>
-          <a className="text-sm font-semibold underline" href="/insights/">{t('All news and articles', 'Toutes les actualités et les articles')}</a>
+          <a className="text-sm font-semibold underline" href={to('/insights/')}>{t('All news and articles', 'Toutes les actualités et les articles')}</a>
         </div>
         <NewsList limit={4} />
         <ArticleCards />
@@ -134,7 +134,7 @@ export default function Home() {
           <ul className="space-y-2 text-sm">
             <li><b>{t('Company', 'Entreprise')}:</b> <a className="text-cobalt-600 underline" href={`mailto:${CONTACT.company}`}>{CONTACT.company}</a></li>
             <li><b>{t('Founder', 'Fondateur')}:</b> Mohammad-Reza Gerami</li>
-            <li className="flex gap-4"><a className="text-cobalt-600 underline" href={CONTACT.founderLinkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a><a className="text-cobalt-600 underline" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('Book a meeting', 'Prendre un rendez-vous')}</a></li>
+            <li className="flex gap-4"><a className="text-cobalt-600 underline" href={CONTACT.founderLinkedIn} target="_blank" rel="noopener noreferrer">LinkedIn</a><a className="text-cobalt-600 underline" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('Book a meeting', 'Prendre un rendez-vous')}</a><a className="text-cobalt-600 underline" href={to('/contact/')}>{t('Contact form', 'Formulaire de contact')}</a></li>
           </ul>
         </div>
       </section>

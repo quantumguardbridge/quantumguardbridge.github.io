@@ -2,7 +2,7 @@ import { CONTACT } from '../components/Layout';
 import { useT } from '../lib';
 
 export default function About() {
-  const { t } = useT();
+  const { t, to } = useT();
   const work: [string, string][] = [
     [t('Find', 'Repérer'), t('Locate the cryptography your systems depend on: certificates, key exchange, libraries and source code.', 'Repérer la cryptographie dont vos systèmes dépendent : certificats, échange de clés, bibliothèques et code source.')],
     [t('Prioritize', 'Prioriser'), t('Rank what to change first, according to how long your data must stay secret.', 'Déterminer quoi remplacer en premier, selon la durée pendant laquelle vos données doivent rester secrètes.')],
@@ -42,9 +42,9 @@ export default function About() {
         <h2 id="start" className="text-2xl font-bold">{t('Start with a free assessment', 'Commencez par une autoévaluation gratuite')}</h2>
         <p className="text-slate-600">{t('24 questions, about 10 minutes. (The questionnaire is in English.)', '24 questions, environ 10 minutes. (Le questionnaire est offert en anglais seulement.)')}</p>
         <div className="flex flex-wrap gap-3">
-          <a className="btn-primary" href="/assessment/">{t('Start Assessment', 'Commencer')}</a>
+          <a className="btn-primary" href={to('/assessment/')}>{t('Start Assessment', 'Commencer')}</a>
           <a className="btn-secondary" href={CONTACT.companyLinkedIn} target="_blank" rel="noopener noreferrer">{t('Follow us on LinkedIn', 'Suivez-nous sur LinkedIn')}</a>
-          <a className="btn-secondary" href={`mailto:${CONTACT.company}`}>{t('Contact us', 'Écrivez-nous')}</a>
+          <a className="btn-secondary" href={to('/contact/')}>{t('Contact us', 'Écrivez-nous')}</a>
         </div>
       </section>
     </div>

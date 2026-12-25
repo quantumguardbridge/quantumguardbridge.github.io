@@ -1,20 +1,26 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
-export type Lang = 'en' | 'fr';
-const LangContext = createContext<{ lang: Lang; setLang: (lang: Lang) => void }>({ lang: 'en', setLang: () => {} });
+import { Lang, localize, parsePath, ROUTES } from './routes';
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('qgb-lang') === 'fr' ? 'fr' : 'en'));
+export type { Lang };
+const LangContext = createContext<{ lang: Lang; path: string; setLang: (lang: Lang) => void }>({ lang: 'en', path: '/', setLang: () => {} });
+
+/** The address decides the language: /fr/... is French. The switch changes it in place, so nothing typed is lost. */
+export function LangProvider({ children, pathname }: { children: ReactNode; pathname?: string }) {
+  const start = parsePath(pathname ?? (typeof window === 'undefined' ? '/' : window.location.pathname));
+  const [lang, setLang] = useState<Lang>(start.lang);
   useEffect(() => {
-    localStorage.setItem('qgb-lang', lang);
     document.documentElement.lang = lang;
-  }, [lang]);
-  return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
+    const route = ROUTES.find((r) => r.path === start.path);
+    if (route) document.title = route[lang][0];
+    if (parsePath(window.location.pathname).lang !== lang) window.history.replaceState(null, '', localize(start.path, lang) + window.location.hash);
+  }, [lang, start.path]);
+  return <LangContext.Provider value={{ lang, path: start.path, setLang }}>{children}</LangContext.Provider>;
 }
 
 export function useT() {
-  const { lang, setLang } = useContext(LangContext);
-  return { lang, setLang, t: <T,>(en: T, fr: T): T => (lang === 'fr' ? fr : en) };
+  const { lang, path, setLang } = useContext(LangContext);
+  return { lang, path, setLang, t: <T,>(en: T, fr: T): T => (lang === 'fr' ? fr : en), to: (href: string) => localize(href, lang) };
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '');

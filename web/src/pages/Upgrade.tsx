@@ -24,9 +24,9 @@ export function takePrefill(location: Location = window.location, history: Histo
 let initial: ReturnType<typeof takePrefill> | null = null;
 
 export default function Upgrade() {
-  const { lang, t } = useT();
+  const { lang, t, to } = useT();
   const online = useService();
-  const [prefill] = useState(() => (initial ??= takePrefill()));
+  const [prefill] = useState(() => (typeof window === 'undefined' ? { plan: '', tenant_name: '', tenant_id: '', hardware_id: '', status: '' } : (initial ??= takePrefill())));
   const [plan, setPlan] = useState(prefill.plan || 'small');
   const [years, setYears] = useState(1);
   const [modules, setModules] = useState<string[]>(['app']);
@@ -160,7 +160,7 @@ export default function Upgrade() {
         </div>
       </div>
 
-      <form onSubmit={submit} className="card grid gap-3 sm:grid-cols-2">
+      <form method="post" onSubmit={submit} className="card grid gap-3 sm:grid-cols-2">
         <label>{t('Company name', 'Nom de l’entreprise')}<input className="field" name="company" required maxLength={160} autoComplete="organization" /></label>
         <label>{t('Billing email', 'Courriel de facturation')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
         {custom && (
@@ -175,7 +175,7 @@ export default function Upgrade() {
         <label>{t('Tenant ID', 'Identifiant de l’organisation')}<input className="field font-mono text-sm" name="tenant_id" required={!offline} pattern="\s*[0-9a-fA-F\-]{32,36}\s*" maxLength={36} defaultValue={prefill.tenant_id} /></label>
         <label className="sm:col-span-2">{t('Hardware ID', 'Identifiant matériel')}<input className="field font-mono text-sm" name="hardware_id" required={!offline} minLength={8} maxLength={128} defaultValue={prefill.hardware_id} /></label>
         <p className="text-sm text-slate-600 sm:col-span-2">{total === null ? t('We reply with a quote and a Stripe invoice.', 'Nous répondons avec un devis et une facture Stripe.') : t('We check the order, then you pay on a Stripe page or by Stripe invoice.', 'Nous vérifions la commande ; le paiement se fait sur une page Stripe ou à partir d’une facture Stripe.')} {plan === 'education' && t('We verify your academic email domain before invoicing.', 'Nous vérifions votre domaine de courriel universitaire avant la facturation.')} {t('We never ask for card details by email.', 'Nous ne demandons jamais de numéro de carte par courriel.')}</p>
-        <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Use these details to process my order.', 'J’accepte que ces renseignements servent à traiter ma commande.')} <a className="underline" href="/privacy/">{t('Privacy', 'Confidentialité')}</a></span></label>
+        <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Use these details to process my order.', 'J’accepte que ces renseignements servent à traiter ma commande.')} <a className="underline" href={to('/privacy/')}>{t('Privacy', 'Confidentialité')}</a></span></label>
         <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : offline ? t('Prepare my order', 'Préparer ma commande') : t('Continue', 'Continuer')}</button>
         {message && <p role="status" className="sm:col-span-2">{message}</p>}
         {offline && order && (

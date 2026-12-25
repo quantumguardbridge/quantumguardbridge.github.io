@@ -1,24 +1,13 @@
-import React, { ComponentType, lazy, Suspense } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/source-serif-4';
 import './index.css';
-import Layout from './components/Layout';
-import { LangProvider } from './lib';
-import About from './pages/About';
-import Home from './pages/Home';
-import Insights from './pages/Insights';
-import Privacy from './pages/Privacy';
-import Scan from './pages/Scan';
-import Upgrade from './pages/Upgrade';
+import App from './App';
+import { PAGES } from './pages';
+import { parsePath } from './routes';
 
-// The assessment carries the chart library; other pages do not need to download it.
-const Assessment = lazy(() => import('./pages/Assessment'));
-const pages: Record<string, ComponentType> = { about: About, assessment: Assessment, scan: Scan, upgrade: Upgrade, privacy: Privacy, insights: Insights };
-const Page = pages[window.location.pathname.split('/').filter(Boolean)[0] ?? ''] ?? Home;
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <LangProvider><Layout><Suspense fallback={<p className="wrap py-10">Loading…</p>}><Page /></Suspense></Layout></LangProvider>
-  </React.StrictMode>,
-);
+const section = parsePath(window.location.pathname).path.split('/')[1];
+// Wait for the assessment before rendering, so the pre-rendered page is not replaced by a placeholder.
+const load = section === 'assessment' ? import('./pages/Assessment').then((m) => m.default) : Promise.resolve(PAGES[section] ?? PAGES['']);
+load.then((Page) => ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App Page={Page} pathname={window.location.pathname} /></React.StrictMode>));

@@ -1,6 +1,6 @@
 export default {
   darkMode: 'class',
-  content: ['./index.html', './*/index.html', './src/**/*.{ts,tsx}'],
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       fontFamily: { sans: ['"Inter Variable"', 'system-ui', 'sans-serif'], serif: ['"Source Serif 4 Variable"', 'Georgia', 'serif'] },
