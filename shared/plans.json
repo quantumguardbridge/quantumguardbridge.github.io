@@ -92,6 +92,13 @@
     "en": "ServiceNow CMDB sync",
     "fr": "Synchronisation CMDB ServiceNow"
    }
+  },
+  {
+   "id": "ai_assist",
+   "name": {
+    "en": "AI assistant (local or online model)",
+    "fr": "Assistant IA (modèle local ou en ligne)"
+   }
   }
  ],
  "plans": [
@@ -119,7 +126,9 @@
     "fr": "5 analyses par mois, avec des rapports en aperçu partiel."
    },
    "price_year": 0,
-   "price_from": false
+   "price_from": false,
+   "max_users": null,
+   "extra_user_price_year": null
   },
   {
    "id": "individual",
@@ -141,13 +150,16 @@
    ],
    "capabilities": [
     "cbom",
-    "roadmap"
+    "roadmap",
+    "ai_assist"
    ],
    "max_nodes": 10,
    "max_repositories": 5,
    "licensable": true,
    "price_year": 490,
-   "price_from": false
+   "price_from": false,
+   "max_users": 1,
+   "extra_user_price_year": null
   },
   {
    "id": "small",
@@ -167,13 +179,16 @@
    "capabilities": [
     "cbom",
     "roadmap",
-    "api_webhooks"
+    "api_webhooks",
+    "ai_assist"
    ],
    "max_nodes": 100,
    "max_repositories": 20,
    "licensable": true,
    "price_year": 2900,
-   "price_from": false
+   "price_from": false,
+   "max_users": 5,
+   "extra_user_price_year": 150
   },
   {
    "id": "medium",
@@ -195,14 +210,17 @@
     "roadmap",
     "crypto_agility",
     "api_webhooks",
-    "sso_saml"
+    "sso_saml",
+    "ai_assist"
    ],
    "max_nodes": 500,
    "max_repositories": 100,
    "licensable": true,
    "highlight": true,
    "price_year": 9500,
-   "price_from": false
+   "price_from": false,
+   "max_users": 20,
+   "extra_user_price_year": 120
   },
   {
    "id": "enterprise",
@@ -227,13 +245,16 @@
     "live_capture",
     "api_webhooks",
     "sso_saml",
-    "servicenow_cmdb"
+    "servicenow_cmdb",
+    "ai_assist"
    ],
    "max_nodes": null,
    "max_repositories": null,
    "licensable": true,
    "price_year": 25000,
-   "price_from": true
+   "price_from": true,
+   "max_users": 50,
+   "extra_user_price_year": 100
   },
   {
    "id": "government",
@@ -258,13 +279,16 @@
     "live_capture",
     "api_webhooks",
     "sso_saml",
-    "servicenow_cmdb"
+    "servicenow_cmdb",
+    "ai_assist"
    ],
    "max_nodes": null,
    "max_repositories": null,
    "licensable": true,
    "price_year": 25000,
-   "price_from": true
+   "price_from": true,
+   "max_users": 50,
+   "extra_user_price_year": 100
   },
   {
    "id": "education",
@@ -284,13 +308,16 @@
    "capabilities": [
     "cbom",
     "roadmap",
-    "crypto_agility"
+    "crypto_agility",
+    "ai_assist"
    ],
    "max_nodes": 100,
    "max_repositories": 50,
    "licensable": true,
    "price_year": 990,
-   "price_from": false
+   "price_from": false,
+   "max_users": 25,
+   "extra_user_price_year": 40
   },
   {
    "id": "custom",
@@ -309,7 +336,9 @@
    "max_repositories": null,
    "licensable": true,
    "price_year": null,
-   "price_from": false
+   "price_from": false,
+   "max_users": null,
+   "extra_user_price_year": null
   }
  ],
  "terms": [
@@ -327,7 +356,7 @@
   }
  ],
  "pricing_note": {
-  "en": "All paid plans are annual self-hosted licences with unlimited users per installation. Multi-year discounts available (10% for 2 years, 15% for 3 years).",
-  "fr": "Tous les forfaits payants sont des licences annuelles, installées sur vos serveurs, sans limite d’utilisateurs par installation. Rabais pluriannuels : 10 % pour 2 ans et 15 % pour 3 ans."
+  "en": "All paid plans are annual self-hosted licences. Each plan includes a number of user accounts; you can add more for a yearly fee per user (not on the Individual plan). Multi-year discounts available (10% for 2 years, 15% for 3 years).",
+  "fr": "Tous les forfaits payants sont des licences annuelles, installées sur vos serveurs. Chaque forfait comprend un certain nombre de comptes d’utilisateurs; vous pouvez en ajouter moyennant des frais annuels par utilisateur (sauf avec le forfait Individuel). Rabais pluriannuels : 10 % pour 2 ans et 15 % pour 3 ans."
  }
 }

@@ -53,7 +53,8 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             <ul className="text-sm text-slate-600">
               {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
                 : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>
-                : <><li>{t('Hosts per month:', 'Hôtes analysés par mois :')} <b>{limit(plan.max_nodes)}</b></li><li>{t('Code targets per month:', 'Dépôts de code analysés par mois :')} <b>{limit(plan.max_repositories)}</b></li></>}
+                : <><li>{t('Hosts per month:', 'Hôtes analysés par mois :')} <b>{limit(plan.max_nodes)}</b></li><li>{t('Code targets per month:', 'Dépôts de code analysés par mois :')} <b>{limit(plan.max_repositories)}</b></li>
+                  {plan.max_users !== null && <li>{t('Users included:', 'Utilisateurs compris :')} <b>{plan.max_users}</b></li>}</>}
               {(plan.capabilities as string[]).includes('cbom') && <li>{t('Full CBOM export and signed reports', 'Export CBOM complet et rapports signés')}</li>}
               {plan.id === 'education' && <li>{t('Verified academic email domain required', 'Domaine de courriel universitaire vérifié exigé')}</li>}
             </ul>
@@ -75,6 +76,8 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             {catalog.modules.map((m) => (
               <tr key={m.id} className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-semibold">{m.name[lang]}<span className="block text-xs font-normal text-slate-500">{m.summary[lang]}</span></th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{cell(hasModule(p, m.id))}</td>)}</tr>
             ))}
+            <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Users included', 'Utilisateurs compris')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.max_users === null ? cell(null) : p.max_users}</td>)}</tr>
+            <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Extra user, per year', 'Utilisateur supplémentaire, par année')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.extra_user_price_year === null ? cell(null) : <span className="text-xs">{money(p.extra_user_price_year, lang)}</span>}</td>)}</tr>
             {catalog.capabilities.map((c) => (
               <tr key={c.id} className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{c.name[lang]}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{cell(p.id === 'custom' ? t('Your choice', 'Au choix') : c.always ? (p.id === 'free' ? t('Preview', 'Aperçu') : true) : (p.capabilities as string[]).includes(c.id) ? true : null)}</td>)}</tr>
             ))}

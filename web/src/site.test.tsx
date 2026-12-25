@@ -90,6 +90,24 @@ describe('upgrade page', () => {
   });
 });
 
+describe('user seats', () => {
+  it('adds paid users to the total and the order, and offers none to individuals', async () => {
+    vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
+    render(<LangProvider><Upgrade /></LangProvider>);
+    fireEvent.click(await screen.findByRole('button', { name: 'Prepare my order' }));
+    fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'small' } });
+    fireEvent.change(screen.getByLabelText(/^Extra users/), { target: { value: '3' } });
+    expect(screen.getByTestId('order-total').textContent).toContain('$3,350 USD');
+    fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
+    fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Prepare my order' }).closest('form')!);
+    expect((await screen.findByRole('link', { name: 'Open in my email app' })).closest('div[role="status"]')!.textContent).toContain('Users: 8 (5 included, 3 extra)');
+    fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'individual' } });
+    expect(screen.queryByLabelText(/^Extra users/)).toBeNull();
+    vi.unstubAllGlobals();
+  });
+});
+
 describe('report download entry', () => {
   it('is encrypted so that only the private key can read it', async () => {
     const pair = await crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['encrypt', 'decrypt']);

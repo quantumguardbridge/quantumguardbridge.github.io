@@ -31,6 +31,7 @@ export default function Upgrade() {
   const [years, setYears] = useState(1);
   const [modules, setModules] = useState<string[]>(['app']);
   const [features, setFeatures] = useState<string[]>([]);
+  const [extra, setExtra] = useState(0);
   // Individual buys one module; Custom picks modules and features; other plans have theirs fixed.
   const single = plan === 'individual';
   const custom = plan === 'custom';
@@ -38,8 +39,12 @@ export default function Upgrade() {
   const chosenFeatures = custom ? features : [];
   const chosen = PLANS.find((p) => p.id === plan)!;
   const term = catalog.terms.find((item) => item.years === years)!;
+  // Extra users are sold per year, on top of the plan; the multi-year discount applies to them too.
+  const seatPrice = chosen.extra_user_price_year;
+  const extraUsers = seatPrice === null ? 0 : extra;
+  const users = chosen.max_users === null ? null : chosen.max_users + extraUsers;
   // Only fixed-price plans have a total here; the others are quoted.
-  const total = chosen.price_year !== null && !chosen.price_from ? Math.round(chosen.price_year * years * (100 - term.discount_percent)) / 100 : null;
+  const total = chosen.price_year !== null && !chosen.price_from ? Math.round((chosen.price_year + (seatPrice ?? 0) * extraUsers) * years * (100 - term.discount_percent)) / 100 : null;
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -54,12 +59,15 @@ export default function Upgrade() {
     if ((single || custom) && !chosenModules.length) { setError(t('Choose at least one module.', 'Choisissez au moins un module.')); setBusy(false); return; }
     const max_nodes = custom && form.max_nodes ? Number(form.max_nodes) : null;
     const max_repositories = custom && form.max_repositories ? Number(form.max_repositories) : null;
+    const max_users = custom && form.max_users ? Number(form.max_users) : null;
     if (offline) {
       const notInstalled = 'not installed yet';
       setOrder([
         `Plan: ${chosen.name.en}`, `Plan ID: ${plan}`,
         `Price: ${total === null ? priceLabel(chosen, 'en') : `${money(total, 'en')} for ${years} year(s)${term.discount_percent ? `, ${term.discount_percent}% multi-year discount` : ''}`}`,
         `Term: ${years} year(s), expiry-days ${365 * years}`,
+        ...(users !== null ? [`Users: ${users} (${chosen.max_users} included, ${extraUsers} extra)`] : []),
+        ...(max_users !== null ? [`Max users: ${max_users}`] : []),
         `Modules: ${(chosenModules.length ? chosenModules : chosen.modules).join(',')}`,
         ...(chosenFeatures.length ? [`Features: ${chosenFeatures.join(',')}`] : []),
         ...(max_nodes !== null ? [`Max hosts per month: ${max_nodes}`] : []), ...(max_repositories !== null ? [`Max code targets per month: ${max_repositories}`] : []),
@@ -72,9 +80,9 @@ export default function Upgrade() {
     }
     try {
       // The service opens Stripe Checkout only for a plan it has a price for, and otherwise records an invoice request.
-      const method = total !== null && years === 1 && plan !== 'education' ? 'checkout' : 'invoice';
+      const method = total !== null && years === 1 && !extraUsers && plan !== 'education' ? 'checkout' : 'invoice';
       const order = await api<{ order_id: string; checkout_url: string | null }>('/api/orders', {
-        plan, term_years: years, max_nodes, max_repositories, modules: chosenModules, features: chosenFeatures, deployment: 'onprem', method,
+        plan, term_years: years, max_nodes, max_repositories, max_users, extra_users: extraUsers, modules: chosenModules, features: chosenFeatures, deployment: 'onprem', method,
         email: form.email, company: form.company, consent: form.consent === 'on',
         tenant_name: form.tenant_name, tenant_id: form.tenant_id.trim(), hardware_id: form.hardware_id.trim(),
       });
@@ -103,12 +111,12 @@ export default function Upgrade() {
         <span><b>{t('We never change bank details by email.', 'Nous n’annonçons jamais un changement de coordonnées bancaires par courriel.')}</b> {t('If a message asks you to pay a different account, do not pay it. Check with us first, using only the contacts on this website:', 'Si un message vous demande de payer un autre compte, ne payez pas. Communiquez d’abord avec nous, en utilisant uniquement les coordonnées affichées sur ce site :')} <a className="underline" href={`mailto:${CONTACT.company}`}>{CONTACT.company}</a> {t('or', 'ou')} <a className="underline" href={CONTACT.meet30} target="_blank" rel="noopener noreferrer">{t('a booked call', 'en réservant un appel')}</a>.</span>
       </p>
 
-      <Plans selected={plan} onSelect={setPlan} />
+      <Plans selected={plan} onSelect={(id) => { setPlan(id); setExtra(0); }} />
 
       <div className="mx-auto max-w-3xl space-y-5" id="order">
       <h2 className="text-2xl font-bold">{t('Order', 'Commander')}</h2>
       <label className="block font-semibold">{t('Plan', 'Forfait')}
-        <select className="field" value={plan} onChange={(e) => setPlan(e.target.value)}>{ORDERABLE.map((p) => <option key={p.id} value={p.id}>{p.name[lang]} · {priceLabel(p, lang)}</option>)}</select>
+        <select className="field" value={plan} onChange={(e) => { setPlan(e.target.value); setExtra(0); }}>{ORDERABLE.map((p) => <option key={p.id} value={p.id}>{p.name[lang]} · {priceLabel(p, lang)}</option>)}</select>
       </label>
       <p className="text-xl font-bold" data-testid="order-price">{priceLabel(chosen, lang)}</p>
       <label className="block font-semibold">{t('Term', 'Durée')}
@@ -116,6 +124,13 @@ export default function Upgrade() {
           {catalog.terms.map((item) => <option key={item.years} value={item.years}>{item.years} {t(item.years === 1 ? 'year' : 'years', item.years === 1 ? 'an' : 'ans')}{item.discount_percent ? ` (${t(`${item.discount_percent}% discount`, `rabais de ${item.discount_percent} %`)})` : ''}</option>)}
         </select>
       </label>
+      {seatPrice !== null && (
+        <label className="block font-semibold">{t('Extra users', 'Utilisateurs supplémentaires')}
+          <input className="field" type="number" min={0} max={10000} step={1} value={extra} onChange={(e) => setExtra(Math.min(10000, Math.max(0, Math.floor(Number(e.target.value) || 0))))} />
+          <span className="block text-sm font-normal text-slate-600">{t(`${chosen.max_users} users included, then ${money(seatPrice, lang)} per extra user per year.`, `${chosen.max_users} utilisateurs compris, puis ${money(seatPrice, lang)} par utilisateur supplémentaire par année.`)}</span>
+        </label>
+      )}
+      {plan === 'individual' && <p className="text-sm text-slate-600">{t('One user. Extra users are not sold on this plan.', 'Un seul utilisateur. Ce forfait ne permet pas d’en ajouter.')}</p>}
       {total !== null && <p data-testid="order-total">{t('Total for the term:', 'Total pour la durée :')} <b>{money(total, lang)}</b></p>}
       {(single || custom) && (
         <fieldset className="card space-y-2">
@@ -152,6 +167,7 @@ export default function Upgrade() {
           <>
             <label>{t('Hosts per month (optional)', 'Hôtes par mois (facultatif)')}<input className="field" name="max_nodes" type="number" min={0} max={1000000} /></label>
             <label>{t('Code targets per month (optional)', 'Dépôts de code par mois (facultatif)')}<input className="field" name="max_repositories" type="number" min={0} max={1000000} /></label>
+            <label>{t('User accounts (optional)', 'Comptes d’utilisateurs (facultatif)')}<input className="field" name="max_users" type="number" min={1} max={100000} /></label>
           </>
         )}
         {offline && <p className="text-sm text-slate-600 sm:col-span-2">{t('Leave the three identifiers blank if QGB is not installed yet.', 'Si QGB n’est pas encore installé, laissez les trois identifiants vides.')}</p>}

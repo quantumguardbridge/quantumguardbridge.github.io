@@ -74,6 +74,29 @@ export default function Home() {
         {feature('04', t('8-dimension readiness assessment', 'Autoévaluation en 8 dimensions'), t('24 questions, about 10 minutes: a score, a radar chart, a heatmap and a 30-60-90 day starting plan. (The questionnaire is in English.)', '24 questions, environ 10 minutes : vous obtenez une note, un graphique radar, une carte thermique et un premier plan d’action sur 30, 60 et 90 jours. (Le questionnaire est offert en anglais seulement.)'), <a className="btn-primary" href="/assessment/">{t('Start Assessment', 'Commencer')} <ArrowRight className="h-4 w-4" /></a>)}
       </section>
 
+      <section aria-labelledby="new" className="wrap pt-16">
+        <h2 id="new" className="text-3xl font-bold">{t('AI assistant and team access', 'Assistant IA et travail en équipe')}</h2>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <article className="card space-y-3">
+            <h3 className="text-xl font-semibold">{t('AI assistant for your inventory', 'Un assistant IA pour votre inventaire')}</h3>
+            <p className="text-sm font-semibold text-teal-700">{t('Included in every standard paid plan; optional with Custom.', 'Compris dans tous les forfaits payants standards; en option avec le forfait Sur mesure.')}</p>
+            <p className="text-slate-600">{t('Draft an executive summary and a migration roadmap, find discovery gaps, get suggestions for missing labels, have a finding explained or ask a question about your inventory.', 'Préparez un sommaire à l’intention de la direction et une feuille de route de migration, repérez les angles morts, obtenez des suggestions pour les renseignements manquants, faites expliquer un constat ou posez une question sur votre inventaire.')}</p>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-600">
+              <li>{t('The platform computes the figures; the model only puts them into words.', 'La plateforme calcule les chiffres; le modèle ne fait que les mettre en mots.')}</li>
+              <li>{t('Nothing in your inventory changes until a person accepts it.', 'Rien ne change dans votre inventaire tant qu’une personne ne l’a pas accepté.')}</li>
+              <li>{t('Off, local model, or online with your own API key. You supply the model or the key; online mode sends data to the provider you choose.', 'Désactivé, modèle local ou service en ligne avec votre propre clé d’API. Le modèle ou la clé sont fournis par vous; en mode en ligne, des données sont transmises au fournisseur choisi.')}</li>
+              <li>{t('AI text can be wrong: review it before you rely on it.', 'Un texte produit par l’IA peut contenir des erreurs : vérifiez-le avant de vous y fier.')}</li>
+            </ul>
+          </article>
+          <article className="card space-y-3">
+            <h3 className="text-xl font-semibold">{t('One organisation, many users', 'Une organisation, plusieurs utilisateurs')}</h3>
+            <p className="text-slate-600">{t('Invite your colleagues, give each person a role, and keep an audit log of activity.', 'Invitez vos collègues, attribuez un rôle à chaque personne et conservez un journal d’audit des activités.')}</p>
+            <p className="text-sm text-slate-600">{t('Each plan includes a number of users, and you can add more. The Individual plan is for one user.', 'Chaque forfait comprend un certain nombre d’utilisateurs, et vous pouvez en ajouter. Le forfait Individuel est réservé à une seule personne.')}</p>
+            <a className="text-sm font-semibold underline" href="/upgrade/">{t('Compare the plans', 'Comparer les forfaits')}</a>
+          </article>
+        </div>
+      </section>
+
       <section id="insights" className="wrap space-y-4 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-3xl font-bold">{t('Latest news', 'Dernières nouvelles')}</h2>
