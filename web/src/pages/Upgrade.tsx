@@ -24,6 +24,11 @@ export function takePrefill(location: Location = window.location, history: Histo
 
 let initial: ReturnType<typeof takePrefill> | null = null;
 
+const PROVINCES = [['QC', 'Quebec', 'Québec'], ['ON', 'Ontario', 'Ontario'], ['AB', 'Alberta', 'Alberta'], ['BC', 'British Columbia', 'Colombie-Britannique'],
+  ['MB', 'Manitoba', 'Manitoba'], ['NB', 'New Brunswick', 'Nouveau-Brunswick'], ['NL', 'Newfoundland and Labrador', 'Terre-Neuve-et-Labrador'],
+  ['NS', 'Nova Scotia', 'Nouvelle-Écosse'], ['NT', 'Northwest Territories', 'Territoires du Nord-Ouest'], ['NU', 'Nunavut', 'Nunavut'],
+  ['PE', 'Prince Edward Island', 'Île-du-Prince-Édouard'], ['SK', 'Saskatchewan', 'Saskatchewan'], ['YT', 'Yukon', 'Yukon']] as const;
+
 export default function Upgrade() {
   const { lang, t, to } = useT();
   const online = useService();
@@ -52,6 +57,7 @@ export default function Upgrade() {
   const [busy, setBusy] = useState(false);
   const [order, setOrder] = useState('');
   const [sent, setSent] = useState(false);
+  const [country, setCountry] = useState('Canada');
   const offline = online === false;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -73,7 +79,7 @@ export default function Upgrade() {
         `Modules: ${(chosenModules.length ? chosenModules : chosen.modules).join(',')}`,
         ...(chosenFeatures.length ? [`Features: ${chosenFeatures.join(',')}`] : []),
         ...(max_nodes !== null ? [`Max hosts per month: ${max_nodes}`] : []), ...(max_repositories !== null ? [`Max code targets per month: ${max_repositories}`] : []),
-        'Deployment: Self-hosted', `Company: ${form.company}`, `Billing email: ${form.email}`,
+        'Deployment: Self-hosted', `Company: ${form.company}`, `Billing email: ${form.email}`, `Country: ${country === 'Canada' ? `Canada, ${form.region}` : form.country_name}`,
         `Tenant name: ${form.tenant_name.trim() || notInstalled}`, `Tenant ID: ${form.tenant_id.trim() || notInstalled}`, `Hardware ID: ${form.hardware_id.trim() || notInstalled}`,
         '', 'We never change payment or bank details by email. If a message asks you to pay a different account, do not pay it.',
       ].join('\n'));
@@ -82,6 +88,7 @@ export default function Upgrade() {
         plan, years, extra_users: extraUsers, modules: chosenModules, features: chosenFeatures, max_users, max_nodes, max_repositories, language: lang,
         company: form.company.trim(), email: form.email.trim(), tenant_name: form.tenant_name.trim(),
         tenant_id: form.tenant_id.trim(), hardware_id: form.hardware_id.trim(),
+        country: (country === 'Canada' ? country : form.country_name ?? '').trim(), region: country === 'Canada' ? form.region : '',
       }, false));
       setBusy(false);
       return;
@@ -172,6 +179,19 @@ export default function Upgrade() {
       <form method="post" onSubmit={submit} className="card grid gap-3 sm:grid-cols-2">
         <label>{t('Company name', 'Nom de l’entreprise')}<input className="field" name="company" required maxLength={160} autoComplete="organization" /></label>
         <label>{t('Billing email', 'Courriel de facturation')}<input className="field" name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+        {offline && (
+          <>
+            <label>{t('Country', 'Pays')}
+              <select className="field" value={country} onChange={(e) => setCountry(e.target.value)}>
+                <option value="Canada">Canada</option><option value="other">{t('Another country', 'Un autre pays')}</option>
+              </select>
+            </label>
+            {country === 'Canada'
+              ? <label>{t('Province or territory', 'Province ou territoire')}<select className="field" name="region" required defaultValue=""><option value="" disabled>—</option>{PROVINCES.map(([code, en, fr]) => <option key={code} value={code}>{t(en, fr)}</option>)}</select></label>
+              : <label>{t('Country name', 'Nom du pays')}<input className="field" name="country_name" required maxLength={80} autoComplete="country-name" /></label>}
+            <p className="text-sm text-slate-600 sm:col-span-2">{t('Prices are in US dollars. Any applicable taxes are extra and shown on the invoice.', 'Les prix sont en dollars américains. Les taxes applicables, le cas échéant, sont en sus et indiquées sur la facture.')}</p>
+          </>
+        )}
         {custom && (
           <>
             <label>{t('Hosts per month (optional)', 'Hôtes par mois (facultatif)')}<input className="field" name="max_nodes" type="number" min={0} max={1000000} /></label>
