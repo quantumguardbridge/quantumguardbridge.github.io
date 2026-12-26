@@ -17,7 +17,7 @@ export const encryptLead = async (email: string, role: string, publicKey = PUBLI
 
 export type FormKind = 'contact' | 'demo';
 /** The form kind and the honeypot flag stay readable so the script can apply its limits; every field is encrypted. */
-export const encryptForm = async (kind: FormKind, data: object, trapped: boolean, publicKey = PUBLIC_KEY) => `v2.${kind}.${trapped ? 1 : 0}.${await encrypt(data, publicKey)}`;
+export const encryptForm = async (kind: FormKind | 'order', data: object, trapped: boolean, publicKey = PUBLIC_KEY) => `v2.${kind}.${trapped ? 1 : 0}.${await encrypt(data, publicKey)}`;
 
 /** True only when the script confirms it stored the entry. A text/plain body needs no CORS preflight. */
 async function send(body: Promise<string>): Promise<boolean> {
@@ -30,4 +30,4 @@ async function send(body: Promise<string>): Promise<boolean> {
 }
 
 export const saveLead = (email: string, role: string) => send(encryptLead(email, role));
-export const saveForm = (kind: FormKind, data: object, trapped: boolean) => send(encryptForm(kind, data, trapped));
+export const saveForm = (kind: FormKind | 'order', data: object, trapped: boolean) => send(encryptForm(kind, data, trapped));

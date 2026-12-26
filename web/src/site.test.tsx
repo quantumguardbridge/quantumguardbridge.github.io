@@ -56,7 +56,7 @@ describe('upgrade page', () => {
     expect(screen.getByTestId('order-total')).toHaveTextContent('$24,225 USD');
     fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
     fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
-    fireEvent.submit((await screen.findByRole('button', { name: 'Prepare my order' })).closest('form')!);
+    fireEvent.submit((await screen.findByRole('button', { name: 'Place my order' })).closest('form')!);
     const body = decodeURIComponent((await screen.findByRole('link', { name: 'Open in my email app' })).getAttribute('href')!);
     for (const line of ['Plan ID: medium', 'Price: $24,225 USD for 3 year(s)', 'Term: 3 year(s), expiry-days 1095', 'Modules: net,app', 'Tenant name: Acme Corp',
       'Tenant ID: 11111111-2222-3333-4444-555555555555', 'Hardware ID: hw-0123456789', 'We never change payment or bank details by email']) {
@@ -79,8 +79,8 @@ describe('upgrade page', () => {
   it('collects the order on the page and composes the email when no service answers', async () => {
     vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
     render(<LangProvider><Upgrade /></LangProvider>);
-    fireEvent.click(await screen.findByRole('button', { name: 'Prepare my order' }));
-    const form = screen.getByRole('button', { name: 'Prepare my order' }).closest('form')!;
+    fireEvent.click(await screen.findByRole('button', { name: 'Place my order' }));
+    const form = screen.getByRole('button', { name: 'Place my order' }).closest('form')!;
     fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
     fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
     fireEvent.submit(form);
@@ -94,13 +94,13 @@ describe('user seats', () => {
   it('adds paid users to the total and the order, and offers none to individuals', async () => {
     vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
     render(<LangProvider><Upgrade /></LangProvider>);
-    fireEvent.click(await screen.findByRole('button', { name: 'Prepare my order' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Place my order' }));
     fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'small' } });
     fireEvent.change(screen.getByLabelText(/^Extra users/), { target: { value: '3' } });
     expect(screen.getByTestId('order-total').textContent).toContain('$3,350 USD');
     fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
     fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
-    fireEvent.submit(screen.getByRole('button', { name: 'Prepare my order' }).closest('form')!);
+    fireEvent.submit(screen.getByRole('button', { name: 'Place my order' }).closest('form')!);
     expect((await screen.findByRole('link', { name: 'Open in my email app' })).closest('div[role="status"]')!.textContent).toContain('Users: 8 (5 included, 3 extra)');
     fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'individual' } });
     expect(screen.queryByLabelText(/^Extra users/)).toBeNull();

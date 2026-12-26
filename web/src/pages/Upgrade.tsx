@@ -3,6 +3,7 @@ import { AlertTriangle, Cloud, Server } from 'lucide-react';
 import { CONTACT } from '../components/Layout';
 import Plans, { money, ORDERABLE, PLANS, priceLabel } from '../components/Plans';
 import catalog from '../../../shared/plans.json';
+import { saveForm } from '../leads';
 import { api, useService, useT } from '../lib';
 
 /**
@@ -50,6 +51,7 @@ export default function Upgrade() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [order, setOrder] = useState('');
+  const [sent, setSent] = useState(false);
   const offline = online === false;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -75,6 +77,12 @@ export default function Upgrade() {
         `Tenant name: ${form.tenant_name.trim() || notInstalled}`, `Tenant ID: ${form.tenant_id.trim() || notInstalled}`, `Hardware ID: ${form.hardware_id.trim() || notInstalled}`,
         '', 'We never change payment or bank details by email. If a message asks you to pay a different account, do not pay it.',
       ].join('\n'));
+      // Encrypted in the browser, like the contact form. If it cannot be sent, the text below still works by email.
+      setSent(await saveForm('order', {
+        plan, years, extra_users: extraUsers, modules: chosenModules, features: chosenFeatures, max_users, max_nodes, max_repositories, language: lang,
+        company: form.company.trim(), email: form.email.trim(), tenant_name: form.tenant_name.trim(),
+        tenant_id: form.tenant_id.trim(), hardware_id: form.hardware_id.trim(),
+      }, false));
       setBusy(false);
       return;
     }
@@ -95,7 +103,8 @@ export default function Upgrade() {
 
   const steps = [
     [t('Copy your identifiers', 'Copiez vos identifiants'), t('In QGB, open Billing and copy the tenant name, tenant ID and hardware ID. The Upgrade button fills them in for you.', 'Dans QGB, ouvrez la page Facturation et copiez le nom et l’identifiant de votre organisation, ainsi que l’identifiant matériel. Le bouton de mise à niveau les inscrit pour vous.')],
-    [t('Order and pay through Stripe', 'Commandez et payez via Stripe'), t('Pay on Stripe’s hosted page or by Stripe invoice. We never see or store your card number.', 'Payez sur la page sécurisée de Stripe ou à partir d’une facture Stripe. Nous ne voyons jamais votre numéro de carte et ne le conservons pas.')],
+    offline ? [t('Order, then pay our invoice', 'Commandez, puis payez notre facture'), t('We email you an invoice. Pay it by bank transfer or e-Transfer.', 'Nous vous envoyons une facture par courriel. Payez-la par virement bancaire ou virement Interac.')]
+      : [t('Order and pay through Stripe', 'Commandez et payez via Stripe'), t('Pay on Stripe’s hosted page or by Stripe invoice. We never see or store your card number.', 'Payez sur la page sécurisée de Stripe ou à partir d’une facture Stripe. Nous ne voyons jamais votre numéro de carte et ne le conservons pas.')],
     [t('Receive your signed licence', 'Recevez votre licence signée'), t('After the payment is confirmed, we sign a licence for your hardware ID and email it to your billing address.', 'Une fois le paiement confirmé, nous signons une licence liée à votre identifiant matériel et l’envoyons à votre adresse de facturation.')],
     [t('Activate it, offline', 'Activez la licence hors ligne'), t('In QGB, open Settings > License, paste the licence and activate. No internet connection is needed.', 'Dans QGB, ouvrez Paramètres > Licence, collez la licence et activez. Aucune connexion Internet n’est nécessaire.')],
   ];
@@ -174,18 +183,18 @@ export default function Upgrade() {
         <label>{t('Tenant name', 'Nom de l’organisation (dans QGB)')}<input className="field" name="tenant_name" required={!offline} maxLength={120} defaultValue={prefill.tenant_name} /></label>
         <label>{t('Tenant ID', 'Identifiant de l’organisation')}<input className="field font-mono text-sm" name="tenant_id" required={!offline} pattern="\s*[0-9a-fA-F\-]{32,36}\s*" maxLength={36} defaultValue={prefill.tenant_id} /></label>
         <label className="sm:col-span-2">{t('Hardware ID', 'Identifiant matériel')}<input className="field font-mono text-sm" name="hardware_id" required={!offline} minLength={8} maxLength={128} defaultValue={prefill.hardware_id} /></label>
-        <p className="text-sm text-slate-600 sm:col-span-2">{total === null ? t('We reply with a quote and a Stripe invoice.', 'Nous répondons avec un devis et une facture Stripe.') : t('We check the order, then you pay on a Stripe page or by Stripe invoice.', 'Nous vérifions la commande ; le paiement se fait sur une page Stripe ou à partir d’une facture Stripe.')} {plan === 'education' && t('We verify your academic email domain before invoicing.', 'Nous vérifions votre domaine de courriel universitaire avant la facturation.')} {t('We never ask for card details by email.', 'Nous ne demandons jamais de numéro de carte par courriel.')}</p>
+        <p className="text-sm text-slate-600 sm:col-span-2">{offline ? t('We check the order and email an invoice, payable by bank transfer or e-Transfer.', 'Nous vérifions la commande et envoyons par courriel une facture payable par virement bancaire ou virement Interac.') : total === null ? t('We reply with a quote and a Stripe invoice.', 'Nous répondons avec un devis et une facture Stripe.') : t('We check the order, then you pay on a Stripe page or by Stripe invoice.', 'Nous vérifions la commande ; le paiement se fait sur une page Stripe ou à partir d’une facture Stripe.')} {plan === 'education' && t('We verify your academic email domain before invoicing.', 'Nous vérifions votre domaine de courriel universitaire avant la facturation.')} {t('We never ask for card details by email.', 'Nous ne demandons jamais de numéro de carte par courriel.')}</p>
         <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Use these details to process my order.', 'J’accepte que ces renseignements servent à traiter ma commande.')} <a className="underline" href={to('/privacy/')}>{t('Privacy', 'Confidentialité')}</a></span></label>
-        <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : offline ? t('Prepare my order', 'Préparer ma commande') : t('Continue', 'Continuer')}</button>
+        <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : offline ? t('Place my order', 'Passer ma commande') : t('Continue', 'Continuer')}</button>
         {message && <p role="status" className="sm:col-span-2">{message}</p>}
         {offline && order && (
           <div role="status" className="space-y-3 sm:col-span-2">
-            <p>{t('Your order is ready. Send it to', 'Votre commande est prête. Envoyez-la à')} <b>{CONTACT.company}</b>.</p>
-            <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-slate-100 p-3 text-xs">{order}</pre>
-            <div className="flex flex-wrap gap-3">
+            <p>{sent ? total !== null && plan !== 'education' ? t('We received your order. We will email your invoice to your billing address. If you left the organisation or hardware details blank, send them from QGB > Billing before we can issue the licence. Questions:', 'Nous avons reçu votre commande. Nous enverrons la facture à votre courriel de facturation. Si vous avez laissé vides les renseignements sur l’organisation ou le matériel, envoyez-les depuis QGB > Facturation avant que nous puissions délivrer la licence. Questions :') : t('We received your request. We will review it and contact you at your billing address. Questions:', 'Nous avons reçu votre demande. Nous l’examinerons et vous écrirons à votre courriel de facturation. Questions :') : t('Your order is ready but could not be sent. Email it to', 'Votre commande est prête, mais n’a pas pu être envoyée. Envoyez-la à')} <b>{CONTACT.company}</b>.</p>
+            {!sent && <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-slate-100 p-3 text-xs">{order}</pre>}
+            {!sent && <div className="flex flex-wrap gap-3">
               <a className="btn-primary" href={`mailto:${CONTACT.company}?subject=${encodeURIComponent('QGB license order')}&body=${encodeURIComponent(order)}`}>{t('Open in my email app', 'Ouvrir dans mon logiciel de courriel')}</a>
               <button type="button" className="btn-secondary" onClick={() => void navigator.clipboard.writeText(order).then(() => setMessage(t('Copied.', 'Copié.')))}>{t('Copy the order', 'Copier la commande')}</button>
-            </div>
+            </div>}
           </div>
         )}
         {error && <p role="alert" className="text-sm text-red-800 sm:col-span-2">{error}</p>}
