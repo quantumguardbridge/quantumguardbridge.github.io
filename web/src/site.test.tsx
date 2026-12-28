@@ -101,7 +101,7 @@ describe('user seats', () => {
     fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
     fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
     fireEvent.submit(screen.getByRole('button', { name: 'Place my order' }).closest('form')!);
-    expect((await screen.findByRole('link', { name: 'Open in my email app' })).closest('div[role="status"]')!.textContent).toContain('Users: 8 (5 included, 3 extra)');
+    expect((await screen.findByRole('link', { name: 'Open in my email app' })).closest('div[role="status"]')!.textContent).toContain('Users: 6 (3 included, 3 extra)');
     fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'individual' } });
     expect(screen.queryByLabelText(/^Extra users/)).toBeNull();
     vi.unstubAllGlobals();

@@ -1,3 +1,4 @@
+import { INQUIRIES } from './formRules';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -15,6 +16,10 @@ const good = { name: 'Ada Lovelace', email: 'ada@example.com', organization: '',
 afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState(null, '', '/'); });
 
 describe('validation', () => {
+  it('accepts every inquiry type, each short enough for the management platform', () => {
+    for (const [id] of INQUIRIES) { expect(id.length).toBeLessThanOrEqual(20); expect(validate('contact', { ...good, inquiry: id }).errors).toEqual({}); }
+  });
+
   it('requires the marked fields, checks the email, lengths and choices', () => {
     expect(validate('contact', {}).errors).toEqual({ name: 'required', email: 'required', inquiry: 'required', message: 'required' });
     expect(validate('demo', {}).errors).toEqual({ name: 'required', email: 'required', organization: 'required', role: 'required' });
