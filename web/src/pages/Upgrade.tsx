@@ -5,6 +5,7 @@ import Plans, { money, ORDERABLE, PLANS, priceLabel } from '../components/Plans'
 import catalog from '../../../shared/plans.json';
 import { saveForm } from '../leads';
 import { api, useService, useT } from '../lib';
+import { estimate, Place, usePlace } from '../region';
 
 /**
  * Read the pre-fill sent by the QGB app, then remove it from the address bar and history. The plan and identifiers are
@@ -58,6 +59,16 @@ export default function Upgrade() {
   const [order, setOrder] = useState('');
   const [sent, setSent] = useState(false);
   const [country, setCountry] = useState('Canada');
+  const [region, setRegion] = useState('');
+  const [countryChosen, setCountryChosen] = useState(false);
+  const detected = usePlace();
+  // What the buyer says in the form beats the guess from their network address. Rates are only known for that guess.
+  let place: Place | null = detected;
+  if (detected && region && country === 'Canada') {
+    place = detected.country === 'CA' ? { ...detected, province: region } : { country: 'CA', province: region, currency: 'USD', rate: 1 };
+  } else if (detected && countryChosen) {
+    place = country === 'Canada' || detected.country === 'CA' ? { ...detected, province: null } : detected;
+  }
   const offline = online === false;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -148,6 +159,7 @@ export default function Upgrade() {
       )}
       {plan === 'individual' && <p className="text-sm text-slate-600">{t('One user. Extra users are not sold on this plan.', 'Un seul utilisateur. Ce forfait ne permet pas d’en ajouter.')}</p>}
       {total !== null && <p data-testid="order-total">{t('Total for the term:', 'Total pour la durée :')} <b>{money(total, lang)}</b></p>}
+      {total !== null && place && <p className="text-sm text-slate-600" data-testid="order-estimate">{estimate(total, place, lang)}</p>}
       {(single || custom) && (
         <fieldset className="card space-y-2">
           <legend className="font-semibold">{single ? t('Your module', 'Votre module') : t('Modules', 'Modules')}</legend>
@@ -182,12 +194,12 @@ export default function Upgrade() {
         {offline && (
           <>
             <label>{t('Country', 'Pays')}
-              <select className="field" value={country} onChange={(e) => setCountry(e.target.value)}>
+              <select className="field" value={country} onChange={(e) => { setCountry(e.target.value); setCountryChosen(true); setRegion(''); }}>
                 <option value="Canada">Canada</option><option value="other">{t('Another country', 'Un autre pays')}</option>
               </select>
             </label>
             {country === 'Canada'
-              ? <label>{t('Province or territory', 'Province ou territoire')}<select className="field" name="region" required defaultValue=""><option value="" disabled>—</option>{PROVINCES.map(([code, en, fr]) => <option key={code} value={code}>{t(en, fr)}</option>)}</select></label>
+              ? <label>{t('Province or territory', 'Province ou territoire')}<select className="field" name="region" required value={region} onChange={(e) => setRegion(e.target.value)}><option value="" disabled>—</option>{PROVINCES.map(([code, en, fr]) => <option key={code} value={code}>{t(en, fr)}</option>)}</select></label>
               : <label>{t('Country name', 'Nom du pays')}<input className="field" name="country_name" required maxLength={80} autoComplete="country-name" /></label>}
             <p className="text-sm text-slate-600 sm:col-span-2">{t('Prices are in US dollars. Any applicable taxes are extra and shown on the invoice.', 'Les prix sont en dollars américains. Les taxes applicables, le cas échéant, sont en sus et indiquées sur la facture.')}</p>
           </>

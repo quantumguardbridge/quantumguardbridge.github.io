@@ -2,6 +2,7 @@ import { Check, Minus } from 'lucide-react';
 import { useState } from 'react';
 import catalog from '../../../shared/plans.json';
 import { useService, useT } from '../lib';
+import { estimate, usePlace } from '../region';
 
 export type PlanId = string;
 export const PLANS = catalog.plans;
@@ -26,6 +27,7 @@ const AUDIENCES: [string, string, string][] = [
 export default function Plans({ selected, onSelect }: { selected: PlanId; onSelect: (id: PlanId) => void }) {
   const { lang, t, to } = useT();
   const online = useService();
+  const place = usePlace();
   const [audience, setAudience] = useState('all');
   const shown = PLANS.filter((plan) => audience === 'all' || plan.audience === audience);
   const limit = (value: number | null) => (value === null ? t('Unlimited', 'Illimité') : String(value));
@@ -50,6 +52,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             <h3 className="text-lg font-bold">{plan.name[lang]}</h3>
             <p className="text-sm text-slate-600">{plan.tagline[lang]}</p>
             <p className="text-xl font-bold">{priceLabel(plan, lang)}</p>
+            {place && !!plan.price_year && <p className="text-sm text-slate-600" data-testid={`estimate-${plan.id}`}>{plan.price_from ? `${t('From', 'À partir de')} ` : ''}{estimate(plan.price_year, place, lang)}</p>}
             <ul className="text-sm text-slate-600">
               {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
                 : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>
@@ -65,6 +68,10 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
         ))}
       </div>
 
+      {place && (
+        <p className="text-sm text-slate-600">{t('Local prices are estimates based on the location of your network address. We bill in US dollars; the taxes and total on your invoice are the ones that apply.', 'Les prix locaux sont des estimations fondées sur l’emplacement de votre adresse réseau. Nous facturons en dollars américains ; les taxes et le total indiqués sur votre facture sont ceux qui s’appliquent.')}
+          {place.currency !== 'USD' && <> <a className="underline" href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a></>}</p>
+      )}
       <p className="font-semibold">{catalog.pricing_note[lang]}</p>
       <p className="text-sm text-slate-600">{t('Cloud SaaS: coming soon. Self-hosted on your own servers is available today.', 'Service infonuagique (SaaS) : bientôt offert. L’installation sur vos serveurs est offerte dès maintenant.')}</p>
 
