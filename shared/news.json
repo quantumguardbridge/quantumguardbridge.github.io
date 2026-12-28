@@ -109,8 +109,8 @@
       "fr": "Les agences américaines demandent d’accélérer la mise à niveau cryptographique"
     },
     "body": {
-      "en": "The agencies say recent AI-assisted research affects some cryptography in use. They see no immediate, widespread threat, but urge industry and government to upgrade quickly.",
-      "fr": "Selon les agences, des travaux récents assistés par l’IA touchent une partie de la cryptographie utilisée. Elles n’y voient pas de menace immédiate et généralisée, mais pressent l’industrie et les gouvernements d’agir vite."
+      "en": "The agencies say AI companies have disclosed discoveries that affect some cryptography in use. They see no immediate, widespread threat, but urge industry and government to upgrade quickly.",
+      "fr": "Selon les agences, des entreprises d’IA ont révélé des découvertes qui touchent une partie de la cryptographie utilisée. Elles n’y voient pas de menace immédiate et généralisée, mais pressent l’industrie et les gouvernements d’agir vite."
     },
     "sourceFr": "CISA, NSA et ONCD"
   },
