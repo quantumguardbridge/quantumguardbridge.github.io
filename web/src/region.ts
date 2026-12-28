@@ -18,7 +18,7 @@ const CURRENCY: Record<string, string> = {
   SE: 'SEK', SG: 'SGD', TH: 'THB', TR: 'TRY', TW: 'TWD', UA: 'UAH', US: 'USD', VN: 'VND', ZA: 'ZAR',
 };
 
-/** Sales taxes by province or territory, in percent. Checked December 2026; review when a government changes a rate. */
+/** Sales taxes by province or territory, in percent, as of December 2026. Confirm with the accountant: the Saskatchewan rate was not found on an official page. */
 export const TAXES: Record<string, [en: string, fr: string, percent: number][]> = {
   AB: [['GST', 'TPS', 5]], BC: [['GST', 'TPS', 5], ['PST', 'TVP', 7]], MB: [['GST', 'TPS', 5], ['RST', 'TVD', 7]],
   NB: [['HST', 'TVH', 15]], NL: [['HST', 'TVH', 15]], NS: [['HST', 'TVH', 14]], NT: [['GST', 'TPS', 5]], NU: [['GST', 'TPS', 5]],

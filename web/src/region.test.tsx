@@ -30,6 +30,18 @@ describe('local price estimate', () => {
     expect(plain(screen.getByTestId('order-estimate').textContent)).toBe('≈ CAD 4,060 + HST 13% = CAD 4,588');
   });
 
+  it('keeps "From" off a card that has no converted amount', async () => {
+    visitor('US');
+    await cardText();
+    expect(screen.getByTestId('estimate-enterprise').textContent).toBe('Plus any applicable taxes');
+  });
+
+  it('marks a converted quoted price as a starting price', async () => {
+    visitor('CA', 'Quebec');
+    await cardText();
+    expect(plain(screen.getByTestId('estimate-enterprise').textContent)).toMatch(/^From ≈ CAD /);
+  });
+
   it('taxes a US dollar amount when a visitor from abroad picks a province', async () => {
     visitor('US');
     await cardText();

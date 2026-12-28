@@ -52,7 +52,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             <h3 className="text-lg font-bold">{plan.name[lang]}</h3>
             <p className="text-sm text-slate-600">{plan.tagline[lang]}</p>
             <p className="text-xl font-bold">{priceLabel(plan, lang)}</p>
-            {place && !!plan.price_year && <p className="text-sm text-slate-600" data-testid={`estimate-${plan.id}`}>{plan.price_from ? `${t('From', 'À partir de')} ` : ''}{estimate(plan.price_year, place, lang)}</p>}
+            {place && !!plan.price_year && <p className="text-sm text-slate-600" data-testid={`estimate-${plan.id}`}>{plan.price_from && place.currency !== 'USD' ? `${t('From', 'À partir de')} ` : ''}{estimate(plan.price_year, place, lang)}</p>}
             <ul className="text-sm text-slate-600">
               {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
                 : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>
