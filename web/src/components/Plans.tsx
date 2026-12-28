@@ -24,6 +24,14 @@ const AUDIENCES: [string, string, string][] = [
   ['enterprise', 'Enterprise', 'Grandes entreprises'], ['government', 'Government', 'Gouvernement'], ['education', 'Education', 'Éducation'], ['custom', 'Custom', 'Sur mesure'],
 ];
 
+// Services are not licences: they are quoted through the contact form and stay out of the catalogue and the order form. FR: à réviser.
+const SERVICES: { id: string; name: [string, string]; tagline: [string, string]; points: [string, string][] }[] = [
+  { id: 'training', name: ['Training', 'Formation'], tagline: ['Prepare your team for the post-quantum transition.', 'Préparez votre équipe à la transition post-quantique.'],
+    points: [['Post-quantum basics for leaders and technical teams', 'Notions post-quantiques pour les dirigeants et les équipes techniques'], ['Hands-on sessions: discovery, CBOM and roadmap', 'Ateliers pratiques : repérage, CBOM et feuille de route']] },
+  { id: 'consulting', name: ['Consulting', 'Services-conseils'], tagline: ['Get help planning and running your migration.', 'Obtenez de l’aide pour planifier et mener votre migration.'],
+    points: [['Readiness assessment and cryptographic inventory', 'Évaluation de l’état de préparation et inventaire cryptographique'], ['Prioritization, roadmap and supplier follow-up', 'Priorisation, feuille de route et suivi des fournisseurs']] },
+];
+
 export default function Plans({ selected, onSelect }: { selected: PlanId; onSelect: (id: PlanId) => void }) {
   const { lang, t, to } = useT();
   const online = useService();
@@ -64,6 +72,19 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             {plan.licensable
               ? <button type="button" className="btn-secondary mt-auto" onClick={() => { onSelect(plan.id); document.getElementById('order')?.scrollIntoView(); }}>{t('Choose', 'Choisir')} {plan.name[lang]}</button>
               : <a className="btn-secondary mt-auto" href={to('/assessment/')}>{t('Start with the free assessment', 'Commencer par l’autoévaluation gratuite')}</a>}
+          </article>
+        ))}
+      </div>
+
+      <h3 className="text-xl font-bold">{t('Training and consulting', 'Formation et services-conseils')}</h3>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {SERVICES.map((service) => (
+          <article key={service.id} className="card flex flex-col gap-2" data-testid={`service-${service.id}`}>
+            <h4 className="text-lg font-bold">{t(...service.name)}</h4>
+            <p className="text-sm text-slate-600">{t(...service.tagline)}</p>
+            <p className="text-xl font-bold">{t('Request a quote', 'Sur devis')}</p>
+            <ul className="list-disc pl-5 text-sm text-slate-600">{service.points.map((point) => <li key={point[0]}>{t(...point)}</li>)}</ul>
+            <a className="btn-secondary mt-auto" href={`${to('/contact/')}#send`}>{t('Ask about', 'Nous consulter :')} {t(...service.name).toLowerCase()}</a>
           </article>
         ))}
       </div>

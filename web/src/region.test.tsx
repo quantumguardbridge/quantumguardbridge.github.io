@@ -41,6 +41,14 @@ describe('local price estimate', () => {
     expect(document.body.textContent).not.toContain('25,000');
   });
 
+  it('offers training and consulting by quote, outside the order form', async () => {
+    visitor('CA', 'Quebec');
+    await cardText();
+    for (const id of ['training', 'consulting']) expect(screen.getByTestId(`service-${id}`).textContent).toContain('Request a quote');
+    expect(screen.getByRole('link', { name: 'Ask about training' }).getAttribute('href')).toBe('/contact/#send');
+    expect(screen.queryByRole('option', { name: /Training|Consulting/ })).toBeNull();
+  });
+
   it('taxes a US dollar amount when a visitor from abroad picks a province', async () => {
     visitor('US');
     await cardText();
