@@ -1,5 +1,5 @@
 {
- "version": "2026-12-24",
+ "version": "2026-12-28",
  "modules": [
   {
    "id": "net",
@@ -182,12 +182,12 @@
     "api_webhooks",
     "ai_assist"
    ],
-   "max_nodes": 100,
-   "max_repositories": 20,
+   "max_nodes": 50,
+   "max_repositories": 10,
    "licensable": true,
    "price_year": 2900,
    "price_from": false,
-   "max_users": 5,
+   "max_users": 3,
    "extra_user_price_year": 150
   },
   {
@@ -213,13 +213,13 @@
     "sso_saml",
     "ai_assist"
    ],
-   "max_nodes": 500,
-   "max_repositories": 100,
+   "max_nodes": 250,
+   "max_repositories": 50,
    "licensable": true,
    "highlight": true,
    "price_year": 9500,
    "price_from": false,
-   "max_users": 20,
+   "max_users": 10,
    "extra_user_price_year": 120
   },
   {
@@ -253,7 +253,7 @@
    "licensable": true,
    "price_year": null,
    "price_from": false,
-   "max_users": 50,
+   "max_users": 25,
    "extra_user_price_year": null
   },
   {
@@ -287,7 +287,7 @@
    "licensable": true,
    "price_year": null,
    "price_from": false,
-   "max_users": 50,
+   "max_users": 25,
    "extra_user_price_year": null
   },
   {
@@ -311,12 +311,12 @@
     "crypto_agility",
     "ai_assist"
    ],
-   "max_nodes": 100,
-   "max_repositories": 50,
+   "max_nodes": 50,
+   "max_repositories": 25,
    "licensable": true,
    "price_year": 990,
    "price_from": false,
-   "max_users": 25,
+   "max_users": 15,
    "extra_user_price_year": 40
   },
   {
@@ -356,7 +356,7 @@
   }
  ],
  "pricing_note": {
-  "en": "All paid plans are annual self-hosted licences. Each plan includes a number of user accounts; you can add more for a yearly fee per user (not on the Individual plan). Multi-year discounts available (10% for 2 years, 15% for 3 years).",
-  "fr": "Tous les forfaits payants sont des licences annuelles, installées sur vos serveurs. Chaque forfait comprend un certain nombre de comptes d’utilisateurs; vous pouvez en ajouter moyennant des frais annuels par utilisateur (sauf avec le forfait Individuel). Rabais pluriannuels : 10 % pour 2 ans et 15 % pour 3 ans."
+  "en": "All paid plans are annual self-hosted licences. Each plan includes a number of user accounts; you can add more for a yearly fee per user (not on the Individual plan). If you need more hosts or code targets than your plan includes, ask us. Multi-year discounts available (10% for 2 years, 15% for 3 years).",
+  "fr": "Tous les forfaits payants sont des licences annuelles, installées sur vos serveurs. Chaque forfait comprend un certain nombre de comptes d’utilisateurs; vous pouvez en ajouter moyennant des frais annuels par utilisateur (sauf avec le forfait Individuel). Si vous avez besoin de plus d’hôtes ou de dépôts de code que ce que comprend votre forfait, écrivez-nous. Rabais pluriannuels : 10 % pour 2 ans et 15 % pour 3 ans."
  }
 }

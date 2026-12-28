@@ -238,3 +238,34 @@ New or changed French text, with the English beside it. Edit the French in the f
       _EN: Post-quantum cryptography news with sources, and practical articles._
 - [ ] Post-quantum cryptography news with sources, and practical articles.
       _EN: News and articles · QuantumGuard Bridge_
+
+## web/src/components/Plans.tsx (plan limits, suppliers, services, 2026-12-28)
+
+- [ ] Liste de vérification et questionnaire post-quantiques pour les fournisseurs
+      _EN: Supplier post-quantum checklist and questionnaire_
+- [ ] Examen des fournisseurs par nos conseillers
+      _EN: Supplier review by our consultants_
+- [ ] Fixé dans votre devis
+      _EN: Set in your quote_
+- [ ] Sur demande
+      _EN: On request_
+
+## web/src/formRules.ts (plan limits, suppliers, services, 2026-12-28)
+
+- [ ] Formation : séance pour les dirigeants
+      _EN: Training: leaders’ briefing_
+- [ ] Formation : notions techniques
+      _EN: Training: technical fundamentals_
+- [ ] Formation : atelier pratique
+      _EN: Training: hands-on workshop_
+- [ ] Services-conseils : évaluation de l’état de préparation
+      _EN: Consulting: readiness assessment_
+- [ ] Services-conseils : feuille de route de migration
+      _EN: Consulting: migration roadmap_
+- [ ] Services-conseils : vérification des fournisseurs (tiers)
+      _EN: Consulting: supplier (third-party) check_
+
+## shared/plans.json (plan limits, suppliers, services, 2026-12-28)
+
+- [ ] Si vous avez besoin de plus d’hôtes ou de dépôts de code que ce que comprend votre forfait, écrivez-nous.
+      _EN: If you need more hosts or code targets than your plan includes, ask us._

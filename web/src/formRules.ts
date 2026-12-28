@@ -1,7 +1,14 @@
 import type { FormKind } from './leads';
 
 export const INQUIRIES: [string, string, string][] = [
-  ['demo', 'Demo', 'Démonstration'], ['pilot', 'Pilot', 'Projet pilote'], ['sales', 'Sales', 'Ventes'], ['partnership', 'Partnership', 'Partenariat'],
+  ['demo', 'Demo', 'Démonstration'], ['pilot', 'Pilot', 'Projet pilote'], ['sales', 'Sales', 'Ventes'],
+  ['training-leaders', 'Training: leaders’ briefing', 'Formation : séance pour les dirigeants'],
+  ['training-technical', 'Training: technical fundamentals', 'Formation : notions techniques'],
+  ['training-workshop', 'Training: hands-on workshop', 'Formation : atelier pratique'],
+  ['consult-assessment', 'Consulting: readiness assessment', 'Services-conseils : évaluation de l’état de préparation'],
+  ['consult-roadmap', 'Consulting: migration roadmap', 'Services-conseils : feuille de route de migration'],
+  ['consult-suppliers', 'Consulting: supplier (third-party) check', 'Services-conseils : vérification des fournisseurs (tiers)'],
+  ['partnership', 'Partnership', 'Partenariat'],
   ['research', 'Research', 'Recherche'], ['security', 'Security report', 'Signalement de sécurité'], ['privacy', 'Privacy request', 'Demande relative à la confidentialité'],
 ];
 export const DEPLOYMENTS: [string, string, string][] = [
