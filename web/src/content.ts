@@ -1,19 +1,8 @@
-// News: our own short summaries. Each entry was checked against the linked primary source on 2026-12-24.
-export interface News { date: string; source: string; url: string; title: { en: string; fr: string }; body: { en: string; fr: string } }
-export const NEWS: News[] = [
-  { date: '2026-12-03', source: 'NIST', url: 'https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security',
-    title: { en: 'NIST asks organisations to speed up their post-quantum transition', fr: 'Le NIST presse les organisations d’accélérer leur transition post-quantique' },
-    body: { en: 'NIST says organisations should accelerate their planned move to post-quantum cryptography and that a revised, more aggressive deprecation timeline is coming. The statement gives no new dates.', fr: 'Le NIST invite les organisations à accélérer leur passage à la cryptographie post-quantique et annonce un calendrier révisé, plus serré, pour le retrait des anciens algorithmes. Aucune nouvelle date n’est encore précisée.' } },
-  { date: '2026-10-27', source: 'NIST', url: 'https://csrc.nist.gov/pubs/ir/8547/final',
-    title: { en: 'NIST publishes its final transition report, IR 8547', fr: 'Le NIST publie son rapport final de transition, IR 8547' },
-    body: { en: 'RSA and elliptic-curve signatures are deprecated after 2030 and disallowed after 2035. US federal high-value and high-impact systems face earlier dates: key establishment by 2030 and signatures by 2031.', fr: 'Les signatures RSA et à courbes elliptiques deviennent désuètes après 2030 et interdites après 2035. Les systèmes fédéraux américains critiques doivent agir plus tôt : 2030 pour l’établissement de clés, 2031 pour les signatures.' } },
-  { date: '2025-06-23', source: 'Canadian Centre for Cyber Security', url: 'https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001',
-    title: { en: 'Canada sets a federal migration roadmap', fr: 'Le Canada publie sa feuille de route pour l’administration fédérale' },
-    body: { en: 'For non-classified federal systems: an initial departmental plan by April 2026, yearly progress reports, high-priority systems migrated by the end of 2031 and the rest by the end of 2035.', fr: 'Pour les systèmes fédéraux non classifiés : chaque ministère devait produire un premier plan au plus tard en avril 2026, puis un rapport d’avancement chaque année. La migration doit être terminée à la fin de 2031 pour les systèmes prioritaires et à la fin de 2035 pour les autres.' } },
-  { date: '2025-06-23', source: 'European Commission', url: 'https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography',
-    title: { en: 'EU roadmap: start by the end of 2026', fr: 'Union européenne : amorcer la transition d’ici la fin de 2026' },
-    body: { en: 'All Member States should start the transition by the end of 2026, and critical infrastructure should be moved no later than the end of 2030.', fr: 'Tous les États membres devraient amorcer la transition d’ici la fin de 2026, et les infrastructures critiques devraient être migrées au plus tard à la fin de 2030.' } },
-];
+import newsData from '../../shared/news.json';
+
+// News: our own short summaries, stored in shared/news.json (add entries with news-admin/). Check each against its source.
+export interface News { slug: string; date: string; source: string; sourceFr?: string; url: string; title: { en: string; fr: string }; body: { en: string; fr: string }; article?: { en: [string, string[]][]; fr: [string, string[]][] } }
+export const NEWS = (newsData as unknown as News[]).slice().sort((a, b) => b.date.localeCompare(a.date));
 
 export interface ArticleText { title: string; summary: string; sections: [string, string[]][] }
 export interface Article extends ArticleText { slug: string; fr: ArticleText }

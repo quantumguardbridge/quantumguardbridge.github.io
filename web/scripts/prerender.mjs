@@ -18,6 +18,8 @@ for (const route of ROUTES) {
       ...alternates(route.path).map(([code, to]) => `<link rel="alternate" hreflang="${code}" href="${SITE}${to}">`),
       ...Object.entries(og).map(([property, content]) => `<meta property="${property}" content="${content}">`),
       '<meta name="twitter:card" content="summary_large_image">',
+      // Dated news pages (not the list itself) are described to search engines as articles.
+      ...(route.date && route.path !== '/insights/' ? [`<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: route[lang][0].replace(' · QuantumGuard Bridge', ''), description: route[lang][1], datePublished: route.date, inLanguage: lang, mainEntityOfPage: url, image: `${SITE}/og.png`, author: { '@type': 'Organization', name: 'QuantumGuard Bridge', url: SITE }, publisher: { '@type': 'Organization', name: 'QuantumGuard Bridge', logo: { '@type': 'ImageObject', url: `${SITE}/logo.jpg` } } }).replace(/</g, '\\u003c')}</script>`] : []),
     ].join('\n    ');
     const body = render(address);
     const html = template
@@ -33,7 +35,7 @@ for (const route of ROUTES) {
 }
 
 // The scan page needs the API, so it is not advertised.
-const entries = ROUTES.filter((route) => route.path !== '/scan/').flatMap((route) => ['en', 'fr'].map((lang) => `  <url><loc>${SITE}${localize(route.path, lang)}</loc>${alternates(route.path).map(([code, to]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${SITE}${to}"/>`).join('')}</url>`));
+const entries = ROUTES.filter((route) => route.path !== '/scan/').flatMap((route) => ['en', 'fr'].map((lang) => `  <url><loc>${SITE}${localize(route.path, lang)}</loc>${route.date ? `<lastmod>${route.date}</lastmod>` : ''}${alternates(route.path).map(([code, to]) => `<xhtml:link rel="alternate" hreflang="${code}" href="${SITE}${to}"/>`).join('')}</url>`));
 writeFileSync(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
 rmSync(new URL('../dist-ssr/', import.meta.url), { recursive: true, force: true });
 console.log(`pre-rendered ${ROUTES.length * 2} pages`);

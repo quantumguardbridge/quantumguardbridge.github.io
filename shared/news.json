@@ -1,0 +1,206 @@
+[
+  {
+    "slug": "cnsa-2-0-january-2027",
+    "date": "2026-12-28",
+    "source": "NSA",
+    "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF",
+    "title": {
+      "en": "CNSA 2.0 procurement deadline: January 1, 2027",
+      "fr": "CNSA 2.0 : l’échéance d’approvisionnement du 1er janvier 2027"
+    },
+    "body": {
+      "en": "On January 1, 2027, post-quantum cryptography moves from roadmap to procurement requirement for new U.S. National Security System acquisitions.",
+      "fr": "Le 1er janvier 2027, la cryptographie post-quantique devient une exigence d’approvisionnement pour les nouveaux systèmes de sécurité nationale américains."
+    },
+    "article": {
+      "en": [
+        [
+          "The three dates",
+          [
+            "January 1, 2027: new acquisitions for U.S. National Security Systems (NSS) are required to be CNSA 2.0 compliant, unless an exception is noted.",
+            "December 31, 2030: equipment and services that cannot support CNSA 2.0 must be phased out.",
+            "December 31, 2031: CNSA 2.0 algorithms are mandated across NSS unless exempted."
+          ]
+        ],
+        [
+          "What CNSA 2.0 specifies",
+          [
+            "ML-KEM-1024 for key establishment and ML-DSA-87 for digital signatures.",
+            "AES-256 for symmetric encryption and SHA-384 or SHA-512 for hashing.",
+            "LMS or XMSS for software and firmware signing.",
+            "Check the exact parameter sets: a product that supports only lower-strength post-quantum defaults does not meet CNSA 2.0."
+          ]
+        ],
+        [
+          "Why now",
+          [
+            "On December 2, 2026 the NSA advised owners of National Security Systems to accelerate their migration immediately.",
+            "NIST published its final transition report, IR 8547, in October 2026.",
+            "Outside U.S. defence, CNSA 2.0 is a useful benchmark for aerospace, critical infrastructure, telecom and enterprise supply chains. Much of what is bought in 2027 will still be running in 2031."
+          ]
+        ],
+        [
+          "Three moves for 2027",
+          [
+            "Build an automated cryptographic bill of materials (CBOM) covering code, certificates, PKI and firmware.",
+            "Put firmware roots of trust and long-lived systems first.",
+            "Ask vendors for dated CNSA 2.0 roadmaps and confirm the exact parameter sets they ship."
+          ]
+        ]
+      ],
+      "fr": [
+        [
+          "Les trois échéances",
+          [
+            "1er janvier 2027 : les nouvelles acquisitions destinées aux systèmes de sécurité nationale (NSS) des États-Unis doivent être conformes à la suite CNSA 2.0, sauf exception indiquée.",
+            "31 décembre 2030 : les équipements et services qui ne peuvent pas prendre en charge CNSA 2.0 doivent être retirés.",
+            "31 décembre 2031 : les algorithmes CNSA 2.0 sont obligatoires dans l’ensemble des NSS, sauf exemption."
+          ]
+        ],
+        [
+          "Ce que prévoit CNSA 2.0",
+          [
+            "ML-KEM-1024 pour l’établissement de clés et ML-DSA-87 pour les signatures numériques.",
+            "AES-256 pour le chiffrement symétrique et SHA-384 ou SHA-512 pour le hachage.",
+            "LMS ou XMSS pour la signature des logiciels et des micrologiciels.",
+            "Vérifiez les jeux de paramètres exacts : un produit limité à des réglages post-quantiques moins robustes ne satisfait pas à CNSA 2.0."
+          ]
+        ],
+        [
+          "Pourquoi maintenant",
+          [
+            "Le 2 décembre 2026, la NSA a conseillé aux responsables des systèmes de sécurité nationale d’accélérer immédiatement leur migration.",
+            "Le NIST a publié son rapport final de transition, IR 8547, en octobre 2026.",
+            "Hors de la défense américaine, CNSA 2.0 constitue un repère utile pour l’aérospatiale, les infrastructures essentielles, les télécommunications et les chaînes d’approvisionnement. Une bonne part de ce qui sera acheté en 2027 sera encore en service en 2031."
+          ]
+        ],
+        [
+          "Trois actions pour 2027",
+          [
+            "Dressez automatiquement une nomenclature cryptographique (CBOM) couvrant le code, les certificats, l’infrastructure à clés publiques et les micrologiciels.",
+            "Traitez en priorité les racines de confiance des micrologiciels et les systèmes à longue durée de vie.",
+            "Exigez de vos fournisseurs des feuilles de route CNSA 2.0 datées et confirmez les jeux de paramètres réellement livrés."
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "nist-accelerate-pqc-2026",
+    "date": "2026-12-03",
+    "source": "NIST",
+    "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+    "title": {
+      "en": "NIST asks organisations to speed up their post-quantum transition",
+      "fr": "Le NIST presse les organisations d’accélérer leur transition post-quantique"
+    },
+    "body": {
+      "en": "NIST says organisations should accelerate their planned move to post-quantum cryptography and that a revised, more aggressive deprecation timeline is coming. The statement gives no new dates.",
+      "fr": "Le NIST invite les organisations à accélérer leur passage à la cryptographie post-quantique et annonce un calendrier révisé, plus serré, pour le retrait des anciens algorithmes. Aucune nouvelle date n’est encore précisée."
+    }
+  },
+  {
+    "slug": "us-joint-statement-december-2026",
+    "date": "2026-12-02",
+    "source": "CISA, NSA and ONCD",
+    "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+    "title": {
+      "en": "U.S. agencies call for faster cryptography upgrades",
+      "fr": "Les agences américaines demandent d’accélérer la mise à niveau cryptographique"
+    },
+    "body": {
+      "en": "The agencies say recent AI-assisted research affects some cryptography in use. They see no immediate, widespread threat, but urge industry and government to upgrade quickly.",
+      "fr": "Selon les agences, des travaux récents assistés par l’IA touchent une partie de la cryptographie utilisée. Elles n’y voient pas de menace immédiate et généralisée, mais pressent l’industrie et les gouvernements d’agir vite."
+    },
+    "sourceFr": "CISA, NSA et ONCD"
+  },
+  {
+    "slug": "ncsc-urgent-action-2026",
+    "date": "2026-12-02",
+    "source": "UK National Cyber Security Centre",
+    "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+    "title": {
+      "en": "UK NCSC advises urgent action on post-quantum migration",
+      "fr": "Le NCSC britannique recommande d’agir sans tarder"
+    },
+    "body": {
+      "en": "Organisations with high-value data or critical systems should follow the NCSC timelines and aim to complete their highest-priority actions by January 1, 2031.",
+      "fr": "Les organisations qui détiennent des données de grande valeur ou des systèmes essentiels devraient suivre l’échéancier du NCSC et achever les actions prioritaires au plus tard le 1er janvier 2031."
+    },
+    "sourceFr": "Centre national de cybersécurité du Royaume-Uni"
+  },
+  {
+    "slug": "industry-joint-statement-2026",
+    "date": "2026-12-02",
+    "source": "Joint industry statement",
+    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/",
+    "title": {
+      "en": "Major technology companies urge faster PQC migration",
+      "fr": "De grandes entreprises technologiques pressent d’accélérer la migration"
+    },
+    "body": {
+      "en": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle ask organisations to accelerate their post-quantum migration.",
+      "fr": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI et Oracle demandent aux organisations d’accélérer leur migration post-quantique."
+    },
+    "sourceFr": "Déclaration commune de l’industrie"
+  },
+  {
+    "slug": "nist-ir-8547-final",
+    "date": "2026-10-27",
+    "source": "NIST",
+    "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+    "title": {
+      "en": "NIST publishes its final transition report, IR 8547",
+      "fr": "Le NIST publie son rapport final de transition, IR 8547"
+    },
+    "body": {
+      "en": "RSA and elliptic-curve signatures are deprecated after 2030 and disallowed after 2035. US federal high-value and high-impact systems face earlier dates: key establishment by 2030 and signatures by 2031.",
+      "fr": "Les signatures RSA et à courbes elliptiques deviennent désuètes après 2030 et interdites après 2035. Les systèmes fédéraux américains critiques doivent agir plus tôt : 2030 pour l’établissement de clés, 2031 pour les signatures."
+    }
+  },
+  {
+    "slug": "ncsc-tls-guidance-2026",
+    "date": "2026-10-15",
+    "source": "UK National Cyber Security Centre",
+    "url": "https://www.ncsc.gov.uk/blogs/post-quantum-updates-to-our-tls-guidance",
+    "title": {
+      "en": "NCSC updates TLS guidance for post-quantum cryptography",
+      "fr": "Le NCSC met à jour ses conseils TLS pour le post-quantique"
+    },
+    "body": {
+      "en": "TLS 1.3 is the only TLS version that supports post-quantum cryptography, and high-priority migration should be carried out by 2031.",
+      "fr": "Seule la version 1.3 de TLS prend en charge la cryptographie post-quantique, et la migration prioritaire devrait être réalisée d’ici 2031."
+    },
+    "sourceFr": "Centre national de cybersécurité du Royaume-Uni"
+  },
+  {
+    "slug": "canada-federal-pqc-roadmap",
+    "date": "2025-06-23",
+    "source": "Canadian Centre for Cyber Security",
+    "url": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+    "title": {
+      "en": "Canada sets a federal migration roadmap",
+      "fr": "Le Canada publie sa feuille de route pour l’administration fédérale"
+    },
+    "body": {
+      "en": "For non-classified federal systems: an initial departmental plan by April 2026, yearly progress reports, high-priority systems migrated by the end of 2031 and the rest by the end of 2035.",
+      "fr": "Pour les systèmes fédéraux non classifiés : chaque ministère devait produire un premier plan au plus tard en avril 2026, puis un rapport d’avancement chaque année. La migration doit être terminée à la fin de 2031 pour les systèmes prioritaires et à la fin de 2035 pour les autres."
+    },
+    "sourceFr": "Centre canadien pour la cybersécurité"
+  },
+  {
+    "slug": "eu-pqc-roadmap",
+    "date": "2025-06-23",
+    "source": "European Commission",
+    "url": "https://digital-strategy.ec.europa.eu/en/news/eu-reinforces-its-cybersecurity-post-quantum-cryptography",
+    "title": {
+      "en": "EU roadmap: start by the end of 2026",
+      "fr": "Union européenne : amorcer la transition d’ici la fin de 2026"
+    },
+    "body": {
+      "en": "All Member States should start the transition by the end of 2026, and critical infrastructure should be moved no later than the end of 2030.",
+      "fr": "Tous les États membres devraient amorcer la transition d’ici la fin de 2026, et les infrastructures critiques devraient être migrées au plus tard à la fin de 2030."
+    },
+    "sourceFr": "Commission européenne"
+  }
+]
