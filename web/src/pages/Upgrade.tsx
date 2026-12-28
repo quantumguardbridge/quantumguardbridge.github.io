@@ -48,7 +48,9 @@ export default function Upgrade() {
   const term = catalog.terms.find((item) => item.years === years)!;
   // Extra users are sold per year, on top of the plan; the multi-year discount applies to them too.
   const seatPrice = chosen.extra_user_price_year;
-  const extraUsers = seatPrice === null ? 0 : extra;
+  // Quoted plans with a fixed number of users still take a count of extra users, to be priced in the quote.
+  const sellsSeats = seatPrice !== null || (chosen.price_year === null && chosen.max_users !== null);
+  const extraUsers = sellsSeats ? extra : 0;
   const users = chosen.max_users === null ? null : chosen.max_users + extraUsers;
   // Only fixed-price plans have a total here; the others are quoted.
   const total = chosen.price_year !== null && !chosen.price_from ? Math.round((chosen.price_year + (seatPrice ?? 0) * extraUsers) * years * (100 - term.discount_percent)) / 100 : null;
@@ -151,10 +153,10 @@ export default function Upgrade() {
           {catalog.terms.map((item) => <option key={item.years} value={item.years}>{item.years} {t(item.years === 1 ? 'year' : 'years', item.years === 1 ? 'an' : 'ans')}{item.discount_percent ? ` (${t(`${item.discount_percent}% discount`, `rabais de ${item.discount_percent} %`)})` : ''}</option>)}
         </select>
       </label>
-      {seatPrice !== null && (
+      {sellsSeats && (
         <label className="block font-semibold">{t('Extra users', 'Utilisateurs supplémentaires')}
           <input className="field" type="number" min={0} max={10000} step={1} value={extra} onChange={(e) => setExtra(Math.min(10000, Math.max(0, Math.floor(Number(e.target.value) || 0))))} />
-          <span className="block text-sm font-normal text-slate-600">{t(`${chosen.max_users} users included, then ${money(seatPrice, lang)} per extra user per year.`, `${chosen.max_users} utilisateurs compris, puis ${money(seatPrice, lang)} par utilisateur supplémentaire par année.`)}</span>
+          <span className="block text-sm font-normal text-slate-600">{seatPrice === null ? t(`${chosen.max_users} users included. Extra users are priced in your quote.`, `${chosen.max_users} utilisateurs compris. Les utilisateurs supplémentaires sont chiffrés dans votre devis.`) : t(`${chosen.max_users} users included, then ${money(seatPrice, lang)} per extra user per year.`, `${chosen.max_users} utilisateurs compris, puis ${money(seatPrice, lang)} par utilisateur supplémentaire par année.`)}</span>
         </label>
       )}
       {plan === 'individual' && <p className="text-sm text-slate-600">{t('One user. Extra users are not sold on this plan.', 'Un seul utilisateur. Ce forfait ne permet pas d’en ajouter.')}</p>}

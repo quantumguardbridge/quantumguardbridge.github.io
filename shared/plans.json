@@ -251,10 +251,10 @@
    "max_nodes": null,
    "max_repositories": null,
    "licensable": true,
-   "price_year": 25000,
-   "price_from": true,
+   "price_year": null,
+   "price_from": false,
    "max_users": 50,
-   "extra_user_price_year": 100
+   "extra_user_price_year": null
   },
   {
    "id": "government",
@@ -285,10 +285,10 @@
    "max_nodes": null,
    "max_repositories": null,
    "licensable": true,
-   "price_year": 25000,
-   "price_from": true,
+   "price_year": null,
+   "price_from": false,
    "max_users": 50,
-   "extra_user_price_year": 100
+   "extra_user_price_year": null
   },
   {
    "id": "education",

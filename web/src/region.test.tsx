@@ -30,16 +30,15 @@ describe('local price estimate', () => {
     expect(plain(screen.getByTestId('order-estimate').textContent)).toBe('≈ CAD 4,060 + HST 13% = CAD 4,588');
   });
 
-  it('keeps "From" off a card that has no converted amount', async () => {
-    visitor('US');
-    await cardText();
-    expect(screen.getByTestId('estimate-enterprise').textContent).toBe('Plus any applicable taxes');
-  });
-
-  it('marks a converted quoted price as a starting price', async () => {
+  it('publishes no price or estimate for Enterprise and Government', async () => {
     visitor('CA', 'Quebec');
     await cardText();
-    expect(plain(screen.getByTestId('estimate-enterprise').textContent)).toMatch(/^From ≈ CAD /);
+    for (const id of ['enterprise', 'government']) expect(screen.queryByTestId(`estimate-${id}`)).toBeNull();
+    fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'government' } });
+    expect(screen.getByTestId('order-price').textContent).toBe('Request a quote');
+    expect(screen.queryByTestId('order-total')).toBeNull();
+    expect(screen.getByLabelText(/^Extra users/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain('25,000');
   });
 
   it('taxes a US dollar amount when a visitor from abroad picks a province', async () => {

@@ -52,7 +52,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             <h3 className="text-lg font-bold">{plan.name[lang]}</h3>
             <p className="text-sm text-slate-600">{plan.tagline[lang]}</p>
             <p className="text-xl font-bold">{priceLabel(plan, lang)}</p>
-            {place && !!plan.price_year && <p className="text-sm text-slate-600" data-testid={`estimate-${plan.id}`}>{plan.price_from && place.currency !== 'USD' ? `${t('From', 'À partir de')} ` : ''}{estimate(plan.price_year, place, lang)}</p>}
+            {place && !!plan.price_year && <p className="text-sm text-slate-600" data-testid={`estimate-${plan.id}`}>{estimate(plan.price_year, place, lang)}</p>}
             <ul className="text-sm text-slate-600">
               {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
                 : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>
@@ -84,7 +84,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
               <tr key={m.id} className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-semibold">{m.name[lang]}<span className="block text-xs font-normal text-slate-500">{m.summary[lang]}</span></th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{cell(hasModule(p, m.id))}</td>)}</tr>
             ))}
             <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Users included', 'Utilisateurs compris')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.max_users === null ? cell(null) : p.max_users}</td>)}</tr>
-            <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Extra user, per year', 'Utilisateur supplémentaire, par année')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.extra_user_price_year === null ? cell(null) : <span className="text-xs">{money(p.extra_user_price_year, lang)}</span>}</td>)}</tr>
+            <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Extra user, per year', 'Utilisateur supplémentaire, par année')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.price_year === null ? cell(t('Quoted', 'Sur devis')) : p.extra_user_price_year === null ? cell(null) : <span className="text-xs">{money(p.extra_user_price_year, lang)}</span>}</td>)}</tr>
             {catalog.capabilities.map((c) => (
               <tr key={c.id} className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{c.name[lang]}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{cell(p.id === 'custom' ? t('Your choice', 'Au choix') : c.always ? (p.id === 'free' ? t('Preview', 'Aperçu') : true) : (p.capabilities as string[]).includes(c.id) ? true : null)}</td>)}</tr>
             ))}
