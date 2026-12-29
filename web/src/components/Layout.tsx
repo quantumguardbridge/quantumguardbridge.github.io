@@ -15,7 +15,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const footer: [string, string[][]][] = [
     [t('Product', 'Produit'), [[to('/demo/'), t('Book a demo', 'Réserver une démo')], [to('/assessment/'), t('Readiness assessment', 'Autoévaluation')], ...(online ? [[to('/scan/'), t('Free scans', 'Analyses gratuites')]] : []), [to('/upgrade/'), t('Plans', 'Forfaits')]]],
     [t('Company', 'Entreprise'), [[to('/about/'), t('About', 'À propos')], [to('/insights/'), t('News', 'Actualités')], [to('/contact/'), t('Contact', 'Nous joindre')], [`mailto:${CONTACT.company}`, CONTACT.company], [CONTACT.companyLinkedIn, 'LinkedIn']]],
-    [t('Legal', 'Mentions légales'), [[to('/privacy/'), t('Privacy', 'Confidentialité')], ['/.well-known/security.txt', t('Security contact (security.txt)', 'Contact sécurité (security.txt)')]]],
+    [t('Legal', 'Mentions légales'), [[to('/privacy/'), t('Privacy', 'Confidentialité')]]],
   ];
   return (
     <div className="flex min-h-screen flex-col">
