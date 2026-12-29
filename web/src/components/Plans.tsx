@@ -24,13 +24,16 @@ const AUDIENCES: [string, string, string][] = [
   ['enterprise', 'Enterprise', 'Grandes entreprises'], ['government', 'Government', 'Gouvernement'], ['education', 'Education', 'Éducation'], ['custom', 'Custom', 'Sur mesure'],
 ];
 
-// Services are not licences: they are quoted through the contact form and stay out of the catalogue and the order form. FR: à réviser.
-const SERVICES: { id: string; name: [string, string]; tagline: [string, string]; points: [string, string][] }[] = [
-  { id: 'training', name: ['Training', 'Formation'], tagline: ['Prepare your team for the post-quantum transition.', 'Préparez votre équipe à la transition post-quantique.'],
+// Services are not licences: they are quoted through the contact form and stay out of the order form. Floors come from the catalogue. FR: à réviser.
+const SERVICE_COPY: Record<string, { tagline: [string, string]; points: [string, string][]; ask: [string, string] }> = {
+  training: { tagline: ['Prepare your team for the post-quantum transition.', 'Préparez votre équipe à la transition post-quantique.'], ask: ['Ask about training', 'Nous consulter : formation'],
     points: [['Post-quantum basics for leaders and technical teams', 'Notions post-quantiques pour les dirigeants et les équipes techniques'], ['Hands-on sessions: discovery, CBOM and roadmap', 'Ateliers pratiques : repérage, CBOM et feuille de route']] },
-  { id: 'consulting', name: ['Consulting', 'Services-conseils'], tagline: ['Get help planning and running your migration.', 'Obtenez de l’aide pour planifier et mener votre migration.'],
-    points: [['Readiness assessment and cryptographic inventory', 'Évaluation de l’état de préparation et inventaire cryptographique'], ['Prioritization, roadmap and supplier follow-up', 'Priorisation, feuille de route et suivi des fournisseurs']] },
-];
+  advisory: { tagline: ['Find out where you stand and what to do first.', 'Faites le point et établissez vos priorités.'], ask: ['Ask about an assessment', 'Nous consulter : évaluation'],
+    points: [['Readiness assessment and cryptographic inventory', 'Évaluation de l’état de préparation et inventaire cryptographique'], ['Prioritization and a written roadmap', 'Priorisation et feuille de route écrite']] },
+  retainer: { tagline: ['Keep your migration on track month by month.', 'Gardez votre migration sur la bonne voie, mois après mois.'], ask: ['Ask about a retainer', 'Nous consulter : mandat continu'],
+    points: [['Supplier follow-up and review', 'Suivi et examen des fournisseurs'], ['Progress reviews for management', 'Suivis d’avancement pour la direction']] },
+};
+const UNITS: Record<string, [string, string]> = { workshop: ['per workshop', 'par atelier'], engagement: ['per engagement', 'par mandat'], month: ['per month', 'par mois'] };
 
 // Website-only lines, kept out of the catalogue so they never become order features or licence flags. FR: à réviser.
 const SUPPLIER: { name: [string, string]; plans: string[] }[] = [
@@ -46,7 +49,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
   const shown = PLANS.filter((plan) => audience === 'all' || plan.audience === audience);
   const limit = (value: number | null) => (value === null ? t('Unlimited', 'Illimité') : String(value));
   // A quoted plan has no published limit: it is agreed in the quote, not unlimited.
-  const planLimit = (plan: (typeof PLANS)[number], value: number | null) => (value === null && plan.price_year === null ? t('Set in your quote', 'Fixé dans votre devis') : limit(value));
+  const planLimit = (plan: (typeof PLANS)[number], value: number | null) => (value === null && plan.price_from ? t('Set in your quote', 'Fixé dans votre devis') : limit(value));
   const hasModule = (plan: (typeof PLANS)[number], id: string) => {
     if (plan.id === 'custom') return t('Your choice', 'Au choix');
     const choice = (plan as { choose_one_module?: string[] }).choose_one_module;
@@ -68,7 +71,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
             <h3 className="text-lg font-bold">{plan.name[lang]}</h3>
             <p className="text-sm text-slate-600">{plan.tagline[lang]}</p>
             <p className="text-xl font-bold">{priceLabel(plan, lang)}</p>
-            {place && !!plan.price_year && <p className="text-sm text-slate-600" data-testid={`estimate-${plan.id}`}>{estimate(plan.price_year, place, lang)}</p>}
+            {place && !!plan.price_year && !plan.price_from && <p className="text-sm text-slate-600" data-testid={`estimate-${plan.id}`}>{estimate(plan.price_year, place, lang)}</p>}
             <ul className="text-sm text-slate-600">
               {plan.id === 'custom' ? <li>{t('You choose modules, limits and features.', 'Vous choisissez les modules, les limites et les fonctionnalités.')}</li>
                 : plan.id === 'free' ? <li>{plan.notes?.[lang]}{online === false ? ` ${t('Online sign-up is not open yet.', 'L’inscription en ligne sera bientôt offerte.')}` : ''}</li>
@@ -79,23 +82,26 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
               {plan.id === 'education' && <li>{t('Verified academic email domain required', 'Domaine de courriel universitaire vérifié exigé')}</li>}
             </ul>
             {plan.licensable
-              ? <button type="button" className="btn-secondary mt-auto" onClick={() => { onSelect(plan.id); document.getElementById('order')?.scrollIntoView(); }}>{t('Choose', 'Choisir')} {plan.name[lang]}</button>
+              ? <button type="button" className="btn-secondary mt-auto" onClick={() => { onSelect(plan.id); document.getElementById('order')?.scrollIntoView(); }}>{plan.price_from ? t('Request a quote:', 'Demander un devis :') : t('Choose', 'Choisir')} {plan.name[lang]}</button>
               : <a className="btn-secondary mt-auto" href={to('/assessment/')}>{t('Start with the free assessment', 'Commencer par l’autoévaluation gratuite')}</a>}
           </article>
         ))}
       </div>
 
       <h3 className="text-xl font-bold">{t('Training and consulting', 'Formation et services-conseils')}</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {SERVICES.map((service) => (
-          <article key={service.id} className="card flex flex-col gap-2" data-testid={`service-${service.id}`}>
-            <h4 className="text-lg font-bold">{t(...service.name)}</h4>
-            <p className="text-sm text-slate-600">{t(...service.tagline)}</p>
-            <p className="text-xl font-bold">{t('Request a quote', 'Sur devis')}</p>
-            <ul className="list-disc pl-5 text-sm text-slate-600">{service.points.map((point) => <li key={point[0]}>{t(...point)}</li>)}</ul>
-            <a className="btn-secondary mt-auto" href={`${to('/contact/')}#send`}>{t('Ask about', 'Nous consulter :')} {t(...service.name).toLowerCase()}</a>
-          </article>
-        ))}
+      <div className="grid gap-4 sm:grid-cols-3">
+        {catalog.services.map((service) => {
+          const copy = SERVICE_COPY[service.id];
+          return (
+            <article key={service.id} className="card flex flex-col gap-2" data-testid={`service-${service.id}`}>
+              <h4 className="text-lg font-bold">{service.name[lang]}</h4>
+              <p className="text-sm text-slate-600">{t(...copy.tagline)}</p>
+              <p className="text-xl font-bold">{t(`Starting at ${money(service.price_from, 'en')} ${UNITS[service.unit][0]}`, `À partir de ${money(service.price_from, 'fr')} ${UNITS[service.unit][1]}`)}</p>
+              <ul className="list-disc pl-5 text-sm text-slate-600">{copy.points.map((point) => <li key={point[0]}>{t(...point)}</li>)}</ul>
+              <a className="btn-secondary mt-auto" href={`${to('/contact/')}#send`}>{t(...copy.ask)}</a>
+            </article>
+          );
+        })}
       </div>
 
       {place && (
@@ -114,7 +120,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
               <tr key={m.id} className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-semibold">{m.name[lang]}<span className="block text-xs font-normal text-slate-500">{m.summary[lang]}</span></th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{cell(hasModule(p, m.id))}</td>)}</tr>
             ))}
             <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Users included', 'Utilisateurs compris')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.max_users === null ? cell(null) : p.max_users}</td>)}</tr>
-            <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Extra user, per year', 'Utilisateur supplémentaire, par année')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.price_year === null ? cell(t('Quoted', 'Sur devis')) : p.extra_user_price_year === null ? cell(null) : <span className="text-xs">{money(p.extra_user_price_year, lang)}</span>}</td>)}</tr>
+            <tr className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{t('Extra user, per year', 'Utilisateur supplémentaire, par année')}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{p.id === 'custom' ? cell(t('Your choice', 'Au choix')) : p.price_from ? cell(t('Quoted', 'Sur devis')) : p.extra_user_price_year === null ? cell(null) : <span className="text-xs">{money(p.extra_user_price_year, lang)}</span>}</td>)}</tr>
             {catalog.capabilities.map((c) => (
               <tr key={c.id} className="border-b border-slate-100"><th scope="row" className="p-3 text-left font-medium">{c.name[lang]}</th>{shown.map((p) => <td key={p.id} className="p-3 text-center">{cell(p.id === 'custom' ? t('Your choice', 'Au choix') : c.always ? (p.id === 'free' ? t('Preview', 'Aperçu') : true) : (p.capabilities as string[]).includes(c.id) ? true : null)}</td>)}</tr>
             ))}

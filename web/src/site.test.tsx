@@ -48,17 +48,17 @@ describe('upgrade page', () => {
     render(<Provider><Page /></Provider>);
     expect([window.location.hash, window.location.search]).toEqual(['', '']);
     expect((screen.getByLabelText('Plan') as HTMLSelectElement).value).toBe('medium');
-    expect(screen.getByTestId('order-price')).toHaveTextContent('$9,500 USD / year');
+    expect(screen.getByTestId('order-price')).toHaveTextContent('$24,000 USD / year');
     expect(screen.getByLabelText('Tenant name')).toHaveValue('Acme Corp');
     expect(screen.getByLabelText('Tenant ID')).toHaveValue('11111111-2222-3333-4444-555555555555');
     expect(screen.getByLabelText('Hardware ID')).toHaveValue('hw-0123456789');
     fireEvent.change(screen.getByLabelText('Term'), { target: { value: '3' } });
-    expect(screen.getByTestId('order-total')).toHaveTextContent('$24,225 USD');
+    expect(screen.getByTestId('order-total')).toHaveTextContent('$61,200 USD');
     fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
     fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
     fireEvent.submit((await screen.findByRole('button', { name: 'Place my order' })).closest('form')!);
     const body = decodeURIComponent((await screen.findByRole('link', { name: 'Open in my email app' })).getAttribute('href')!);
-    for (const line of ['Plan ID: medium', 'Price: $24,225 USD for 3 year(s)', 'Term: 3 year(s), expiry-days 1095', 'Modules: net,app', 'Tenant name: Acme Corp',
+    for (const line of ['Plan ID: medium', 'Price: $61,200 USD for 3 year(s)', 'Term: 3 year(s), expiry-days 1095', 'Modules: net,app', 'Tenant name: Acme Corp',
       'Tenant ID: 11111111-2222-3333-4444-555555555555', 'Hardware ID: hw-0123456789', 'We never change payment or bank details by email']) {
       expect(body).toContain(line);
     }
@@ -97,7 +97,7 @@ describe('user seats', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Place my order' }));
     fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'small' } });
     fireEvent.change(screen.getByLabelText(/^Extra users/), { target: { value: '3' } });
-    expect(screen.getByTestId('order-total').textContent).toContain('$3,350 USD');
+    expect(screen.getByTestId('order-total').textContent).toContain('$8,800 USD');
     fireEvent.change(screen.getByLabelText('Company name'), { target: { value: 'Acme' } });
     fireEvent.change(screen.getByLabelText('Billing email'), { target: { value: 'pay@acme.example' } });
     fireEvent.submit(screen.getByRole('button', { name: 'Place my order' }).closest('form')!);

@@ -19,32 +19,32 @@ const cardText = async () => plain((await screen.findByTestId('estimate-small'))
 describe('local price estimate', () => {
   it('converts and adds both Quebec taxes, keeping the US dollar price', async () => {
     visitor('CA', 'Québec');
-    expect(await cardText()).toBe('≈ CAD 4,060 + GST 5% + QST 9.975% = CAD 4,668');
-    expect(screen.getAllByText('$2,900 USD / year').length).toBeGreaterThan(0);
+    expect(await cardText()).toBe('≈ CAD 11,060 + GST 5% + QST 9.975% = CAD 12,716');
+    expect(screen.getAllByText('$7,900 USD / year').length).toBeGreaterThan(0);
   });
 
   it('follows the province chosen in the form over the network address', async () => {
     visitor('CA', 'Quebec');
     await cardText();
     fireEvent.change(await screen.findByLabelText('Province or territory'), { target: { value: 'ON' } });
-    expect(plain(screen.getByTestId('order-estimate').textContent)).toBe('≈ CAD 4,060 + HST 13% = CAD 4,588');
+    expect(plain(screen.getByTestId('order-estimate').textContent)).toBe('≈ CAD 11,060 + HST 13% = CAD 12,498');
   });
 
-  it('publishes no price or estimate for Enterprise and Government', async () => {
+  it('shows Enterprise and Government as a reviewed quote with a starting price', async () => {
     visitor('CA', 'Quebec');
     await cardText();
     for (const id of ['enterprise', 'government']) expect(screen.queryByTestId(`estimate-${id}`)).toBeNull();
     fireEvent.change(screen.getByLabelText('Plan'), { target: { value: 'government' } });
-    expect(screen.getByTestId('order-price').textContent).toBe('Request a quote');
+    expect(screen.getByTestId('order-price').textContent).toBe('Starting at $65,000 USD / year (request a quote)');
     expect(screen.queryByTestId('order-total')).toBeNull();
     expect(screen.getByLabelText(/^Extra users/)).toBeInTheDocument();
-    expect(document.body.textContent).not.toContain('25,000');
+    expect(screen.getByRole('button', { name: 'Request a quote' })).toBeInTheDocument();
   });
 
-  it('offers training and consulting by quote, outside the order form', async () => {
+  it('publishes service floors, outside the order form', async () => {
     visitor('CA', 'Quebec');
     await cardText();
-    for (const id of ['training', 'consulting']) expect(screen.getByTestId(`service-${id}`).textContent).toContain('Request a quote');
+    for (const [id, from] of [['training', '$4,900'], ['advisory', '$15,000'], ['retainer', '$5,000']]) expect(screen.getByTestId(`service-${id}`).textContent).toContain(`Starting at ${from}`);
     expect(screen.getByRole('link', { name: 'Ask about training' }).getAttribute('href')).toBe('/contact/#send');
     expect(screen.queryByRole('option', { name: /Training|Consulting/ })).toBeNull();
   });
@@ -53,12 +53,12 @@ describe('local price estimate', () => {
     visitor('US');
     await cardText();
     fireEvent.change(await screen.findByLabelText('Province or territory'), { target: { value: 'ON' } });
-    expect(plain(screen.getByTestId('order-estimate').textContent)).toBe('USD 2,900 + HST 13% = USD 3,277');
+    expect(plain(screen.getByTestId('order-estimate').textContent)).toBe('USD 7,900 + HST 13% = USD 8,927');
   });
 
   it('invents no tax outside Canada', async () => {
     visitor('FR');
-    expect(await cardText()).toBe('≈ EUR 2,610, plus any applicable taxes');
+    expect(await cardText()).toBe('≈ EUR 7,110, plus any applicable taxes');
   });
 
   it('shows only US dollars when the lookup fails', async () => {

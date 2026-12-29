@@ -6,6 +6,9 @@ import { CONTACT } from '../components/Layout';
 import { ArticleCards, NewsList } from './Insights';
 import { CbomGraph, HndlTimeline } from '../components/Visuals';
 import { useT } from '../lib';
+import { money, ORDERABLE } from '../components/Plans';
+
+const ENTRY_PRICE = Math.min(...ORDERABLE.flatMap((p) => (p.price_year ? [p.price_year] : [])));
 
 export default function Home() {
   const { t, to } = useT();
@@ -57,7 +60,7 @@ export default function Home() {
 
       <section aria-labelledby="who" className="wrap pb-14">
         <h2 id="who" className="text-3xl font-bold">{t('A plan for every size', 'Un forfait pour chaque type d’organisation')}</h2>
-        <p className="mt-2 text-slate-600">{t('Available today: self-hosted on your own servers, from $490 USD a year.', 'Offert dès maintenant : installation sur vos serveurs, à partir de 490 $ US par an.')} <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('Cloud SaaS: Coming Soon', 'SaaS : bientôt offert')}</span></p>
+        <p className="mt-2 text-slate-600">{t(`Available today: self-hosted on your own servers, from ${money(ENTRY_PRICE, 'en')} a year.`, `Offert dès maintenant : installation sur vos serveurs, à partir de ${money(ENTRY_PRICE, 'fr')} par an.`)} <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('Cloud SaaS: Coming Soon', 'SaaS : bientôt offert')}</span></p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {audiences.map(([name, body]) => <li key={name} className="card !p-4"><a className="block" href={to('/upgrade/')}><b className="block">{name}</b><span className="text-sm text-slate-600">{body}</span></a></li>)}
         </ul>

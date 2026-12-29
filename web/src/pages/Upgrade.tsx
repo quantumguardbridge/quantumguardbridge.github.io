@@ -49,7 +49,8 @@ export default function Upgrade() {
   // Extra users are sold per year, on top of the plan; the multi-year discount applies to them too.
   const seatPrice = chosen.extra_user_price_year;
   // Quoted plans with a fixed number of users still take a count of extra users, to be priced in the quote.
-  const sellsSeats = seatPrice !== null || (chosen.price_year === null && chosen.max_users !== null);
+  const quoted = chosen.price_year === null || chosen.price_from;
+  const sellsSeats = seatPrice !== null || (quoted && chosen.max_users !== null);
   const extraUsers = sellsSeats ? extra : 0;
   const users = chosen.max_users === null ? null : chosen.max_users + extraUsers;
   // Only fixed-price plans have a total here; the others are quoted.
@@ -219,7 +220,7 @@ export default function Upgrade() {
         <label className="sm:col-span-2">{t('Hardware ID', 'Identifiant matériel')}<input className="field font-mono text-sm" name="hardware_id" required={!offline} minLength={8} maxLength={128} defaultValue={prefill.hardware_id} /></label>
         <p className="text-sm text-slate-600 sm:col-span-2">{offline ? t('We check the order and email an invoice, payable by bank transfer or e-Transfer.', 'Nous vérifions la commande et envoyons par courriel une facture payable par virement bancaire ou virement Interac.') : total === null ? t('We reply with a quote and a Stripe invoice.', 'Nous répondons avec un devis et une facture Stripe.') : t('We check the order, then you pay on a Stripe page or by Stripe invoice.', 'Nous vérifions la commande ; le paiement se fait sur une page Stripe ou à partir d’une facture Stripe.')} {plan === 'education' && t('We verify your academic email domain before invoicing.', 'Nous vérifions votre domaine de courriel universitaire avant la facturation.')} {t('We never ask for card details by email.', 'Nous ne demandons jamais de numéro de carte par courriel.')}</p>
         <label className="flex gap-2 text-sm sm:col-span-2"><input type="checkbox" name="consent" required /> <span>{t('Use these details to process my order.', 'J’accepte que ces renseignements servent à traiter ma commande.')} <a className="underline" href={to('/privacy/')}>{t('Privacy', 'Confidentialité')}</a></span></label>
-        <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : offline ? t('Place my order', 'Passer ma commande') : t('Continue', 'Continuer')}</button>
+        <button className="btn-primary sm:col-span-2" disabled={busy}>{busy ? '…' : chosen.price_from ? t('Request a quote', 'Demander un devis') : offline ? t('Place my order', 'Passer ma commande') : t('Continue', 'Continuer')}</button>
         {message && <p role="status" className="sm:col-span-2">{message}</p>}
         {offline && order && (
           <div role="status" className="space-y-3 sm:col-span-2">
