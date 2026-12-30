@@ -19,7 +19,7 @@ export default function Home() {
   const audiences: [string, string][] = [
     [t('Individuals', 'Particuliers'), t('One module for consultants and researchers.', 'Un module, pour les consultants et les chercheurs.')],
     [t('Small and medium business', 'PME'), t('Network and code, sized to your team.', 'Réseau et code source, selon la taille de votre équipe.')],
-    [t('Enterprise', 'Grandes entreprises'), t('Every module, integrations and no monthly limits.', 'Tous les modules et toutes les intégrations, sans limite mensuelle.')],
+    [t('Enterprise', 'Grandes entreprises'), t('Every module and integration, with limits set in your quote.', 'Tous les modules et toutes les intégrations, avec des limites fixées dans votre devis.')],
     [t('Government', 'Gouvernement'), t('Self-hosted with offline licensing.', 'Sur vos serveurs, avec une licence hors ligne.')],
     [t('Education', 'Éducation'), t('For universities, colleges and labs.', 'Pour les universités, les collèges et les laboratoires.')],
   ];
@@ -43,7 +43,7 @@ export default function Home() {
 
       <section aria-labelledby="journey" className="wrap py-14">
         <h2 id="journey" className="text-3xl font-bold">{t('The whole migration, in ten steps', 'La migration complète en dix étapes')}</h2>
-        <p className="mt-2 text-slate-600">{t('The platform tracks each step with an owner and the evidence it holds. Testing, deployment and verification remain your team’s work: the platform records them, it does not claim them.', 'Pour chaque étape, la plateforme indique le responsable et les preuves disponibles. Les tests, le déploiement et la vérification relèvent de votre équipe : la plateforme en garde la trace, sans les effectuer à sa place.')}</p>
+        <p className="mt-2 text-slate-600">{t('The platform tracks each step with an owner and the evidence it holds. Testing and deployment remain your team’s work. After a change to a TLS or SSH service, plans with the migration programme can test it again from outside and sign the result (version 3.5.0, in pilot). This does not prove implementation security, side-channel resistance or FIPS 140-3 validation.', 'Pour chaque étape, la plateforme indique le responsable et les preuves disponibles. Les tests et le déploiement relèvent de votre équipe. Après la modification d’un service TLS ou SSH, les forfaits comprenant le programme de migration permettent de le tester de nouveau de l’extérieur et de signer le résultat (version 3.5.0, en projet pilote). Cela ne prouve ni la sécurité de l’implémentation, ni la résistance aux canaux auxiliaires, ni la validation FIPS 140-3.')}</p>
         <Steps />
       </section>
 
@@ -67,7 +67,7 @@ export default function Home() {
 
       <section aria-labelledby="who" className="wrap pb-14">
         <h2 id="who" className="text-3xl font-bold">{t('A plan for every size', 'Un forfait pour chaque type d’organisation')}</h2>
-        <p className="mt-2 text-slate-600">{t(`Available today: self-hosted on your own servers, from ${money(ENTRY_PRICE, 'en')} a year.`, `Offert dès maintenant : installation sur vos serveurs, à partir de ${money(ENTRY_PRICE, 'fr')} par an.`)} <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('Cloud SaaS: on request', 'SaaS : sur demande')}</span></p>
+        <p className="mt-2 text-slate-600">{t(`Available today: self-hosted on your own servers, from ${money(ENTRY_PRICE, 'en')} a year.`, `Offert dès maintenant : installation sur vos serveurs, à partir de ${money(ENTRY_PRICE, 'fr')} par an.`)}</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {audiences.map(([name, body]) => <li key={name} className="card !p-4"><a className="block" href={to('/upgrade/')}><b className="block">{name}</b><span className="text-sm text-slate-600">{body}</span></a></li>)}
         </ul>
@@ -113,7 +113,7 @@ export default function Home() {
 
       <section id="consulting" className="wrap py-16">
         <h2 className="text-3xl font-bold">{t('Expert consulting', 'Conseil expert')}</h2>
-        <p className="mt-2 text-slate-600">{t('Led by our Founder and Lead Architect, winner of the Polytechnique Montréal Cybersecurity Competition.', 'Nos mandats sont dirigés par notre fondateur et architecte principal, lauréat de la compétition de cybersécurité de Polytechnique Montréal.')}</p>
+        <p className="mt-2 text-slate-600">{t('Led by our Founder and Lead Architect.', 'Nos mandats sont dirigés par notre fondateur et architecte principal.')}</p>
         <Accordion.Root type="single" collapsible defaultValue="0" className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
           {services.map(([title, body], index) => (
             <Accordion.Item key={title} value={String(index)}>

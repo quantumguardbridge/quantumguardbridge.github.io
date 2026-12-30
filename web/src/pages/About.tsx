@@ -20,7 +20,7 @@ export default function About() {
     <div className="wrap space-y-12 py-10">
       <header className="max-w-3xl space-y-4">
         <h1 className="text-4xl font-bold">{t('About QuantumGuard Bridge', 'À propos de QuantumGuard Bridge')}</h1>
-        <p className="text-lg text-slate-700">{t('QuantumGuard Bridge was founded in November 2025. We won the Polytechnique Montréal Cybersecurity Competition.', 'QuantumGuard Bridge a été fondée en novembre 2025. Nous avons remporté la compétition de cybersécurité de Polytechnique Montréal.')}</p>
+        <p className="text-lg text-slate-700">{t('QuantumGuard Bridge was founded in November 2025.', 'QuantumGuard Bridge a été fondée en novembre 2025.')}</p>
       </header>
       <section aria-labelledby="mission" className="card border-l-4 !border-l-teal-700">
         <h2 id="mission" className="text-2xl font-bold">{t('Our mission', 'Notre mission')}</h2>

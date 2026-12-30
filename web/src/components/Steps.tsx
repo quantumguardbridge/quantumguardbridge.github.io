@@ -36,7 +36,7 @@ export default function Steps() {
     [t('Priorities and roadmap', 'Priorités et feuille de route'), ciso, t('Migration waves and roadmap', 'Vagues de migration et feuille de route')],
     [t('Testing', 'Tests'), infra, t('Your test results', 'Vos résultats de tests'), true],
     [t('Deployment', 'Déploiement'), infra, t('Your change records', 'Vos dossiers de changement'), true],
-    [t('Verification and agility', 'Vérification et crypto-agilité'), sec, t('Your verification results', 'Vos résultats de vérification'), true],
+    [t('Verification and agility', 'Vérification et crypto-agilité'), sec, t('Signed TLS and SSH re-tests (3.5.0, in pilot), with your other results', 'Nouveaux tests TLS et SSH signés (3.5.0, en projet pilote) et vos autres résultats')],
     [t('Reporting', 'Reddition de comptes'), ciso, t('Progress report', 'Rapport d’avancement')],
   ];
   return (

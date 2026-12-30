@@ -47,7 +47,7 @@ export default function Wizard({ bank, storageKey, onComplete, busy = false, can
   if (phase === null) {
     return (
       <section ref={top} className="rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-700 dark:bg-slate-900">
-        <h2 className="text-3xl font-bold tracking-tight">PQC Readiness Assessment</h2>
+        <h1 className="text-3xl font-bold tracking-tight">PQC Readiness Assessment</h1>
         <p className="mt-2 max-w-2xl text-slate-600 dark:text-slate-300">
           A self-assessment of how ready your organisation is for post-quantum cryptography. The result reflects your answers; it is not a technical scan or a certification.
         </p>

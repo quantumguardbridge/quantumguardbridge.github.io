@@ -67,12 +67,12 @@ describe('upgrade page', () => {
     vi.unstubAllGlobals();
   });
 
-  it('offers self-hosted only, offers Cloud SaaS on request and warns about bank fraud', () => {
+  it('offers self-hosted only, offers no hosted service and warns about bank fraud', () => {
     render(<LangProvider><Upgrade /></LangProvider>);
     expect(screen.getByText(/We never change bank details by email/)).toBeInTheDocument();
-    expect(screen.getByText('Available to registered clients on request.')).toBeInTheDocument();
+    expect(screen.getByText('There is no hosted service today.')).toBeInTheDocument();
     expect(screen.queryByRole('radio', { name: /Cloud SaaS/ })).toBeNull();
-    expect(screen.getByRole('link', { name: 'Request access by email' }).getAttribute('href')).toMatch(/^mailto:info@quantumguardbridge\.com/);
+    expect(screen.queryByRole('link', { name: 'Request access by email' })).toBeNull();
     expect(screen.getByLabelText('Hardware ID')).toBeInTheDocument();
   });
 

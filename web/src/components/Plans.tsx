@@ -38,7 +38,6 @@ const UNITS: Record<string, [string, string]> = { workshop: ['per workshop', 'pa
 // Website-only lines, kept out of the catalogue so they never become order features or licence flags. FR: à réviser.
 const SUPPLIER: { name: [string, string]; plans: string[] }[] = [
   { name: ['Supplier post-quantum checklist and questionnaire', 'Liste de vérification et questionnaire post-quantiques pour les fournisseurs'], plans: ['small', 'medium', 'education', 'enterprise', 'government'] },
-  { name: ['Supplier review by our consultants', 'Examen des fournisseurs par nos conseillers'], plans: ['enterprise', 'government'] },
 ];
 
 export default function Plans({ selected, onSelect }: { selected: PlanId; onSelect: (id: PlanId) => void }) {
@@ -78,6 +77,8 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
                 : <><li>{t('Hosts per month:', 'Hôtes analysés par mois :')} <b>{planLimit(plan, plan.max_nodes)}</b></li><li>{t('Code targets per month:', 'Dépôts de code analysés par mois :')} <b>{planLimit(plan, plan.max_repositories)}</b></li>
                   {plan.max_users !== null && <li>{t('Users included:', 'Utilisateurs compris :')} <b>{plan.max_users}</b></li>}</>}
               {(plan.capabilities as string[]).includes('cbom') && <li>{t('Full CBOM export and signed reports', 'Export CBOM complet et rapports signés')}</li>}
+              {(plan.capabilities as string[]).includes('cbom') && <li>{t('See which services use a key or library (3.5.0, in pilot)', 'Voir quels services utilisent une clé ou une bibliothèque (3.5.0, en projet pilote)')}</li>}
+              {(plan.capabilities as string[]).includes('roadmap') && <li>{t('Re-test TLS and SSH after changes, with signed evidence (3.5.0, in pilot)', 'Nouveaux tests TLS et SSH après les changements, avec preuves signées (3.5.0, en projet pilote)')}</li>}
               {SUPPLIER.filter((item) => item.plans.includes(plan.id)).map((item) => <li key={item.name[0]}>{t(...item.name)}</li>)}
               {plan.id === 'education' && <li>{t('Verified academic email domain required', 'Domaine de courriel universitaire vérifié exigé')}</li>}
             </ul>
@@ -109,7 +110,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
           {place.currency !== 'USD' && <> <a className="underline" href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a></>}</p>
       )}
       <p className="font-semibold">{catalog.pricing_note[lang]}</p>
-      <p className="text-sm text-slate-600">{t('Cloud SaaS: available to registered clients on request. Self-hosted on your own servers is available today.', 'Service infonuagique (SaaS) : offert sur demande aux clients inscrits. L’installation sur vos serveurs est offerte dès maintenant.')}</p>
+      <p className="text-sm text-slate-600">{t('Plans are for QGB installed on your own server with Docker Compose. There is no hosted (cloud) service today.', 'Les forfaits visent QGB installé sur votre propre serveur avec Docker Compose. Il n’y a pas de service hébergé (infonuagique) aujourd’hui.')}</p>
 
       <div tabIndex={0} role="region" aria-label={t('Plan comparison', 'Comparaison des forfaits')} className="card overflow-x-auto !p-0">
         <table className="w-full min-w-[44rem] text-sm">
