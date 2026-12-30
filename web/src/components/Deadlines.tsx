@@ -11,7 +11,7 @@ export default function Deadlines() {
   const { t } = useT();
   const { ref, seen } = useSeen<HTMLOListElement>(0.05);
   const years: [string, (readonly [string, readonly [string, string]])[]][] = [
-    ['2027', [[t('Canada: April, annual departmental progress report (yearly from April 2026).', 'Canada : avril, rapport d’avancement annuel des ministères (chaque année depuis avril 2026).'), CCCS]]],
+    ['2027', [[t('US National Security Systems: new acquisitions must be CNSA 2.0 compliant from January 1, unless an exception is noted.', 'Systèmes de sécurité nationale des États-Unis : les nouvelles acquisitions doivent être conformes à CNSA 2.0 dès le 1er janvier, sauf exception indiquée.'), ['NSA CNSA 2.0 FAQ', R.cnsaFaq.url]], [t('Canada: April, annual departmental progress report (yearly from April 2026).', 'Canada : avril, rapport d’avancement annuel des ministères (chaque année depuis avril 2026).'), CCCS]]],
     ['2028', [[t('United Kingdom: finish discovery and assessment.', 'Royaume-Uni : terminer le repérage et l’évaluation.'), NCSC]]],
     ['2030', [
       [t('US federal: TLS 1.3 by January 2.', 'Fédéral américain : TLS 1.3 au plus tard le 2 janvier.'), IR],

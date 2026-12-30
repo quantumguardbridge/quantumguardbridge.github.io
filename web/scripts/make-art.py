@@ -59,10 +59,7 @@ ART = {
  'news-government': line('M360 260L600 130L840 260Z', MINT, 8) + ''.join(rect(400 + i * 115, 290, 55, 180, '#12294a') for i in range(4)) + rect(350, 480, 500, 40, TEAL, 'none'),
  'news-industry': ''.join(line(f'M600 310L{x} {y}', GREY, 5) + dot(x, y, 46, '#12294a') + dot(x, y, 16) for x, y in ((300, 160), (900, 160), (230, 420), (970, 420), (600, 530), (600, 90))) + dot(600, 310, 80, TEAL) + lock(600, 298, PAPER),
 }
-DRAFTS = {'nist-ir-8547', 'canada-suppliers', 'tls-hybrid', 'crypto-agility', 'ot-embedded'}
 for name, body in ART.items():
-    folder = Path('drafts/art') if name in DRAFTS else Path('public/articles')
-    if name in DRAFTS and not Path('drafts').is_dir():
-        continue
+    folder = Path('public/articles')
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 627" width="1200" height="627"><rect width="1200" height="627" fill="{NAVY}"/>{body}</svg>\n')

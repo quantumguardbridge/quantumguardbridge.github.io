@@ -1,3 +1,4 @@
+import { R } from '../articles/refs';
 import { ReactNode, useState } from 'react';
 import { BODIES } from '../articles/bodies';
 import { ARTICLES } from '../articles/meta';
@@ -109,7 +110,7 @@ export default function Insights() {
     return <Reader page={{
       title: news.title[lang], summary: news.body[lang], image: news.slug === CNSA ? `/articles/${CNSA}.svg` : newsImage(category),
       alt: news.slug === CNSA ? t('A timeline marked 2027, 2030 and 2031 beside a lock and stacked post-quantum parameter sets.', 'Une chronologie marquée 2027, 2030 et 2031, près d’un cadenas et de jeux de paramètres post-quantiques empilés.') : '',
-      refs: [{ text: `${(lang === 'fr' && news.sourceFr) || news.source}, ${t('source document', 'document source')}.`, url: news.url }], related: relatedTo(category, news.slug),
+      refs: [{ text: `${(lang === 'fr' && news.sourceFr) || news.source}, ${t('source document', 'document source')}.`, url: news.url }, ...(news.slug === CNSA ? [R.nsaSlides] : [])], related: relatedTo(category, news.slug),
       blocks: news.article![lang].flatMap(([h, ps]) => [{ h }, { ul: ps }]),
       byline: <>{t('By QuantumGuard Bridge', 'Par QuantumGuard Bridge')} · <time dateTime={news.date}>{format(news.date)}</time> · <a className="underline" href={news.url} target="_blank" rel="noopener noreferrer">{t('Source: ', 'Source : ')}{(lang === 'fr' && news.sourceFr) || news.source}</a></>,
     }} />;

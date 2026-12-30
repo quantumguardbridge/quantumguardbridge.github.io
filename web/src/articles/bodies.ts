@@ -1,8 +1,18 @@
 import { draftBodies } from '@drafts-body';
+import { body as nistIr8547 } from './bodies/nist-ir-8547-inventory';
+import { body as canadaSuppliers } from './bodies/canada-pqc-roadmap-suppliers';
+import { body as tlsHybrid } from './bodies/tls-13-hybrid-ml-kem';
+import { body as cryptoAgility } from './bodies/crypto-agility-cswp-39';
+import { body as otEmbedded } from './bodies/pqc-ot-embedded';
 import { R } from './refs';
 import type { ArticleBody } from './types';
 
 const published: Record<string, ArticleBody> = {
+  'nist-ir-8547-inventory': nistIr8547,
+  'canada-pqc-roadmap-suppliers': canadaSuppliers,
+  'tls-13-hybrid-ml-kem': tlsHybrid,
+  'crypto-agility-cswp-39': cryptoAgility,
+  'pqc-ot-embedded': otEmbedded,
   'first-90-days': {
     refs: [R.itsm, R.cisaOt, R.cswp39],
     en: `## Days 1 to 30: decide who owns it
