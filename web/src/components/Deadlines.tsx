@@ -40,7 +40,7 @@ export default function Deadlines() {
           </li>
         ))}
       </ol>
-      <p className="mt-4 text-sm text-slate-600">{t('On December 3, 2026, NIST said a revised, more aggressive deprecation timeline is coming; it gave no dates.', 'Le 3 décembre 2026, le NIST a annoncé un calendrier de désuétude révisé et plus serré, sans préciser de dates.')} <a className="underline" href={R.nistStatement.url} target="_blank" rel="noopener noreferrer">{t('NIST statement', 'Déclaration du NIST')}</a>. {t('Sources checked December 29, 2026.', 'Sources vérifiées le 29 décembre 2026.')}</p>
+      <p className="mt-4 text-sm text-slate-600">{t('On December 3, 2026, NIST said a revised, more aggressive deprecation timeline is coming; it gave no dates.', 'Le 3 décembre 2026, le NIST a annoncé un calendrier de désuétude révisé et plus serré, sans préciser de dates.')} <a className="underline" href={R.nistStatement.url} target="_blank" rel="noopener noreferrer">{t('NIST statement', 'Déclaration du NIST')}</a>.</p>
     </>
   );
 }
