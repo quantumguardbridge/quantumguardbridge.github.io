@@ -269,3 +269,16 @@ New or changed French text, with the English beside it. Edit the French in the f
 
 - [ ] Si vous avez besoin de plus d’hôtes ou de dépôts de code que ce que comprend votre forfait, écrivez-nous.
       _EN: If you need more hosts or code targets than your plan includes, ask us._
+
+## Redesign (December 2026)
+
+New French text, with the English beside it in the same file. Review each.
+
+- [ ] web/src/components/Hero.tsx (source descriptions)
+- [ ] web/src/components/Steps.tsx
+- [ ] web/src/components/Mosca.tsx
+- [ ] web/src/components/Hybrid.tsx
+- [ ] web/src/components/Deadlines.tsx
+- [ ] web/src/components/Cards.tsx
+- [ ] web/src/pages/Insights.tsx
+- [ ] web/src/articles/meta.ts (image descriptions)

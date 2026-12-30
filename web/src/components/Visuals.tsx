@@ -1,18 +1,4 @@
 // Hand-drawn SVG diagrams. Illustrations only: they show no real customer or scan data.
-export function Architecture({ label }: { label: string }) {
-  const box = (x: number, y: number, text: string, fill = '#fff', stroke = '#0f766e') => (
-    <g><rect x={x} y={y} width="130" height="42" rx="9" fill={fill} stroke={stroke} strokeWidth="1.5" /><text x={x + 65} y={y + 26} textAnchor="middle" fontSize="12" fill="#111827">{text}</text></g>
-  );
-  return (
-    <svg viewBox="0 0 480 300" role="img" aria-label={label} className="h-auto w-full">
-      <g stroke="#94a3b8" strokeWidth="1.5" fill="none"><path d="M140 41H175M140 121H175M140 201H175" /><path d="M175 41V201M175 121H190M320 121H345M410 142V190" /></g>
-      {box(10, 20, 'TLS endpoints')}{box(10, 100, 'Source code')}{box(10, 180, 'Dependencies')}
-      {box(190, 100, 'Scan engines', '#ecfdf5')}{box(345, 100, 'CycloneDX CBOM', '#eff6ff', '#1d4ed8')}{box(345, 190, 'PQC roadmap', '#eff6ff', '#1d4ed8')}
-      <text x="240" y="275" textAnchor="middle" fontSize="11" fill="#475569">{label}</text>
-    </svg>
-  );
-}
-
 export function CbomGraph({ label }: { label: string }) {
   const nodes: [number, number, string, string][] = [[70, 40, 'web-01:443', '#1d4ed8'], [230, 40, 'certificate', '#1d4ed8'], [390, 40, 'RSA-2048', '#b91c1c'], [230, 120, 'X25519MLKEM768', '#0f766e'], [390, 120, 'AES-256-GCM', '#0f766e']];
   return (

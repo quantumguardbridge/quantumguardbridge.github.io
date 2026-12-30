@@ -1,4 +1,6 @@
 node_modules/
+# unapproved articles stay on this computer
+web/drafts/
 dist/
 dist-ssr/
 __pycache__/

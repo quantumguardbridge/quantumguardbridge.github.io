@@ -1,6 +1,5 @@
 import { INQUIRIES } from './formRules';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { CONTACT } from './components/Layout';
@@ -14,6 +13,8 @@ import { localize, parsePath, ROUTES } from './routes';
 const good = { name: 'Ada Lovelace', email: 'ada@example.com', organization: '', inquiry: 'pilot', message: 'Hello' };
 
 afterEach(() => { vi.unstubAllGlobals(); window.history.replaceState(null, '', '/'); });
+
+import { render as render_ } from './entry-server';
 
 describe('validation', () => {
   it('accepts every inquiry type, each short enough for the management platform', () => {
@@ -111,7 +112,7 @@ describe('addresses and pre-rendering', () => {
   it('renders every page in both languages without a browser-only error', () => {
     for (const route of ROUTES.filter((r) => r.path !== '/assessment/')) {
       for (const lang of ['en', 'fr'] as const) {
-        const html = renderToString(<App Page={PAGES[route.path.split('/')[1]]} pathname={localize(route.path, lang)} />);
+        const html = render_(localize(route.path, lang));
         expect(html, route.path).toContain('<h1');
         if (lang === 'fr') expect(html, route.path).toContain('href="/fr/demo/"');
       }

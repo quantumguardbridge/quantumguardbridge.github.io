@@ -1,4 +1,5 @@
 /// <reference types="node" />
+import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -17,6 +18,11 @@ export default defineConfig(({ mode, command }) => {
           : [],
       },
     ],
+    // Drafts are compiled in only with DRAFTS=1 (local review); published builds get an empty list.
+    resolve: { alias: {
+      '@drafts-meta': fileURLToPath(new URL(process.env.DRAFTS ? './drafts/meta.ts' : './src/articles/no-drafts.ts', import.meta.url)),
+      '@drafts-body': fileURLToPath(new URL(process.env.DRAFTS ? './drafts/body.ts' : './src/articles/no-drafts.ts', import.meta.url)),
+    } },
     // Bundle everything into the pre-render step so Node needs no resolution rules of its own.
     ssr: command === 'build' ? { noExternal: true as const } : {},
     server: { proxy: { '/api': 'http://127.0.0.1:8000' }, fs: { allow: ['..'] } },

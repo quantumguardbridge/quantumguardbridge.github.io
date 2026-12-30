@@ -20,11 +20,11 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <a href="#content" className="sr-only focus:not-sr-only focus:block focus:bg-white focus:p-3">{t('Skip to content', 'Passer au contenu')}</a>
-      <header className="no-print app-header border-b border-slate-200 bg-paper/95">
+      <header className="no-print app-header z-20 border-b border-slate-200 bg-paper/95 backdrop-blur lg:sticky lg:top-0">
         <div className="wrap flex flex-wrap items-center justify-between gap-3 py-4">
           <a href={to('/')} className="flex items-center gap-2 font-serif text-lg font-bold"><img src="/logo.jpg" alt="" width="44" height="44" className="h-11 w-11 rounded-full" />QuantumGuard Bridge</a>
           <nav aria-label="Main" className="flex flex-wrap items-center gap-4 text-sm font-medium">
-            {links.map(([href, label]) => <a key={href} href={to(href)} className="hover:text-teal-700">{label}</a>)}
+            {links.map(([href, label]) => <a key={href} href={to(href)} aria-current={`/${path.split('/')[1]}/` === href ? 'page' : undefined} className="hover:text-teal-700 aria-[current=page]:text-teal-700 aria-[current=page]:underline aria-[current=page]:underline-offset-8">{label}</a>)}
             <a href={to('/contact/')} aria-current={path === '/contact/' ? 'page' : undefined} className="hover:text-teal-700">{t('Contact', 'Nous joindre')}</a>
             <a href={to('/demo/')} className="btn-primary !px-4 !py-2">{t('Book a demo', 'Réserver une démo')}</a>
             <span className="flex overflow-hidden rounded-full border border-slate-300">
