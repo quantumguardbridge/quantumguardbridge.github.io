@@ -67,8 +67,8 @@ New or changed French text, with the English beside it. Edit the French in the f
       _EN: Security report_
 - [ ] Demande relative à la confidentialité
       _EN: Privacy request_
-- [ ] SaaS à venir (bientôt offert)
-      _EN: Future SaaS (coming soon)_
+- [ ] SaaS (sur demande)
+      _EN: Cloud SaaS (on request)_
 - [ ] Incertain
       _EN: Unsure_
 - [ ] Nom complet
@@ -210,9 +210,9 @@ New or changed French text, with the English beside it. Edit the French in the f
       _EN: Try 5 free TLS scans · QuantumGuard Bridge_
 - [ ] Forfaits et licences · QuantumGuard Bridge
       _EN: Upgrade and buy a licence · QuantumGuard Bridge_
-- [ ] Licences annuelles QGB sur vos serveurs : forfaits, prix et commande. Le SaaS sera bientôt offert.
-      _EN: QGB annual self-hosted licences: plans, prices and ordering. Cloud SaaS is coming soon._
-- [ ] QGB annual self-hosted licences: plans, prices and ordering. Cloud SaaS is coming soon.
+- [ ] Licences annuelles QGB sur vos serveurs : forfaits, prix et commande. Le SaaS est offert sur demande aux clients inscrits.
+      _EN: QGB annual self-hosted licences: plans, prices and ordering. Cloud SaaS is available to registered clients on request._
+- [ ] QGB annual self-hosted licences: plans, prices and ordering. Cloud SaaS is available to registered clients on request.
       _EN: Upgrade and buy a licence · QuantumGuard Bridge_
 - [ ] Réserver une démonstration · QuantumGuard Bridge
       _EN: Book a demo · QuantumGuard Bridge_

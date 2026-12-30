@@ -43,7 +43,7 @@ export default function Home() {
 
       <section aria-labelledby="journey" className="wrap py-14">
         <h2 id="journey" className="text-3xl font-bold">{t('The whole migration, in ten steps', 'La migration complète en dix étapes')}</h2>
-        <p className="mt-2 text-slate-600">{t('The platform tracks each step with an owner, a date and the evidence it holds. Testing, deployment and verification remain your team’s work: the platform records them, it does not claim them.', 'Pour chaque étape, la plateforme indique le responsable, l’échéance et les preuves disponibles. Les tests, le déploiement et la vérification relèvent de votre équipe : la plateforme en garde la trace, sans les effectuer à sa place.')}</p>
+        <p className="mt-2 text-slate-600">{t('The platform tracks each step with an owner and the evidence it holds. Testing, deployment and verification remain your team’s work: the platform records them, it does not claim them.', 'Pour chaque étape, la plateforme indique le responsable et les preuves disponibles. Les tests, le déploiement et la vérification relèvent de votre équipe : la plateforme en garde la trace, sans les effectuer à sa place.')}</p>
         <Steps />
       </section>
 
@@ -67,7 +67,7 @@ export default function Home() {
 
       <section aria-labelledby="who" className="wrap pb-14">
         <h2 id="who" className="text-3xl font-bold">{t('A plan for every size', 'Un forfait pour chaque type d’organisation')}</h2>
-        <p className="mt-2 text-slate-600">{t(`Available today: self-hosted on your own servers, from ${money(ENTRY_PRICE, 'en')} a year.`, `Offert dès maintenant : installation sur vos serveurs, à partir de ${money(ENTRY_PRICE, 'fr')} par an.`)} <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('Cloud SaaS: Coming Soon', 'SaaS : bientôt offert')}</span></p>
+        <p className="mt-2 text-slate-600">{t(`Available today: self-hosted on your own servers, from ${money(ENTRY_PRICE, 'en')} a year.`, `Offert dès maintenant : installation sur vos serveurs, à partir de ${money(ENTRY_PRICE, 'fr')} par an.`)} <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">{t('Cloud SaaS: on request', 'SaaS : sur demande')}</span></p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {audiences.map(([name, body]) => <li key={name} className="card !p-4"><a className="block" href={to('/upgrade/')}><b className="block">{name}</b><span className="text-sm text-slate-600">{body}</span></a></li>)}
         </ul>

@@ -12,7 +12,7 @@ export const INQUIRIES: [string, string, string][] = [
   ['research', 'Research', 'Recherche'], ['security', 'Security report', 'Signalement de sécurité'], ['privacy', 'Privacy request', 'Demande relative à la confidentialité'],
 ];
 export const DEPLOYMENTS: [string, string, string][] = [
-  ['self-hosted', 'Self-hosted', 'Sur vos serveurs'], ['saas', 'Future SaaS (coming soon)', 'SaaS à venir (bientôt offert)'], ['unsure', 'Unsure', 'Incertain'],
+  ['self-hosted', 'Self-hosted', 'Sur vos serveurs'], ['saas', 'Cloud SaaS (on request)', 'SaaS (sur demande)'], ['unsure', 'Unsure', 'Incertain'],
 ];
 
 export interface Field { name: string; type: 'text' | 'email' | 'select' | 'textarea'; label: [string, string]; required?: boolean; max: number; autoComplete?: string; options?: [string, string, string][] }

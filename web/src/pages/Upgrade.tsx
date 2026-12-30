@@ -185,9 +185,9 @@ export default function Upgrade() {
           <span className="block text-sm text-slate-600">{t('Runs on your servers with an offline licence. Available today.', 'Installation chez vous, avec une licence activée hors ligne. Offert dès maintenant.')}</span>
         </div>
         <div className="card bg-slate-50">
-          <Cloud className="h-6 w-6 text-slate-400" /><span className="mt-2 block font-semibold">{t('Cloud SaaS', 'Service infonuagique (SaaS)')} <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900">{t('Coming Soon', 'Bientôt offert')}</span></span>
-          <span className="block text-sm text-slate-600">{t('Not available to order yet.', 'Pas encore en vente.')}</span>
-          <a className="mt-2 inline-block text-sm font-semibold underline" href={`mailto:${CONTACT.company}?subject=${encodeURIComponent('Notify me about QGB Cloud SaaS')}`}>{t('Notify me by email', 'Me prévenir par courriel')}</a>
+          <Cloud className="h-6 w-6 text-slate-400" /><span className="mt-2 block font-semibold">{t('Cloud SaaS', 'Service infonuagique (SaaS)')} <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-900">{t('On request', 'Sur demande')}</span></span>
+          <span className="block text-sm text-slate-600">{t('Available to registered clients on request.', 'Offert sur demande aux clients inscrits.')}</span>
+          <a className="mt-2 inline-block text-sm font-semibold underline" href={`mailto:${CONTACT.company}?subject=${encodeURIComponent('Request access to QGB Cloud SaaS')}`}>{t('Request access by email', 'Demander l’accès par courriel')}</a>
         </div>
       </div>
 

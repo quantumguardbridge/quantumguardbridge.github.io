@@ -109,7 +109,7 @@ export default function Plans({ selected, onSelect }: { selected: PlanId; onSele
           {place.currency !== 'USD' && <> <a className="underline" href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates By Exchange Rate API</a></>}</p>
       )}
       <p className="font-semibold">{catalog.pricing_note[lang]}</p>
-      <p className="text-sm text-slate-600">{t('Cloud SaaS: coming soon. Self-hosted on your own servers is available today.', 'Service infonuagique (SaaS) : bientôt offert. L’installation sur vos serveurs est offerte dès maintenant.')}</p>
+      <p className="text-sm text-slate-600">{t('Cloud SaaS: available to registered clients on request. Self-hosted on your own servers is available today.', 'Service infonuagique (SaaS) : offert sur demande aux clients inscrits. L’installation sur vos serveurs est offerte dès maintenant.')}</p>
 
       <div tabIndex={0} role="region" aria-label={t('Plan comparison', 'Comparaison des forfaits')} className="card overflow-x-auto !p-0">
         <table className="w-full min-w-[44rem] text-sm">
