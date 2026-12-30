@@ -46,7 +46,7 @@ export function NewsList({ items = NEWS, feature = false }: { items?: News[]; fe
         const words = item.article ? item.article[lang].flatMap(([h, ps]) => [h, ...ps]).join(' ') : item.body[lang];
         return (
           <li key={item.slug} className={`card tile ${feature && i === 0 ? 'md:col-span-2 md:grid md:grid-cols-2' : ''}`}>
-            <img src={newsImage(category)} alt="" width="1200" height="627" loading="lazy" className="h-auto w-full" />
+            <img src={item.card ?? newsImage(category)} alt={item.alt?.[lang] ?? ''} width="1200" height="627" loading="lazy" className="h-auto w-full" />
             <div className="space-y-2 p-5">
               <Meta category={category} date={item.date} mins={minutes(words)} />
               <h3 className="font-serif text-lg font-bold">{item.title[lang]}</h3>

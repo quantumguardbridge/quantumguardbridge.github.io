@@ -1,5 +1,100 @@
 [
   {
+    "slug": "cryptographic-clock-moved-up",
+    "date": "2026-12-30",
+    "source": "NIST",
+    "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+    "image": "/articles/nist-timeline-2026-12.png",
+    "card": "/articles/nist-timeline-2026-12-card.png",
+    "alt": {
+      "en": "Timeline of updated NIST transition dates. Now: elliptic-curve cryptography below 384 bits is deprecated, and finite-field DH and MQV with FIPS 186-type parameters are disallowed. 2028: elliptic curves below 384 bits are disallowed, with specified legacy uses remaining. 2029: RSA and ECC P-384 and above are deprecated. 2033: quantum-vulnerable public-key algorithms are planned to be generally disallowed. Migrate to ML-KEM, ML-DSA and SLH-DSA.",
+      "fr": "Chronologie des nouvelles dates de transition du NIST (image en anglais). Maintenant : la cryptographie sur courbes elliptiques de moins de 384 bits est désuète, et les protocoles DH et MQV sur corps finis avec des paramètres de type FIPS 186 sont interdits. 2028 : les courbes de moins de 384 bits sont interdites, sauf certains usages hérités. 2029 : RSA et les courbes P-384 et plus sont désuets. 2033 : il est prévu d’interdire de façon générale les algorithmes à clé publique vulnérables au quantique. Migrer vers ML-KEM, ML-DSA et SLH-DSA."
+    },
+    "refs": [
+      {
+        "text": {
+          "en": "NIST CSRC, Cryptographic Algorithm Transitions.",
+          "fr": "NIST CSRC, Cryptographic Algorithm Transitions (en anglais)."
+        },
+        "url": "https://csrc.nist.gov/projects/crypto-transitions"
+      }
+    ],
+    "title": {
+      "en": "The Cryptographic Clock Just Moved Up",
+      "fr": "L’horloge cryptographique vient d’avancer"
+    },
+    "body": {
+      "en": "U.S. agencies call for faster post-quantum migration, and NIST has published earlier transition dates for quantum-vulnerable public-key algorithms.",
+      "fr": "Des agences américaines demandent d’accélérer la migration post-quantique, et le NIST a publié des dates de transition plus rapprochées."
+    },
+    "article": {
+      "en": [
+        [
+          "What happened",
+          [
+            "ODNI, ONCD, NSA, CISA and NIST issued a joint statement calling for greater urgency in post-quantum migration. [1]",
+            "NIST also published revised transition dates that supersede the guidance in SP 800-131A and IR 8547. [2]"
+          ]
+        ],
+        [
+          "The revised dates",
+          [
+            "Now: ECC below 384 bits (including P-256 and Ed25519) is deprecated; finite-field DH and MQV with FIPS 186-type parameters are disallowed. [2]",
+            "January 1, 2028: ECC below 384 bits is disallowed, except specified legacy uses. [2]",
+            "January 1, 2029: RSA and ECC of 384 bits and above are deprecated. [2]",
+            "January 1, 2033: quantum-vulnerable public-key algorithms are planned to be generally disallowed. [2]"
+          ]
+        ],
+        [
+          "Why now",
+          [
+            "NIST cites cryptanalytic advances recently disclosed by U.S. frontier SI labs, and says it remains confident in the security of its post-quantum standards: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). [2]"
+          ]
+        ],
+        [
+          "What to do",
+          [
+            "Start with a cryptographic inventory.",
+            "Assess your crypto-agility.",
+            "Assign an owner for the migration plan."
+          ]
+        ]
+      ],
+      "fr": [
+        [
+          "Ce qui s’est passé",
+          [
+            "L’ODNI, l’ONCD, la NSA, la CISA et le NIST ont publié une déclaration commune demandant de traiter la migration post-quantique avec plus d’urgence. [1]",
+            "Le NIST a aussi publié de nouvelles dates de transition qui remplacent les orientations des documents SP 800-131A et IR 8547. [2]"
+          ]
+        ],
+        [
+          "Les nouvelles dates",
+          [
+            "Maintenant : la cryptographie sur courbes elliptiques de moins de 384 bits (dont P-256 et Ed25519) est désuète ; les protocoles DH et MQV sur corps finis avec des paramètres de type FIPS 186 sont interdits. [2]",
+            "1er janvier 2028 : les courbes de moins de 384 bits sont interdites, sauf certains usages hérités précisés. [2]",
+            "1er janvier 2029 : RSA et les courbes elliptiques de 384 bits et plus sont désuets. [2]",
+            "1er janvier 2033 : il est prévu d’interdire de façon générale les algorithmes à clé publique vulnérables au quantique. [2]"
+          ]
+        ],
+        [
+          "Pourquoi maintenant",
+          [
+            "Le NIST cite des progrès cryptanalytiques récemment divulgués par des laboratoires américains de pointe en SI, et dit maintenir sa confiance dans la sécurité de ses normes post-quantiques : ML-KEM (FIPS 203), ML-DSA (FIPS 204) et SLH-DSA (FIPS 205). [2]"
+          ]
+        ],
+        [
+          "Que faire",
+          [
+            "Commencer par un inventaire cryptographique.",
+            "Évaluer votre agilité cryptographique.",
+            "Désigner un responsable du plan de migration."
+          ]
+        ]
+      ]
+    }
+  },
+  {
     "slug": "cnsa-2-0-january-2027",
     "date": "2026-12-28",
     "source": "NSA",

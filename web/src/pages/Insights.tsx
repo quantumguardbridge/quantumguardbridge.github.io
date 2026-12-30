@@ -13,7 +13,7 @@ const CNSA = 'cnsa-2-0-january-2027';
 const cited = (text: string): ReactNode[] => text.split(/(\[\d+\])/).map((part, i) =>
   /^\[\d+\]$/.test(part) ? <a key={i} className="text-cobalt-600 underline" href={`#ref-${part.slice(1, -1)}`}>{part}</a> : part);
 
-interface Page { title: string; summary: string; image: string; alt: string; byline: ReactNode; blocks: ReturnType<typeof parse>; refs: Ref[]; related: ArticleMeta[] }
+interface Page { title: string; summary: string; image: string; height?: number; alt: string; byline: ReactNode; blocks: ReturnType<typeof parse>; refs: Ref[]; related: ArticleMeta[] }
 
 function Reader({ page }: { page: Page }) {
   const { t, to } = useT();
@@ -26,7 +26,7 @@ function Reader({ page }: { page: Page }) {
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{page.title}</h1>
         <p className="text-lg text-slate-600">{page.summary}</p>
         <p className="border-y border-slate-200 py-3 text-sm text-slate-600">{page.byline}</p>
-        <img src={page.image} alt={page.alt} width="1200" height="627" className="h-auto w-full rounded-2xl" />
+        <img src={page.image} alt={page.alt} width="1200" height={page.height ?? 627} className={`h-auto w-full rounded-2xl ${page.height ? 'mx-auto max-w-xl' : ''}`} />
       </header>
       <div className="mx-auto mt-8 grid max-w-5xl gap-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
         <nav aria-label={t('Contents', 'Sommaire')} className="h-max text-sm lg:sticky lg:top-24">
@@ -107,9 +107,9 @@ export default function Insights() {
   if (news) {
     const category = newsCategory(news);
     return <Reader page={{
-      title: news.title[lang], summary: news.body[lang], image: news.slug === CNSA ? `/articles/${CNSA}.svg` : newsImage(category),
-      alt: news.slug === CNSA ? t('A timeline marked 2027, 2030 and 2031 beside a lock and stacked post-quantum parameter sets.', 'Une chronologie marquée 2027, 2030 et 2031, près d’un cadenas et de jeux de paramètres post-quantiques empilés.') : '',
-      refs: [{ text: `${(lang === 'fr' && news.sourceFr) || news.source}, ${t('source document', 'document source')}.`, url: news.url }], related: relatedTo(category, news.slug),
+      title: news.title[lang], summary: news.body[lang], height: news.image ? 1500 : undefined, image: news.image ?? (news.slug === CNSA ? `/articles/${CNSA}.svg` : newsImage(category)),
+      alt: news.alt?.[lang] ?? (news.slug === CNSA ? t('A timeline marked 2027, 2030 and 2031 beside a lock and stacked post-quantum parameter sets.', 'Une chronologie marquée 2027, 2030 et 2031, près d’un cadenas et de jeux de paramètres post-quantiques empilés.') : ''),
+      refs: [{ text: `${(lang === 'fr' && news.sourceFr) || news.source}, ${t('source document', 'document source')}.`, url: news.url }, ...(news.refs ?? []).map((r) => ({ text: r.text[lang], url: r.url }))], related: relatedTo(category, news.slug),
       blocks: news.article![lang].flatMap(([h, ps]) => [{ h }, { ul: ps }]),
       byline: <>{t('By QuantumGuard Bridge', 'Par QuantumGuard Bridge')} · <time dateTime={news.date}>{format(news.date)}</time> · <a className="underline" href={news.url} target="_blank" rel="noopener noreferrer">{t('Source: ', 'Source : ')}{(lang === 'fr' && news.sourceFr) || news.source}</a></>,
     }} />;
